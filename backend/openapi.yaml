@@ -1,0 +1,12 @@
+openapi: 3.0.0
+info:
+  description: |
+    Welcome to our 3D Printer Calculator backend design draft
+  version: "1.0.0"
+  title: 3D Printer Calculator
+  termsOfService: 'http://swagger.io/terms/'
+  contact:
+    email: apiteam@swagger.io
+  license:
+    name: Apache 2.0
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
