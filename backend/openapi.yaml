@@ -1,12 +1,595 @@
-openapi: 3.0.0
+openapi: 3.0.3
 info:
-  description: |
-    Welcome to our 3D Printer Calculator backend design draft
-  version: "1.0.0"
-  title: 3D Printer Calculator
-  termsOfService: 'http://swagger.io/terms/'
-  contact:
-    email: apiteam@swagger.io
-  license:
-    name: Apache 2.0
-    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
+  title: PrintCost - 3D Printer Cost Calculator
+  version: 1.0.0
+  date: 10/11/2026
+  description: Backend API hub for 3D printing services, cost analysis, shops, and print queues.
+
+paths:
+  /api/auth/login:
+    post:
+      summary: Log in an existing user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Successful login returning access token and role
+        '400':
+          description: Invalid request data
+        '401':
+          description: Authentication required
+
+  /api/users:
+    post:
+      summary: Create a new user account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '201':
+          description: User created successfully
+        '400':
+          description: Invalid request data
+        '409':
+          description: User already exists
+
+  /api/users/me:
+    get:
+      summary: Retrieve currently logged-in user's information
+      responses:
+        '200':
+          description: User profile retrieved successfully
+        '401':
+          description: Authentication required
+
+  /api/users/{id}:
+    put:
+      summary: Update user profile information
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                business_name:
+                  type: string
+                biography:
+                  type: string
+      responses:
+        '200':
+          description: User updated successfully
+        '400':
+          description: Invalid request data
+        '401':
+          description: Authentication required
+        '404':
+          description: Resource not found
+    delete:
+      summary: Delete a user profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: User deleted successfully
+        '401':
+          description: Authentication required
+        '404':
+          description: Resource not found
+
+  /api/cost-calculator:
+    post:
+      summary: Calculate 3D-printing cost and recommended price
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                printer:
+                  type: object
+                material:
+                  type: object
+                job_details:
+                  type: object
+                business:
+                  type: object
+      responses:
+        '200':
+          description: Calculation successful with breakdown metrics
+        '400':
+          description: Invalid request data
+        '401':
+          description: Authentication required
+
+  /api/cost-calculator/printer:
+    post:
+      summary: Submit printer information for calculation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Printer'
+      responses:
+        '200':
+          description: Printer info submitted
+        '400':
+          description: Invalid request data
+        '401':
+          description: Authentication required
+
+  /api/cost-calculator/material:
+    post:
+      summary: Submit material information for calculation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Material'
+      responses:
+        '200':
+          description: Material info submitted
+        '400':
+          description: Invalid request data
+        '401':
+          description: Authentication required
+
+  /api/cost-calculator/job-details:
+    post:
+      summary: Submit printing-job information for calculation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Job'
+      responses:
+        '200':
+          description: Job details submitted
+        '400':
+          description: Invalid request data
+        '401':
+          description: Authentication required
+
+  /api/cost-calculator/business:
+    post:
+      summary: Submit business information for calculation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                electricity_rate:
+                  type: number
+                labor_hours:
+                  type: number
+                labor_rate:
+                  type: number
+                target_profit_margin:
+                  type: number
+      responses:
+        '200':
+          description: Business info submitted
+        '400':
+          description: Invalid request data
+        '401':
+          description: Authentication required
+
+  /api/shop:
+    get:
+      summary: Retrieve products and commission listings
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of listings retrieved
+        '400':
+          description: Invalid query filters
+    post:
+      summary: Allow a vendor to create a product or commission listing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Post'
+      responses:
+        '201':
+          description: Listing created successfully
+        '400':
+          description: Invalid request data
+        '401':
+          description: Authentication required
+
+  /api/shop/{id}:
+    get:
+      summary: Retrieve details for one shop listing
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Listing details retrieved
+        '404':
+          description: Resource not found
+    put:
+      summary: Update a vendor's listing
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                item_name:
+                  type: string
+                description:
+                  type: string
+                price:
+                  type: number
+                material_type:
+                  type: string
+                delivery_time:
+                  type: integer
+      responses:
+        '200':
+          description: Listing updated successfully
+        '400':
+          description: Invalid request data
+        '401':
+          description: Authentication required
+        '404':
+          description: Resource not found
+    delete:
+      summary: Remove a vendor's listing
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Listing deleted successfully
+        '401':
+          description: Authentication required
+        '404':
+          description: Resource not found
+
+  /api/commission-requests:
+    post:
+      summary: Allow a customer to request a custom print
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommissionRequest'
+      responses:
+        '201':
+          description: Commission request created
+        '400':
+          description: Invalid request data
+        '401':
+          description: Authentication required
+
+  /api/saved-builds:
+    get:
+      summary: Retrieve the user's saved builds
+      responses:
+        '200':
+          description: Saved builds retrieved
+        '401':
+          description: Authentication required
+    post:
+      summary: Save a new calculator build
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SavedConfiguration'
+      responses:
+        '201':
+          description: Build saved successfully
+        '400':
+          description: Invalid request data
+        '401':
+          description: Authentication required
+
+  /api/saved-builds/{id}:
+    get:
+      summary: Load one saved build
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Saved build loaded
+        '401':
+          description: Authentication required
+        '404':
+          description: Resource not found
+    put:
+      summary: Update a saved build
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SavedConfiguration'
+      responses:
+        '200':
+          description: Saved build updated
+        '400':
+          description: Invalid request data
+        '401':
+          description: Authentication required
+        '404':
+          description: Resource not found
+    delete:
+      summary: Delete a saved build
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Saved build deleted
+        '401':
+          description: Authentication required
+        '404':
+          description: Resource not found
+
+  /api/print-queue:
+    get:
+      summary: Retrieve the user's queued print jobs
+      responses:
+        '200':
+          description: Print queue retrieved
+        '401':
+          description: Authentication required
+    post:
+      summary: Add a build to the print queue
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PrintQueueItem'
+      responses:
+        '201':
+          description: Added to print queue
+        '400':
+          description: Invalid request data
+        '401':
+          description: Authentication required
+
+  /api/print-queue/{id}:
+    put:
+      summary: Update a queued job's status or progress
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                queue_status:
+                  type: string
+                progress_percentage:
+                  type: integer
+                time_remaining:
+                  type: number
+      responses:
+        '200':
+          description: Queue item updated
+        '400':
+          description: Invalid request data
+        '401':
+          description: Authentication required
+        '404':
+          description: Resource not found
+    delete:
+      summary: Remove or cancel a queued print job
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Queue item cancelled/removed
+        '401':
+          description: Authentication required
+        '404':
+          description: Resource not found
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        username:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        role:
+          type: string
+          enum: [client, vendor]
+        business_name:
+          type: string
+        biography:
+          type: string
+    Printer:
+      type: object
+      properties:
+        model_name:
+          type: string
+        power_consumption_watts:
+          type: number
+        nozzle_diameter:
+          type: number
+        max_print_speed:
+          type: integer
+    Material:
+      type: object
+      properties:
+        material_type:
+          type: string
+          enum: [PLA, PETG, ABS, TPU, Resin]
+        color:
+          type: string
+        cost_per_gram_or_ml:
+          type: number
+        density:
+          type: number
+    SavedConfiguration:
+      type: object
+      properties:
+        config_name:
+          type: string
+        layer_height:
+          type: number
+        infill_percentage:
+          type: integer
+        print_speed:
+          type: integer
+    Post:
+      type: object
+      properties:
+        post_type:
+          type: string
+          enum: [product, commission]
+        title:
+          type: string
+        description:
+          type: string
+        base_price:
+          type: number
+        category:
+          type: string
+        estimated_delivery_days:
+          type: integer
+    Job:
+      type: object
+      properties:
+        id:
+          type: integer
+        client_id:
+          type: integer
+        vendor_id:
+          type: integer
+        printer_id:
+          type: integer
+        material_id:
+          type: integer
+        saved_config_id:
+          type: integer
+        filament_weight_grams:
+          type: number
+        print_time_hours:
+          type: number
+        material_cost:
+          type: number
+        electricty_cost:
+          type: number
+        labor_cost:
+          type: number
+        overhead_cost:
+          type: number
+        total_cost:
+          type: number
+        recommended_quote_price:
+          type: number
+        final_quoted_price:
+          type: number
+        status:
+          type: string
+          enum: [Draft, Quote Sent, Approved, Rejected]
+    CommissionRequest:
+      type: object
+      properties:
+        item_name:
+          type: string
+        description:
+          type: string
+        budget:
+          type: number
+        material_type:
+          type: string
+        delivery_days:
+          type: integer
+    PrintQueueItem:
+      type: object
+      properties:
+        job_id:
+          type: integer
+        priority:
+          type: integer
