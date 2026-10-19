@@ -4,5 +4,11 @@ version = "0.1.0"
 description = "Backend for a 3D Printer Cost Calculator"
 requires-python = ">=3.10"
 dependencies = [
-    "fastapi[standard]",
+    "fastapi",
+    "uvicorn",
+    "sqlalchemy",
+    "pytest",
+    "pyjwt",
+    "pwdlib[argon2]",
+    "pydantic[email]",
 ]
