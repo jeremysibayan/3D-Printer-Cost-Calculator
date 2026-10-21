@@ -1,39 +1,51 @@
 from datetime import datetime
-from typing import Literal
+from typing import Optional
 
-from pydantic import BaseModel, ConfigDict, EmailStr
+from pydantic import BaseModel, ConfigDict, Field
 
-UserRole = Literal["client", "vendor"]
+from backend.src.app.models import UserRole
 
-# Accepts info to register a new user
-class UserCreate(BaseModel):
-    username: str
-    email: EmailStr
-    password: str
-    role: UserRole
-    business_name: str | None = None
-    biography: str | None = None
 
-# Accepts login credentials
-class UserLogin(BaseModel):
-    username_or_email: str
-    password: str
+class ORMBaseSchema(BaseModel):
+	model_config = ConfigDict(from_attributes=True)
 
-# What the API will return when a user is created or fetched
-class UserRead(BaseModel):
-    id: int
-    username: str
-    email: EmailStr
-    role: UserRole
-    business_name: str | None = None
-    biography: str | None = None
-    created_at: datetime
 
-    model_config = ConfigDict(from_attributes=True)
+class UserBase(BaseModel):
+	username: str = Field(min_length=1, max_length=50)
+	email: str = Field(min_length=3, max_length=255)
+	role: UserRole
+	business_name: Optional[str] = Field(default=None, max_length=150)
+	biography: Optional[str] = None
 
-# Allows user to update account info
+
+class UserCreate(UserBase):
+	password: str = Field(min_length=8, max_length=128)
+
+
 class UserUpdate(BaseModel):
-    username: str | None = None
-    email: EmailStr | None = None
-    business_name: str | None = None
-    biography: str | None = None
+	username: Optional[str] = Field(default=None, min_length=1, max_length=50)
+	email: Optional[str] = Field(default=None, min_length=3, max_length=255)
+	role: Optional[UserRole] = None
+	business_name: Optional[str] = Field(default=None, max_length=150)
+	biography: Optional[str] = None
+
+
+class UserRead(ORMBaseSchema):
+	id: int
+	username: str
+	email: str
+	role: UserRole
+	business_name: Optional[str] = None
+	biography: Optional[str] = None
+	created_at: datetime
+
+
+class LoginRequest(BaseModel):
+	username_or_email: str = Field(min_length=1)
+	password: str = Field(min_length=1)
+
+
+class LoginResponse(BaseModel):
+	access_token: str
+	token_type: str = "bearer"
+	role: UserRole
