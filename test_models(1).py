@@ -1,5 +1,5 @@
 from database import Base
-import models
+from backend.src.app.models import  Printer, User, Material, SavedConfiguration, Post, Job, CommissionRequest, PrintQueueItem
 
 print("Models imported successfully!")
 

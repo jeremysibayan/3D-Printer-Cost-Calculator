@@ -1,0 +1,56 @@
+from enum import Enum as PyEnum
+
+from sqlalchemy import (
+	Column,
+	DateTime,
+	Enum as SAEnum,
+	Float,
+	ForeignKey,
+	Integer,
+	UniqueConstraint,
+)
+from sqlalchemy.orm import relationship
+
+from database import Base
+
+
+def enum_column(enum_class, name):
+	"""Create a SQLAlchemy enum column."""
+	return SAEnum(
+		enum_class,
+		name=name,
+		native_enum=False,
+		validate_strings=True,
+		values_callable=lambda enum_cls: [item.value for item in enum_cls],
+	)
+
+
+class QueueStatus(str, PyEnum):
+	QUEUED = "Queued"
+	PRINTING = "Printing"
+	DONE = "Done"
+	FAILED = "Failed"
+
+
+class PrintQueueItem(Base):
+	__tablename__ = "print_queue_items"
+	__table_args__ = (
+		UniqueConstraint("job_id", name="uq_print_queue_items_job_id"),
+	)
+
+	id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+	job_id = Column(Integer, ForeignKey("jobs.id"), nullable=False, unique=True, index=True)
+	vendor_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+	queue_status = Column(
+		enum_column(QueueStatus, "queue_status"),
+		nullable=False,
+		default=QueueStatus.QUEUED,
+	)
+	progress_percentage = Column(Integer, nullable=False, default=0, server_default="0")
+	time_remaining = Column(Float, nullable=True)
+	priority = Column(Integer, nullable=True, default=0, server_default="0")
+	started_at = Column(DateTime(timezone=True), nullable=True)
+	completed_at = Column(DateTime(timezone=True), nullable=True)
+
+	job = relationship("Job", back_populates="print_queue_item")
+	vendor = relationship("User", back_populates="queue_items")
