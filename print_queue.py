@@ -10,7 +10,7 @@ class ORMBaseSchema(BaseModel):
 	model_config = ConfigDict(from_attributes=True)
 
 
-class PrintQueueItemBase(BaseModel):
+class PrintQueueBase(BaseModel):
 	job_id: int = Field(gt=0)
 	queue_status: QueueStatus = QueueStatus.QUEUED
 	progress_percentage: int = Field(default=0, ge=0, le=100)
@@ -20,11 +20,11 @@ class PrintQueueItemBase(BaseModel):
 	completed_at: Optional[datetime] = None
 
 
-class PrintQueueItemCreate(PrintQueueItemBase):
+class PrintQueueCreate(PrintQueueBase):
 	pass
 
 
-class PrintQueueItemUpdate(BaseModel):
+class PrintQueueUpdate(BaseModel):
 	queue_status: Optional[QueueStatus] = None
 	progress_percentage: Optional[int] = Field(default=None, ge=0, le=100)
 	time_remaining: Optional[float] = Field(default=None, ge=0)
@@ -33,6 +33,6 @@ class PrintQueueItemUpdate(BaseModel):
 	completed_at: Optional[datetime] = None
 
 
-class PrintQueueItemRead(ORMBaseSchema, PrintQueueItemBase):
+class PrintQueueRead(ORMBaseSchema, PrintQueueBase):
 	id: int
 	vendor_id: int
