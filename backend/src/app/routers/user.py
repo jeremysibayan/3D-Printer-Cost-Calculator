@@ -66,7 +66,7 @@ def update_user_info(
         # 400 means the request contains invalid information.
         raise HTTPException(
             status_code=400,
-            detail="Input data is invalud",
+            detail="Input data is invalid",
         ) 
 
 #Delete current user 
