@@ -55,3 +55,7 @@ from backend.src.app.schemas.printqueueitem import (
 	PrintQueueItemRead,
 	PrintQueueItemUpdate,
 )
+
+from backend.src.app.schemas.token import (
+    Token,
+)
