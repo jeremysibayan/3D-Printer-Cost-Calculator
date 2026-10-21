@@ -2,7 +2,7 @@ from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 
-from backend.src.app.models import MaterialType, PostType
+from app.models import MaterialType, PostType
 
 
 class ORMBaseSchema(BaseModel):

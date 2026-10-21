@@ -3,7 +3,7 @@ from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from backend.src.app.models import QueueStatus
+from app.models import QueueStatus
 
 
 class ORMBaseSchema(BaseModel):
