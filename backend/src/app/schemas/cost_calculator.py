@@ -1,65 +1,59 @@
-from typing import Any, Literal
+from typing import Any
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, Field
 
-MaterialType = Literal["PLA", "PETG", "ABS", "TPU", "Resin"]
+from app.models.material import MaterialType
 
-class PrinterCreate(BaseModel):
+
+class PrinterCalculation(BaseModel):
     model_name: str
-    power_consumption_watts: float
-    nozzle_diameter: float
-    max_print_speed: int
+    power_consumption_watts: float = Field(gt=0)
+    number_of_printers: int = Field(default=1, gt=0)
+    overhead_rate: float = Field(default=0, ge=0)
 
-class PrinterRead(PrinterCreate):
-    id: int
-
-    model_config = ConfigDict(from_attributes=True)
-
-class MaterialCreate(BaseModel):
+class MaterialCalculation(BaseModel):
     material_type: MaterialType
-    color: str
-    cost_per_gram_or_ml: float
-    density: float
-
-class MaterialRead(MaterialCreate):
-    id: int
-
-    model_config = ConfigDict(from_attributes=True)
-
-class MaterialResponse(BaseModel):
-    success: bool
-    material: MaterialRead
+    cost_per_gram_or_ml: float = Field(ge=0)
+    estimated_weight_grams: float = Field(gt=0)
 
 class JobDetailsCreate(BaseModel):
-    printer_id: int | None = None
-    material_id: int | None = None
-    saved_config_id: int | None = None
-    filament_weight_grams: float
-    print_time_hours: float
-
-class JobDetailsResponse(BaseModel):
-    success: bool
-    job_details: dict[str, Any]
+    desired_strength: str = "standard"
+    infill_percentage: int = Field(default=20, ge=0, le=100)
+    estimated_print_time_hours: float = Field(gt=0)
+    support_material_grams: float = Field(default=0, ge=0)
+    copy_quantity: int = Field(default=1, gt=0)
 
 class BusinessCreate(BaseModel):
-    electricty_rate: float
-    labor_hours: float
-    labor_rate: float
-    target_profit_margin: float
-
-class BusinessRepsonse:
-    success: bool
-    business: BusinessCreate
+    electricity_rate: float = Field(ge=0)
+    labor_hours: float = Field(ge=0)
+    labor_rate: float = Field(ge=0)
+    target_profit_margin: float = Field(ge=0, le=100)
 
 class CostCalculatorCreate(BaseModel):
-    printer: PrinterCreate
-    material: MaterialCreate
+    printer: PrinterCalculation
+    material: MaterialCalculation
     job_details: JobDetailsCreate
     business: BusinessCreate
 
-class CostCalculatorResposne(BaseModel):
+class CostCalculatorResponse(BaseModel):
     success: bool
     summary_breakdown: dict[str, Any]
     cost_breakdown: dict[str, Any]
     quote_recommendation: dict[str, Any]
     margin_sensitivity: dict[str, Any]
+
+class PrinterResponse(BaseModel):
+    success: bool
+    printer: PrinterCalculation
+
+class MaterialResponse(BaseModel):
+    success: bool
+    material: MaterialCalculation
+
+class JobDetailsResponse(BaseModel):
+    success: bool
+    job_details: JobDetailsCreate
+
+class BusinessResponse(BaseModel):
+    success: bool
+    business: BusinessCreate
