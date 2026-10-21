@@ -1,4 +1,4 @@
-from backend.src.app.schemas.user import (
+from app.schemas.user import (
 	UserBase,
     UserCreate,
 	UserRead,
@@ -7,55 +7,55 @@ from backend.src.app.schemas.user import (
 	LoginResponse,
 )
 
-from backend.src.app.schemas.printer import (
+from app.schemas.printer import (
     PrinterBase,
     PrinterCreate,
     PrinterRead,
     PrinterUpdate,
 )
 
-from backend.src.app.schemas.material import (
+from app.schemas.material import (
     MaterialBase,
 	MaterialCreate,
 	MaterialRead,
 	MaterialUpdate,
 )
 
-from backend.src.app.schemas.savedconfigurations import (
+from app.schemas.savedconfigurations import (
     SavedConfigurationBase,
 	SavedConfigurationCreate,
 	SavedConfigurationRead,
 	SavedConfigurationUpdate,
 )
 
-from backend.src.app.schemas.post import (
+from app.schemas.post import (
     PostBase,
     PostCreate, 
     PostRead, 
     PostUpdate
 )
 
-from backend.src.app.schemas.job import (
+from app.schemas.job import (
     JobBase,
 	JobCreate,
 	JobRead,
 	JobUpdate,
 )
 
-from backend.src.app.schemas.commissionrequest import (
+from app.schemas.commissionrequest import (
     CommissionRequestBase,
     CommissionRequestCreate,
     CommissionRequestRead,
     CommissionRequestUpdate,
 )
 
-from backend.src.app.schemas.printqueueitem import (
+from app.schemas.printqueueitem import (
     PrintQueueItemBase,
 	PrintQueueItemCreate,
 	PrintQueueItemRead,
 	PrintQueueItemUpdate,
 )
 
-from backend.src.app.schemas.token import (
+from app.schemas.token import (
     Token,
 )
