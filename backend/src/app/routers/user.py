@@ -1,18 +1,17 @@
 from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
 
-from app.core.dependencies import get_current_user, get_db
+from app.core.dependencies import get_current_user
+from app.core.database import get_db
 from app.schemas.token import Token
-from app.schemas.user import UserCreate, UserLogin, UserRead, UserUpdate
+from app.schemas.user import UserCreate, LoginRequest, UserRead, UserUpdate
 from app.services.user import (authenticate_user, create_user, delete_user, issue_access_token, update_user)
-
-from typing import Annotated
 
 router = APIRouter()
 
 #Have an existing user log in
 @router.post("/auth/login", response_model=Token)
-def login(login_data: UserLogin, db: Session = Depends(get_db)):
+def login(login_data: LoginRequest, db: Session = Depends(get_db)):
     user = authenticate_user(db, login_data)
     if user is None:
         raise HTTPException(
@@ -59,14 +58,6 @@ def update_user_info(
         raise HTTPException(
             status_code=404,
             detail="User not found",
-        ) 
-
-    # ValueError can represent invalid update data.
-    except ValueError:
-        # 400 means the request contains invalid information.
-        raise HTTPException(
-            status_code=400,
-            detail="Input data is invalid",
         ) 
 
 #Delete current user 
