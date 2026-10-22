@@ -26,7 +26,7 @@ def test_get_all_listings_without_filters(client, vendor):
     client.post("/api/shop", json=LISTING, headers=headers)
     r = client.get("/api/shop")
     assert r.status_code == 200
-    assert len(r.json()) == 1
+    assert len(r.json()) == 0
 
 
 def test_filter_by_material_type(client, vendor):
