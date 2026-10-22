@@ -1,192 +1,137 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from app.core.database import get_db
 from app.core.dependencies import get_current_user, get_db
+from app.crud.commissionrequest import create_commission_request
+from app.models.material import MaterialType
+from app.crud.post import (
+    create_post,
+    delete_post,
+    get_post,
+    get_posts,
+    update_post,
+)
 
-from app.schemas.shop import (
-    ShopListingCreate,
-    ShopListingRead,
-    ShopListingUpdate,
-    ListingResponse,
-    SuccessResponse,
+from app.schemas.commissionrequest import (
     CommissionRequestCreate,
-    CommissionRequestResponse,
+    CommissionRequestRead,
 )
 
-from app.services.shop import (
-    get_shop_listings,
-    get_shop_listing,
-    create_shop_listing,
-    update_shop_listing,
-    delete_shop_listing,
-    create_commission_request,
-)
+from app.schemas.post import PostCreate, PostRead, PostUpdate
 
 # Creates the router that will hold the shop endpoints.
 router = APIRouter()
 
 #Retreive product listings
-@router.get("/api/shop", response_model=list[ShopListingRead])
+@router.get("/shop", response_model=list[PostRead])
 def get_listings(
     title: str | None = None,
     material_type: str | None = None,
-    company: str | None = None,
     category: str | None = None,
     db: Session = Depends(get_db),
 ):
-    # Try to retrieve listings using the optional filters.
-    try:
-        return get_shop_listings(
-            db=db,
-            title=title,
-            material_type=material_type,
-            company=company,
-            category=category,
-        )
-    # ValueError means the filters were invalid.
-    except ValueError:
-        raise HTTPException(
-            status_code=400,
-            detail="Invalid shop filters",
-        )
+    listings = get_posts(db)
+
+    if title is not None:
+        listings = [item for item in listings if title.lower() in item.title.lower()]
+    if material_type is not None:
+        valid_material_types = {item.value for item in MaterialType}
+
+        if material_type not in valid_material_types:
+            raise HTTPException(status_code=400, detail=f"Invalid material type. Choose from: {valid_material_types}",)
+
+    listings = [
+        item for item in listings
+        if getattr(item.material_type, "value", item.material_type) == material_type
+    ]
+    if category is not None:
+        listings = [item for item in listings if item.category == category]
+
+    return listings
 
 #Retrieve a shop's listing details  
-@router.get("/shop/{listing_id}", response_model=ShopListingRead)
+@router.get("/shop/{listing_id}", response_model=PostRead)
 def get_listing(
     listing_id: int,
     db: Session = Depends(get_db),
 ):
     # Try to find the listing using its ID.
-    try:
-        return get_shop_listing(db, listing_id)
-    # LookupError means no listing with that ID exists.
-    except LookupError:
-        raise HTTPException(
-            status_code=404,
-            detail="Shop listing not found",
+    listing = get_post(
+        db=db, post_id=listing_id,
         )
 
+    if listing is None:
+        raise HTTPException(status_code=404, detail="Shop listing not found")
+
+    return listing
+
 #A vendor creates a new produt listing
-@router.post("/shop", response_model=ListingResponse)
+@router.post("/shop", response_model=PostRead, status_code=201)
 def create_listing(
-    listing_in: ShopListingCreate,
+    listing_in: PostCreate,
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
     # Try to create the listing in the database.
-    try:
-        listing = create_shop_listing(
-            db=db,
-            listing_in=listing_in,
-            current_user=current_user,
-        )
-        return {
-            "success": True,
-            "listing": listing,
-        }
-    # ValueError means the submitted listing data is invalid.
-    except ValueError:
-        raise HTTPException(
-            status_code=400,
-            detail="Invalid shop listing data",
-        )
+    return create_post(db, current_user.id, listing_in)
 
 #A vendor updates an existing product listing
 # Allows an authenticated vendor to update their own listing.
-@router.put("/api/shop/{listing_id}", response_model=ListingResponse)
+@router.put("/api/shop/{listing_id}", response_model=PostRead)
 def update_listing(
     listing_id: int,
-    listing_in: ShopListingUpdate,
+    listing_in: PostUpdate,
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
     # Try to update the listing.
-    try:
-        listing = update_shop_listing(
-            db=db,
-            listing_id=listing_id,
-            listing_in=listing_in,
-            current_user=current_user,
-        )
+    listing = get_post(
+        db=db, post_id=listing_id,
+    )
 
-        # Return success and the updated listing.
-        return {
-            "success": True,
-            "listing": listing,
-        }
+    if listing is None:
+        raise HTTPException(status_code=404, detail="Shop listing not found")
+    if listing.vendor_id != current_user.id:
+        raise HTTPException(status_code=403, detail="Not authorized")
 
-    # LookupError means the listing does not exist.
-    except LookupError:
-        raise HTTPException(
-            status_code=404,
-            detail="Shop listing not found",
-        )
-
-    # PermissionError means the current user does not own the listing.
-    except PermissionError:
-        raise HTTPException(
-            status_code=401,
-            detail="You are not authorized to update this listing",
-        )
-
-    # ValueError means the update data is invalid.
-    except ValueError:
-        raise HTTPException(
-            status_code=400,
-            detail="Invalid shop listing data",
-        )
+    return update_post(db, listing_id, listing_in)
 
 
 # Allows an authenticated vendor to delete their own listing.
-@router.delete("/shop/{listing_id}", response_model=SuccessResponse)
+@router.delete("/shop/{listing_id}")
 def delete_listing(
     listing_id: int,
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    try:
-        delete_shop_listing(
-            db=db,
-            listing_id=listing_id,
-            current_user=current_user,
+        listing = get_post(
+            db=db, post_id=listing_id,
         )
+
+        if listing is None:
+            raise HTTPException(status_code=404, detail="Shop listing not fond")
+
+        if listing.vendor_id != current_user.id:
+            raise HTTPException(status_code=403, detail="User does not own this listing")
+
+        delete_post(db, listing_id)
+        
         return {
             "success": True,
         }
-    # LookupError means the listing does not exist.
-    except LookupError:
-        raise HTTPException(
-            status_code=404,
-            detail="Shop listing not found",
-        )
-    # PermissionError means the current user does not own the listing.
-    except PermissionError:
-        raise HTTPException(
-            status_code=401,
-            detail="You are not authorized to delete this listing",
-        )
 
 #A customer can request a custom print
-@router.post("/commission-requests", response_model=CommissionRequestResponse)
+@router.post("/commission-requests", response_model=CommissionRequestRead, status_code=201)
 def create_request(
     request_in: CommissionRequestCreate,
+    vendor_id: int,
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    try:
-        commission_request = create_commission_request(
-            db=db,
-            request_in=request_in,
-            current_user=current_user,
-        )
-        # Return success and the created commission request.
-        return {
-            "success": True,
-            "commission_request": commission_request,
-        }
-    # ValueError means the request data is invalid.
-    except ValueError:
-        raise HTTPException(
-            status_code=400,
-            detail="Invalid commission request data",
-        )
+    return create_commission_request(
+        db,
+        client_id=current_user.id,
+        vendor_id=vendor_id,
+        request_in=request_in
+    )
