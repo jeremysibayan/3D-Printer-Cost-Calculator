@@ -1,5 +1,5 @@
-from backend.src.app.models import  Printer, User, Material, SavedConfiguration, Post, Job, CommissionRequest, PrintQueueItem
-from backend.src.app.schemas import UserCreate
+from app.models import  Printer, User, Material, SavedConfiguration, Post, Job, CommissionRequest, PrintQueueItem
+from app.schemas import UserCreate
 
 print("Models imported successfully!")
 print("Pydantic schemas imported successfully!")

@@ -13,7 +13,7 @@ from sqlalchemy.orm import relationship
 
 from database import Base
 
-from backend.src.app.models.material import MaterialType
+from app.models.material import MaterialType
 
 def enum_column(enum_class, name):
 	"""Create a SQLAlchemy enum column."""

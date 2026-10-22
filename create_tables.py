@@ -1,5 +1,5 @@
 from database import Base, engine
-import backend.src.app.models.models as models
+import app.models.models as models
 
 Base.metadata.create_all(bind=engine)
 
