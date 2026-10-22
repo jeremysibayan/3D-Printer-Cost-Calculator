@@ -11,4 +11,9 @@ dependencies = [
     "pyjwt",
     "pwdlib[argon2]",
     "pydantic[email]",
+    "httpx>=0.28.1",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "unit_tests"]
+testpaths = ["unit_tests"]
