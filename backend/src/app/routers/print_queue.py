@@ -28,7 +28,7 @@ def list_print_queue(
     current_user=Depends(get_current_user),
 ):
     try:
-        return get_print_queue_item(
+        return get_print_queue_items(
             db=db,
         )
     except PermissionError:
