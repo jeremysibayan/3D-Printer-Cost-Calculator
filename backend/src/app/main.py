@@ -21,7 +21,7 @@ app = FastAPI(
     version="1.0.0",
 )
 
-"""
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -44,7 +44,7 @@ async def log_requests(request: Request, call_next):
         elapsed_ms,
     )
     return response
-"""
+
 
 app.include_router(user.router, prefix="/api", tags=["Authentication and Users"])
 app.include_router(cost_calculator.router, prefix="/api", tags=["Cost Calculator"])
