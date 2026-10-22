@@ -1,4 +1,4 @@
-from database import Base
+from app.core.database import Base
 from app.models import  Printer, User, Material, SavedConfiguration, Post, Job, CommissionRequest, PrintQueueItem
 
 print("Models imported successfully!")

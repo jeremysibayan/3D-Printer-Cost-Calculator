@@ -10,7 +10,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import relationship
 
-from database import Base
+from app.core.database import Base
 
 
 def enum_column(enum_class, name):

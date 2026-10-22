@@ -9,7 +9,7 @@ from app.core.auth import (
 
 from app.models.user import User
 from app.schemas.token import Token
-from app.schemas.user import UserCreate, UserUpdate, UserLogin
+from app.schemas.user import UserCreate, UserUpdate, LoginRequest
 
 def create_user(db: Session, user_in: UserCreate) -> User:
     existing_user = (
@@ -43,7 +43,7 @@ def create_user(db: Session, user_in: UserCreate) -> User:
 
 def authenticate_user(
     db: Session,
-    login_data: UserLogin,
+    login_data: LoginRequest,
 ) -> User | None:
     user = (
         db.query(User)

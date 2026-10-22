@@ -6,11 +6,11 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.models import QueueStatus
 
 
-class ORMBaseSchema(BaseModel):
+class ORMBaseItemSchema(BaseModel):
 	model_config = ConfigDict(from_attributes=True)
 
 
-class PrintQueueBase(BaseModel):
+class PrintQueueItemBase(BaseModel):
 	job_id: int = Field(gt=0)
 	queue_status: QueueStatus = QueueStatus.QUEUED
 	progress_percentage: int = Field(default=0, ge=0, le=100)
@@ -20,11 +20,11 @@ class PrintQueueBase(BaseModel):
 	completed_at: Optional[datetime] = None
 
 
-class PrintQueueCreate(PrintQueueBase):
+class PrintQueueItemCreate(PrintQueueItemBase):
 	pass
 
 
-class PrintQueueUpdate(BaseModel):
+class PrintQueueItemUpdate(BaseModel):
 	queue_status: Optional[QueueStatus] = None
 	progress_percentage: Optional[int] = Field(default=None, ge=0, le=100)
 	time_remaining: Optional[float] = Field(default=None, ge=0)
@@ -33,6 +33,6 @@ class PrintQueueUpdate(BaseModel):
 	completed_at: Optional[datetime] = None
 
 
-class PrintQueueRead(ORMBaseSchema, PrintQueueBase):
+class PrintQueueItemRead(ORMBaseItemSchema, PrintQueueItemBase):
 	id: int
 	vendor_id: int

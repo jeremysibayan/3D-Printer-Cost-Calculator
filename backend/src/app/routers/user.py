@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import get_current_user
-from app.core.database import get_db
+from  app.core.database import get_db
 from app.schemas.token import Token
 from app.schemas.user import UserCreate, LoginRequest, UserRead, UserUpdate
 from app.services.user import (authenticate_user, create_user, delete_user, issue_access_token, update_user)
