@@ -33,8 +33,9 @@ def get_saved_configuration(
 
 def get_saved_configurations(
     db: Session,
+    vendor_id: int,
 ) -> list[SavedConfiguration]:
-    return db.query(SavedConfiguration).all()
+      return db.query(SavedConfiguration).filter(SavedConfiguration.vendor_id == vendor_id).all()
 
 
 def update_saved_configuration(

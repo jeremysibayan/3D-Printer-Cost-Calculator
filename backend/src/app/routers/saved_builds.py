@@ -33,7 +33,7 @@ def get_all_saved_builds(
     current_user=Depends(get_current_user),
 ):
     try:
-        return get_saved_configurations(db)
+        return get_saved_configurations(db, current_user.id)
     except PermissionError:
         raise HTTPException(
             status_code=401,
