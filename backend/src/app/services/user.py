@@ -86,7 +86,7 @@ def update_user(
     if user is None:
         raise LookupError("User not found")
 
-    update_data = user_in.model__dump(exclude_unset = True)
+    update_data = user_in.model_dump(exclude_unset = True)
 
     for field, value in update_data.items():
         setattr(user, field, value)

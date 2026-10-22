@@ -8,7 +8,7 @@ from app.crud.printqueueitem import (
     create_print_queue_item,
     delete_print_queue_item,
     get_print_queue_item,
-    get_print_queue_item,
+    get_print_queue_items,
     update_print_queue_item,
 )
 

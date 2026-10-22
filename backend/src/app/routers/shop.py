@@ -78,7 +78,7 @@ def create_listing(
 
 #A vendor updates an existing product listing
 # Allows an authenticated vendor to update their own listing.
-@router.put("/api/shop/{listing_id}", response_model=PostRead)
+@router.put("/shop/{listing_id}", response_model=PostRead)
 def update_listing(
     listing_id: int,
     listing_in: PostUpdate,
