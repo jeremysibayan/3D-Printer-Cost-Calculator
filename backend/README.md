@@ -5,3 +5,6 @@
 3 - Ensure that you are using python interpreter located at "3D-Printer-Cost-Calculator\backend\.venv\python.exe",  
 4 - Still in the "backend" folder, use the following command: "uvicorn app.main:app --reload --app-dir src"
 5 - Enter the following link into your browser to view the backend: "http://127.0.0.1:8000/docs"
+6 - Register a test account under /api/users
+7 - Login into the account under /api/auth/login. It will return an access token
+8 - Authorize the account by pasting the token using the button at the top of the swagger page
