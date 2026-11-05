@@ -1,1 +1,7 @@
-// This is a placeholder for api.js (Remove this line when starting)
+import axios from 'axios';
+
+const api = axios.create({
+    baseURL: 'http://localhost:8000', // Based off backend work
+});
+
+export default api;
