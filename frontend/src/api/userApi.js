@@ -6,9 +6,6 @@
         Authorization: `Bearer ${localStorage.getItem("token")}`,
     },
     });
-/////////////////////////////////////////////////////////////////////////////
-    //  ADD "/api/auth/login" LATER, WHEN DOING AUTHENTICATION WORK 
-/////////////////////////////////////////////////////////////////////////////
 
     //Create a new user account 
     export const createNewUser = async (userData) => {
@@ -32,4 +29,9 @@
     export const deleteCurrentUser = async (userId) => {
     const response = await api.delete(`/api/users/${userId}`, authConfig());
     return response.data;
+    };
+
+    export const loginUser = async (loginData) => {
+        const response = await api.post("/api/auth/login", loginData);
+        return response.data;
     };
