@@ -1,6 +1,6 @@
 import React from "react";
 import {
-  NavLink,
+  Link,
   Outlet,
   useNavigate,
 } from "react-router-dom";
@@ -8,7 +8,11 @@ import {
 import { useAuth } from "../context/AuthContext";
 
 function AppLayout() {
-  const { user, logout } = useAuth();
+  const {
+    user,
+    logout,
+  } = useAuth();
+
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -16,44 +20,26 @@ function AppLayout() {
     navigate("/login", { replace: true });
   };
 
-  const navigationLinks = [
-    { path: "/dashboard", label: "Dashboard" },
-    { path: "/calculator", label: "Cost Calculator" },
-    { path: "/saved-builds", label: "Saved Builds" },
-    { path: "/print-queue", label: "Print Queue" },
-    { path: "/shop", label: "Shop" },
-  ];
-
   return (
     <div>
       <header>
-        <NavLink to="/dashboard">
-          <strong>PrintCost</strong>
-        </NavLink>
+        <nav>
+          <Link to="/dashboard">
+            PrintCost
+          </Link>
 
-        <nav aria-label="Main navigation">
-          {navigationLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              className={({ isActive }) =>
-                isActive ? "active" : ""
-              }
-            >
-              {link.label}
-            </NavLink>
-          ))}
-        </nav>
+          <Link to="/dashboard">
+            Dashboard
+          </Link>
 
-        <div>
-          <NavLink to="/profile">
-            {user?.username || "Profile"}
-          </NavLink>
+          <span>
+            {user ? `Signed in as ${user.username}` : "Signed in"}
+          </span>
 
           <button type="button" onClick={handleLogout}>
             Log Out
           </button>
-        </div>
+        </nav>
       </header>
 
       <main>
