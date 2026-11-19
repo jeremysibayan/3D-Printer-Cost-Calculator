@@ -11,7 +11,6 @@ function Register() {
     username: "",
     email: "",
     password: "",
-    confirmPassword: "",
     role: "client",
   });
 
@@ -21,39 +20,24 @@ function Register() {
   const handleChange = (event) => {
     const { name, value } = event.target;
 
-    setFormData((currentData) => ({
-      ...currentData,
+    setFormData({
+      ...formData,
       [name]: value,
-    }));
+    });
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
-
-    if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match.");
-      return;
-    }
-
     setIsSubmitting(true);
 
     try {
-      const {
-        confirmPassword,
-        ...userData
-      } = formData;
-
-      await register(userData);
-
-      navigate("/login", {
-        replace: true,
-        state: { registered: true },
-      });
-    } catch (requestError) {
+      await register(formData);
+      navigate("/login");
+    } catch (error) {
       setError(
-        requestError.response?.data?.detail ||
-          "Registration failed. Please review your information."
+        error.response?.data?.detail ||
+          "Registration failed. Please try again."
       );
     } finally {
       setIsSubmitting(false);
@@ -74,7 +58,6 @@ function Register() {
             type="text"
             value={formData.username}
             onChange={handleChange}
-            autoComplete="username"
             required
           />
         </div>
@@ -88,7 +71,20 @@ function Register() {
             type="email"
             value={formData.email}
             onChange={handleChange}
-            autoComplete="email"
+            required
+          />
+        </div>
+
+        <div>
+          <label htmlFor="password">Password</label>
+
+          <input
+            id="password"
+            name="password"
+            type="password"
+            minLength="8"
+            value={formData.password}
+            onChange={handleChange}
             required
           />
         </div>
@@ -101,50 +97,16 @@ function Register() {
             name="role"
             value={formData.role}
             onChange={handleChange}
-            required
           >
             <option value="client">Client</option>
             <option value="vendor">Vendor</option>
           </select>
         </div>
 
-        <div>
-          <label htmlFor="password">Password</label>
-
-          <input
-            id="password"
-            name="password"
-            type="password"
-            value={formData.password}
-            onChange={handleChange}
-            autoComplete="new-password"
-            minLength="8"
-            required
-          />
-        </div>
-
-        <div>
-          <label htmlFor="confirmPassword">
-            Confirm Password
-          </label>
-
-          <input
-            id="confirmPassword"
-            name="confirmPassword"
-            type="password"
-            value={formData.confirmPassword}
-            onChange={handleChange}
-            autoComplete="new-password"
-            required
-          />
-        </div>
-
         {error && <p role="alert">{error}</p>}
 
         <button type="submit" disabled={isSubmitting}>
-          {isSubmitting
-            ? "Creating Account..."
-            : "Create Account"}
+          {isSubmitting ? "Creating Account..." : "Register"}
         </button>
       </form>
 

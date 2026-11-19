@@ -1,16 +1,11 @@
 import React, { useState } from "react";
-import {
-  Link,
-  useLocation,
-  useNavigate,
-} from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
 
 function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
 
   const [formData, setFormData] = useState({
     username_or_email: "",
@@ -23,10 +18,10 @@ function Login() {
   const handleChange = (event) => {
     const { name, value } = event.target;
 
-    setFormData((currentData) => ({
-      ...currentData,
+    setFormData({
+      ...formData,
       [name]: value,
-    }));
+    });
   };
 
   const handleSubmit = async (event) => {
@@ -36,14 +31,10 @@ function Login() {
 
     try {
       await login(formData);
-
-      const destination =
-        location.state?.from?.pathname || "/dashboard";
-
-      navigate(destination, { replace: true });
-    } catch (requestError) {
+      navigate("/dashboard");
+    } catch (error) {
       setError(
-        requestError.response?.data?.detail ||
+        error.response?.data?.detail ||
           "Login failed. Please check your credentials."
       );
     } finally {
@@ -54,12 +45,6 @@ function Login() {
   return (
     <main>
       <h1>Log In</h1>
-
-      {location.state?.registered && (
-        <p role="status">
-          Account created successfully. You can now log in.
-        </p>
-      )}
 
       <form onSubmit={handleSubmit}>
         <div>
@@ -73,7 +58,6 @@ function Login() {
             type="text"
             value={formData.username_or_email}
             onChange={handleChange}
-            autoComplete="username"
             required
           />
         </div>
@@ -87,7 +71,6 @@ function Login() {
             type="password"
             value={formData.password}
             onChange={handleChange}
-            autoComplete="current-password"
             required
           />
         </div>
