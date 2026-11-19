@@ -6,76 +6,42 @@ import {
   Routes,
 } from "react-router-dom";
 
-import AppLayout from "./components/AppLayout";
-import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 
 function TemporaryPage({ title }) {
   return (
-    <section>
+    <main>
       <h1>{title}</h1>
-      <p>This page will be completed in its assigned section.</p>
-    </section>
+      <p>This page will be completed next.</p>
+    </main>
   );
 }
 
 function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
+    <AuthProvider>
+      <BrowserRouter>
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
 
           <Route path="/login" element={<Login />} />
+
           <Route path="/register" element={<Register />} />
 
           <Route
-            element={
-              <ProtectedRoute>
-                <AppLayout />
-              </ProtectedRoute>
-            }
-          >
-            <Route
-              path="/dashboard"
-              element={<TemporaryPage title="Dashboard" />}
-            />
-
-            <Route
-              path="/calculator"
-              element={<TemporaryPage title="Cost Calculator" />}
-            />
-
-            <Route
-              path="/saved-builds"
-              element={<TemporaryPage title="Saved Builds" />}
-            />
-
-            <Route
-              path="/print-queue"
-              element={<TemporaryPage title="Print Queue" />}
-            />
-
-            <Route
-              path="/shop"
-              element={<TemporaryPage title="Shop" />}
-            />
-
-            <Route
-              path="/profile"
-              element={<TemporaryPage title="Profile" />}
-            />
-          </Route>
+            path="/dashboard"
+            element={<TemporaryPage title="Dashboard" />}
+          />
 
           <Route
             path="*"
-            element={<Navigate to="/" replace />}
+            element={<TemporaryPage title="Page Not Found" />}
           />
         </Routes>
-      </AuthProvider>
-    </BrowserRouter>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 
