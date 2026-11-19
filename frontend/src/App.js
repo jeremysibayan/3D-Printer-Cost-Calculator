@@ -7,15 +7,17 @@ import {
 } from "react-router-dom";
 
 import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
+import AppLayout from "./components/AppLayout";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 
 function TemporaryPage({ title }) {
   return (
-    <main>
+    <section>
       <h1>{title}</h1>
       <p>This page will be completed next.</p>
-    </main>
+    </section>
   );
 }
 
@@ -30,10 +32,14 @@ function App() {
 
           <Route path="/register" element={<Register />} />
 
-          <Route
-            path="/dashboard"
-            element={<TemporaryPage title="Dashboard" />}
-          />
+          <Route element={<ProtectedRoute />}>
+            <Route element={<AppLayout />}>
+              <Route
+                path="/dashboard"
+                element={<TemporaryPage title="Dashboard" />}
+              />
+            </Route>
+          </Route>
 
           <Route
             path="*"
