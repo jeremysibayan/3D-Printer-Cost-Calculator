@@ -30,6 +30,7 @@ def list_print_queue(
     try:
         return get_print_queue_items(
             db=db,
+            vendor_id=current_user.id,
         )
     except PermissionError:
         raise HTTPException(
@@ -38,14 +39,19 @@ def list_print_queue(
         )
 
 #Add a build to the print queue
-@router.post("/print-queue", response_model=PrintQueueItemRead)
+@router.post("/print-queue", response_model=PrintQueueItemRead, status_code=201)
 def add_queue_item(
     queue_item_in: PrintQueueItemCreate,
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
     try:
-        return create_print_queue_item(db, current_user.id, queue_item_in)
+        queue_item = create_print_queue_item(db=db, vendor_id=current_user.id, queue_in=queue_item_in)
+
+        return {
+            "success": True,
+            "queue_item": queue_item,
+        }
     except ValueError:
         raise HTTPException(
             status_code=400,
@@ -58,7 +64,7 @@ def add_queue_item(
         )
 
 #Update a queued job's status
-@router.put("/print-queue/{queue_item_id}", response_model=PrintQueueItemUpdate)
+@router.put("/print-queue/{queue_item_id}", response_model=PrintQueueItemRead)
 def update_queue_item(
     queue_item_id: int,
     queue_item_in: PrintQueueItemUpdate,
@@ -66,7 +72,13 @@ def update_queue_item(
     current_user=Depends(get_current_user),
 ):
     try:
-        return update_print_queue_item(db, queue_item_id, queue_item_in)
+        queue_item = update_print_queue_item(db=db, queue_item_id=queue_item_id, vendor_id=current_user.id, queue_in=queue_item_in)
+
+        return {
+            "success": True,
+            "queue_item": queue_item,
+        }
+    
     except LookupError:
         raise HTTPException(
             status_code=404,
@@ -90,8 +102,18 @@ def remove_queue_item(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    if get_print_queue_item(db, queue_item_id) is None:
-        raise HTTPException(status_code=404, detail="Print queue item not found")
+    try:
+        delete_print_queue_item(db=db, queue_item_id=queue_item_id, vendor_id=current_user.id)
+        return {"success": True}
 
-    delete_print_queue_item(db, queue_item_id)
-    return {"success": True}
+    except LookupError:
+        raise HTTPException(
+            status_code=404,
+            detail="Print-queue item not found",
+        )
+
+    except PermissionError:
+        raise HTTPException(
+            status_code=401,
+            detail="Authentication is required",
+        )
