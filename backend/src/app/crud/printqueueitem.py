@@ -27,22 +27,38 @@ def create_print_queue_item(
 def get_print_queue_item(
     db: Session,
     queue_item_id: int,
+    vendor_id: int,
 ) -> PrintQueueItem | None:
-    return db.get(PrintQueueItem, queue_item_id)
+    return (
+        db.query(PrintQueueItem)
+        .filter(
+            PrintQueueItem.id == queue_item_id,
+            PrintQueueItem.vendor_id == vendor_id,
+        )
+        .first()
+    )
 
 
 def get_print_queue_items(
     db: Session,
+    vendor_id: int,
 ) -> list[PrintQueueItem]:
-    return db.query(PrintQueueItem).all()
+    return (
+        db.query(PrintQueueItem)
+        .filter(
+            PrintQueueItem.vendor_id == vendor_id,
+        )
+        .all()
+    )
 
 
 def update_print_queue_item(
     db: Session,
     queue_item_id: int,
+    vendor_id: int,
     queue_in: PrintQueueItemUpdate,
 ) -> PrintQueueItem:
-    db_queue_item = db.get(PrintQueueItem, queue_item_id)
+    db_queue_item = get_print_queue_item(db, queue_item_id, vendor_id)
 
     if db_queue_item is None:
         raise LookupError("Print queue item not found")
@@ -61,8 +77,9 @@ def update_print_queue_item(
 def delete_print_queue_item(
     db: Session,
     queue_item_id: int,
+    vendor_id: int,
 ) -> PrintQueueItem:
-    db_queue_item = db.get(PrintQueueItem, queue_item_id)
+    db_queue_item = get_print_queue_item(db, queue_item_id, vendor_id)
 
     if db_queue_item is None:
         raise LookupError("Print queue item not found")
