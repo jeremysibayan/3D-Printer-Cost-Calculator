@@ -1,0 +1,101 @@
+/* Make sure site fills entire screen */
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+/* Entire login screen parameters */
+main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #127475;
+  font-family: Arial, sans-serif;
+}
+
+/* Logo picture */
+main img {
+  width: 200px;
+  height: auto;
+  margin-bottom: 5px;
+}
+
+/* Login Title */
+main h1 {
+  margin-bottom: 24px;
+  color: #ff5b32;
+}
+
+/* Login Form Box */
+form {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  background-color: #0e9594;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+form div {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 50px;
+}
+
+/* Text above input boxes */
+label {
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* Input text boxes */
+input {
+  padding: 12px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+/* Login button */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 4px;
+  background-color: #333;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Login button with cursor over it */
+button:hover {
+  background-color: #555;
+}
+
+button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+/* Paragraph text */
+p {
+  color: #ffffff;
+}
+
+/* Error message */
+p[role="alert"] {
+  color: #c62828;
+}
+
+/* Registration link */
+a {
+  color: #f5dfbb;
+  font-weight: bold;
+}   

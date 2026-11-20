@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import "./Login.css";
+import logo from "../assets/loginLogo.png";
 
 import { useAuth } from "../context/AuthContext";
 
@@ -44,6 +46,8 @@ function Login() {
 
   return (
     <main>
+      <img src={logo} alt="Login logo" />
+        
       <h1>Log In</h1>
 
       <form onSubmit={handleSubmit}>
