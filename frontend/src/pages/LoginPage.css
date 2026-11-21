@@ -7,7 +7,7 @@ body,
 }
 
 /* Entire login screen parameters */
-main {
+.login-page {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -18,20 +18,20 @@ main {
 }
 
 /* Logo picture */
-main img {
+.login-page img {
   width: 200px;
   height: auto;
   margin-bottom: 5px;
 }
 
 /* Login Title */
-main h1 {
+.login-page h1 {
   margin-bottom: 24px;
   color: #ff5b32;
 }
 
 /* Login Form Box */
-form {
+.login-page form {
   width: 100%;
   max-width: 400px;
   padding: 32px;
@@ -40,21 +40,21 @@ form {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-form div {
+.login-page form div {
   display: flex;
   flex-direction: column;
   margin-bottom: 50px;
 }
 
 /* Text above input boxes */
-label {
+.login-page label {
   margin-bottom: 6px;
   font-weight: bold;
   color: #ffffff;
 }
 
 /* Input text boxes */
-input {
+.login-page input {
   padding: 12px;
   border: 1px solid #bbb;
   border-radius: 4px;
@@ -62,7 +62,7 @@ input {
 }
 
 /* Login button */
-button {
+.login-page button {
   width: 100%;
   padding: 12px;
   margin-top: 10px;
@@ -75,27 +75,27 @@ button {
 }
 
 /* Login button with cursor over it */
-button:hover {
+.login-page button:hover {
   background-color: #555;
 }
 
-button:disabled {
+.login-page button:disabled {
   background-color: #999;
   cursor: not-allowed;
 }
 
 /* Paragraph text */
-p {
+.login-page p {
   color: #ffffff;
 }
 
 /* Error message */
-p[role="alert"] {
+.login-page p[role="alert"] {
   color: #c62828;
 }
 
 /* Registration link */
-a {
+.login-page a {
   color: #f5dfbb;
   font-weight: bold;
 }   
