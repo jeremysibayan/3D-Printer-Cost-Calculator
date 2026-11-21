@@ -11,6 +11,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import AppLayout from "./components/AppLayout";
 import Login from "./pages/LoginPage";
 import Register from "./pages/RegisterPage";
+import CostBuildPage from "./pages/CostBuildPage";
 
 function TemporaryPage({ title }) {
   return (
@@ -37,6 +38,10 @@ function App() {
               <Route
                 path="/dashboard"
                 element={<TemporaryPage title="Dashboard" />}
+              />
+              <Route
+                path="/build-cost"
+                element={<CostBuildPage />}
               />
             </Route>
           </Route>

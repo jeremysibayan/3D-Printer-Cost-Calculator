@@ -1,0 +1,105 @@
+/* Entire cost-build page */
+main.cost-build-page {
+  display: block;
+  width: 100%;
+  min-height: calc(100vh - 10px);
+  padding: 0;
+}
+
+/* Page title */
+.cost-build-page > h1 {
+  display: none;
+}
+
+/* Left side and right side */
+.cost-build-layout {
+  display: flex;
+  width: 100%;
+  min-height: calc(100vh - 70px);
+}
+
+/* Left panel containing tabs and tab content */
+.input-area {
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  flex-shrink: 0;
+  background-color: #20282e;
+  border-right: 1px solid #303940;
+}
+
+/* Tabs across the top of the left panel */
+.side-tabs {
+  display: flex;
+  width: 100%;
+  background-color: #20282e;
+  border-bottom: 1px solid #303940;
+}
+
+/* Individual tab buttons */
+.side-tabs button {
+  flex: 1;
+  padding: 14px 6px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background-color: transparent;
+  color: #71858e;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* Tab when the mouse is over it */
+.side-tabs button:hover {
+  color: #ffffff;
+  background-color: #29343b;
+}
+
+/* Content underneath the tabs */
+.tab-content {
+  flex: 1;
+  padding: 18px;
+}
+
+/* Placeholder tab headings */
+.tab-content h2 {
+  margin-top: 0;
+  color: #61c4c5;
+  font-size: 14px;
+}
+
+/* Placeholder tab paragraphs */
+.tab-content p {
+  color: #9aaab1;
+  font-size: 13px;
+}
+
+/* Right side containing Cost Analysis */
+.analysis-area {
+  flex: 1;
+  padding: 28px 24px;
+  background-color: #1b2025;
+}
+
+/* Cost Analysis heading */
+.analysis-area h2 {
+  margin-top: 0;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+/* Individual analysis boxes */
+.analysis-box {
+  min-height: 80px;
+  margin-bottom: 16px;
+  padding: 16px;
+  background-color: #293139;
+  border: 1px solid #343e46;
+  border-radius: 8px;
+}
+
+/* Analysis box headings */
+.analysis-box h3 {
+  margin-top: 0;
+  color: #61c4c5;
+  font-size: 13px;
+}   
