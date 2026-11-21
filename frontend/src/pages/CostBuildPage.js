@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import "./CostBuildPage.css";
 
+/* Import this function which sends data to the backend */
+import { calculateTotalCost } from "../api/costCalculatorApi";
+
 /* Import these tabs from components/costBuild/... */
 import PrinterTab from "../components/costBuild/PrinterTab.js";
 import MaterialTab from "../components/costBuild/MaterialTab";
@@ -10,6 +13,144 @@ import BusinessTab from "../components/costBuild/BusinessTab";
 function CostBuildPage() {
   /* Determine which tab is currently selected and open */
   const [activeTab, setActiveTab] = useState("printer");
+  /* Stores all values entered into all four tabs */
+  const [formData, setFormData] = useState({
+    printer: {
+      model_name: "",
+      power_consumption_watts: "",
+      number_of_printers: "",
+      overhead_rate: "",
+    },
+
+    material: {
+      material_type: "",
+      cost_per_gram_or_ml: "",
+      estimated_weight_grams: "",
+    },
+
+    job_details: {
+      desired_strength: "",
+      infill_percentage: "",
+      estimated_print_time_hours: "",
+      support_material_grams: "",
+      copy_quantity: "",
+    },
+
+    business: {
+      electricity_rate: "",
+      labor_hours: "",
+      labor_rate: "",
+      target_profit_margin: "",
+    },
+  });
+
+  /* Stores an error message if the backend request fails */
+  const [error, setError] = useState("");
+
+  /* Lets the page know whether the calculation is currently being processed */
+  const [isCalculating, setIsCalculating] = useState(false);
+
+  /* Update whether a field is being changed or not */
+  const handleFieldChange = (section, event) => {
+    const { name, value } = event.target;
+
+    /* The previous form data is preserved. 
+       Only the selected section and selected field are changed */
+    setFormData((previousData) => ({
+      ...previousData,
+
+      [section]: {
+        ...previousData[section],
+        [name]: value,
+      },
+    }));
+  };
+
+
+  /* Action when the Calculate Cost button is clicked. */
+  const handleCalculate = async (event) => {
+    /* Prevents the browser from refreshing */
+    event.preventDefault();
+    setError("");
+    setResults(null);
+    setIsCalculating(true);
+
+    /* Since backend expects numbers for many fields, convert before sending to backend */
+    const requestData = {
+      printer: {
+        model_name: formData.printer.model_name,
+        power_consumption_watts: Number(
+          formData.printer.power_consumption_watts
+        ),
+        number_of_printers: Number(
+          formData.printer.number_of_printers
+        ),
+        overhead_rate: Number(
+          formData.printer.overhead_rate
+        ),
+      },
+
+      material: {
+        material_type: formData.material.material_type,
+        cost_per_gram_or_ml: Number(
+          formData.material.cost_per_gram_or_ml
+        ),
+        estimated_weight_grams: Number(
+          formData.material.estimated_weight_grams
+        ),
+      },
+
+      job_details: {
+        desired_strength: formData.job_details.desired_strength,
+        infill_percentage: Number(
+          formData.job_details.infill_percentage
+        ),
+        estimated_print_time_hours: Number(
+          formData.job_details.estimated_print_time_hours
+        ),
+        support_material_grams: Number(
+          formData.job_details.support_material_grams
+        ),
+        copy_quantity: Number(
+          formData.job_details.copy_quantity
+        ),
+      },
+
+      business: {
+        electricity_rate: Number(
+          formData.business.electricity_rate
+        ),
+        labor_hours: Number(
+          formData.business.labor_hours
+        ),
+        labor_rate: Number(
+          formData.business.labor_rate
+        ),
+        target_profit_margin: Number(
+          formData.business.target_profit_margin
+        ),
+      },
+    };
+
+    try {
+      /* Call costCalculatorApi.js which sends requestData to the backend */
+      const backendResponse =
+        await calculateTotalCost(requestData);
+
+      /* Save the backend response */
+      setResults(backendResponse);
+    } catch (requestError) {
+      /* Check if backend request fails */
+      setError(
+        requestError.response?.data?.detail ||
+          "The cost calculation failed."
+      );
+    } finally {
+      /* This runs whether the request succeeds or fails */
+      setIsCalculating(false);
+    }
+  };
+
   /* Everything under return will be displayed */
   return (
     <main className="cost-build-page">
