@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import "./Login.css";
+import "./LoginPage.css";
 import logo from "../assets/loginLogo.png";
 
 import { useAuth } from "../context/AuthContext";

@@ -6,6 +6,7 @@ import {
 } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
+import NavigationDock from "./TopNavDock";
 
 function AppLayout() {
   const {
@@ -22,24 +23,9 @@ function AppLayout() {
 
   return (
     <div>
+      {/* Use the universal top nav dock */}
       <header>
-        <nav>
-          <Link to="/dashboard">
-            PrintCost
-          </Link>
-
-          <Link to="/dashboard">
-            Dashboard
-          </Link>
-
-          <span>
-            {user ? `Signed in as ${user.username}` : "Signed in"}
-          </span>
-
-          <button type="button" onClick={handleLogout}>
-            Log Out
-          </button>
-        </nav>
+        <NavigationDock />
       </header>
 
       <main>
