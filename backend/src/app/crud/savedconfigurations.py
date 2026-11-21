@@ -27,8 +27,10 @@ def create_saved_configuration(
 def get_saved_configuration(
     db: Session,
     config_id: int,
+    vendor_id: int
 ) -> SavedConfiguration | None:
-    return db.get(SavedConfiguration, config_id)
+    return db.query(SavedConfiguration).filter(SavedConfiguration.id == config_id, SavedConfiguration.vendor_id == vendor_id).first()
+    
 
 
 def get_saved_configurations(
@@ -41,9 +43,10 @@ def get_saved_configurations(
 def update_saved_configuration(
     db: Session,
     config_id: int,
+    vendor_id: int,
     config_in: SavedConfigurationUpdate,
 ) -> SavedConfiguration:
-    db_config = db.get(SavedConfiguration, config_id)
+    db_config = get_saved_configuration(db, config_id, vendor_id)
 
     if db_config is None:
         raise LookupError("Saved configuration not found")
@@ -62,8 +65,9 @@ def update_saved_configuration(
 def delete_saved_configuration(
     db: Session,
     config_id: int,
+    vendor_id: int,
 ) -> SavedConfiguration:
-    db_config = db.get(SavedConfiguration, config_id)
+    db_config = get_saved_configuration(db, config_id, vendor_id)
 
     if db_config is None:
         raise LookupError("Saved configuration not found")
