@@ -243,23 +243,101 @@ function CostBuildPage() {
           </div>
         </section>
         {/* Sections for the results of the cost calculation*/}
+        {/* Sections for the results of the cost calculation */}
         <section className="analysis-area">
           <h2>Cost Analysis</h2>
 
+          {/* Summary */}
           <div className="analysis-box">
             <h3>Summary</h3>
+
+            {/* Only display calculation information if results exist */}
+            {results && (
+              <>
+                <p>
+                  Total Cost: ${results.summary_breakdown.total_cost}
+                </p>
+
+                <p>
+                  Recommended Price: $
+                  {results.summary_breakdown.recommended_price}
+                </p>
+              </>
+            )}
           </div>
 
+
+          {/* Cost Breakdown */}
           <div className="analysis-box">
             <h3>Cost Breakdown</h3>
+
+            {results && (
+              <>
+                <p>
+                  Material Cost: $
+                  {results.cost_breakdown.material_cost}
+                </p>
+
+                <p>
+                  Electricity Cost: $
+                  {results.cost_breakdown.electricity_cost}
+                </p>
+
+                <p>
+                  Labor Cost: $
+                  {results.cost_breakdown.labor_cost}
+                </p>
+
+                <p>
+                  Overhead Cost: $
+                  {results.cost_breakdown.overhead_cost}
+                </p>
+              </>
+            )}
           </div>
 
+          {/* Recommendation */}
           <div className="analysis-box">
             <h3>Recommendation</h3>
+
+            {results && (
+              <>
+                <p>
+                  Recommended Price: $
+                  {results.quote_recommendation.recommended_price}
+                </p>
+
+                <p>
+                  Profit Margin:{" "}
+                  {results.quote_recommendation.profit_margin_percent}%
+                </p>
+              </>
+            )}
           </div>
 
+
+          {/* Margin Sensitivity */}
           <div className="analysis-box">
             <h3>Margin Sensitivity</h3>
+
+            {results && (
+              <>
+                <p>
+                  10% Margin: $
+                  {results.margin_sensitivity.at_10_percent}
+                </p>
+
+                <p>
+                  20% Margin: $
+                  {results.margin_sensitivity.at_20_percent}
+                </p>
+
+                <p>
+                  30% Margin: $
+                  {results.margin_sensitivity.at_30_percent}
+                </p>
+              </>
+            )}
           </div>
         </section>
       </section>
