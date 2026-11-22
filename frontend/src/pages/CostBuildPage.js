@@ -161,31 +161,28 @@ function CostBuildPage() {
           <div className="side-tabs">
             {/* Establish buttons to change between different tabs */}
             <button
-              type="button"
+              className={activeTab === "printer" ? "active" : ""}
               onClick={() => setActiveTab("printer")}
             >
               Printer
             </button>
-
             <button
-              type="button"
+              className={activeTab === "material" ? "active" : ""}
               onClick={() => setActiveTab("material")}
             >
               Material
             </button>
-
             <button
-              type="button"
-              onClick={() => setActiveTab("job-details")}
-            >
-              Job Details
-            </button>
-
-            <button
-              type="button"
+              className={activeTab === "business" ? "active" : ""}
               onClick={() => setActiveTab("business")}
             >
               Business
+            </button>
+            <button
+              className={activeTab === "job-details" ? "active" : ""}
+              onClick={() => setActiveTab("job-details")}
+            >
+              Job Details
             </button>
           </div>
           {/* Use the content for the selected tab*/}

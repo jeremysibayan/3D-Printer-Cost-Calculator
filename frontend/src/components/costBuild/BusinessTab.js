@@ -3,7 +3,7 @@
 function BusinessTab({ data, onChange }) {
   return (
     <section>
-      <h2>Job Details</h2>
+      <h2>Business Details</h2>
       <label>
         Rate of Electricity
 
