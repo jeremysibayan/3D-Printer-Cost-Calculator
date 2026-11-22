@@ -1,5 +1,3 @@
-import React from "react";
-
 /* data is the current printer information */
 /* onChange is the function used when an input changes */
 function PrinterTab({ data, onChange }) {
