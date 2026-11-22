@@ -7,15 +7,25 @@ function MaterialTab({ data, onChange }) {
       <label>
         Material Type
 
-        <input
-          type="text"
-
-          name="material_type"
-
-          value={data.material_type}
-
-          onChange={onChange}
-        />
+        <div className="option-buttons">
+          {["PLA", "PETG", "ABS", "TPU", "Resin"].map((material) => (
+            <button
+              type="button"
+              key={material}
+              className={data.material_type === material ? "selected" : ""}
+              onClick={() =>
+                onChange({
+                  target: {
+                    name: "material_type",
+                    value: material,
+                  },
+                })
+              }
+            >
+              {material}
+            </button>
+          ))}
+        </div>
       </label>
       <label>
          <span>

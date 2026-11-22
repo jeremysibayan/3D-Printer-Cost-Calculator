@@ -166,3 +166,28 @@ main.cost-build-page {
   color: #61c4c5;
   font-size: 13px;
 }   
+
+/* Customize button options for the tabs */
+.option-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.option-buttons button {
+  padding: 10px;
+
+  background-color: #293139;
+  color: #71858e;
+
+  border: 1px solid #3b474f;
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+/* Selected material option */
+.option-buttons button.selected {
+  color: #61c4c5;
+  border-color: #61c4c5;
+}
