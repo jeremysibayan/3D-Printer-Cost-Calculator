@@ -3,7 +3,7 @@
 function JobDetailsTab({ data, onChange }) {
   return (
     <section>
-      <h2>Job Details</h2>
+      <h2>JOB DETAILS</h2>
       <label>
         Desired Strength
 
@@ -18,7 +18,9 @@ function JobDetailsTab({ data, onChange }) {
         />
       </label>
       <label>
-        Infill Percentage
+         <span>
+          Infill Percentage <span className="unit-label">%</span>
+        </span>
 
         <input
           type="number"
@@ -31,7 +33,9 @@ function JobDetailsTab({ data, onChange }) {
         />
       </label>
       <label>
-        Estimated Print Time
+         <span>
+          Estimated Print Time <span className="unit-label">Hrs</span>
+        </span>
 
         <input
           type="number"
@@ -44,7 +48,9 @@ function JobDetailsTab({ data, onChange }) {
         />
       </label>
        <label>
-        Weight of Supports
+         <span>
+          Weight of Supports <span className="unit-label">Grams</span>
+        </span>
 
         <input
           type="number"

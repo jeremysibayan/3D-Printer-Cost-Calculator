@@ -3,7 +3,7 @@
 function MaterialTab({ data, onChange }) {
   return (
     <section>
-      <h2>Material Information</h2>
+      <h2>MATERIAL INFORMATION</h2>
       <label>
         Material Type
 
@@ -18,7 +18,9 @@ function MaterialTab({ data, onChange }) {
         />
       </label>
       <label>
-        Cost per Unit
+         <span>
+          Cost per Unit <span className="unit-label">$/kg</span>
+        </span>
 
         <input
           type="number"
@@ -31,7 +33,9 @@ function MaterialTab({ data, onChange }) {
         />
       </label>
       <label>
-        Estimated Weight
+        <span>
+          Estimated Weight <span className="unit-label">Grams</span>
+        </span>
 
         <input
           type="number"

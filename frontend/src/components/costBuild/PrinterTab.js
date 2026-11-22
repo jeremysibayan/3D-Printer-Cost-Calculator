@@ -3,7 +3,7 @@
 function PrinterTab({ data, onChange }) {
   return (
     <section>
-      <h2>Printer Information</h2>
+      <h2>PRINTER INFORMATION</h2>
       <label>
         Printer Model
 
@@ -20,8 +20,10 @@ function PrinterTab({ data, onChange }) {
           onChange={onChange}
         />
       </label>
-      <label>
-        Power Consumption (Watts)
+       <label>
+        <span>
+          Power Consumption <span className="unit-label">Watts</span>
+        </span>
 
         <input
           type="number"
@@ -47,7 +49,9 @@ function PrinterTab({ data, onChange }) {
         />
       </label>
       <label>
-        Overhead Rate
+        <span>
+          Overhead Rate <span className="unit-label">$/hr</span>
+        </span>
 
         <input
           type="number"

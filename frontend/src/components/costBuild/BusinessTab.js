@@ -3,9 +3,11 @@
 function BusinessTab({ data, onChange }) {
   return (
     <section>
-      <h2>Business Details</h2>
+      <h2>BUSINESS DETAILS</h2>
       <label>
-        Rate of Electricity
+        <span>
+          Rate of Electricity <span className="unit-label">$/kWh</span>
+        </span>
 
         <input
           type="text"
@@ -18,7 +20,9 @@ function BusinessTab({ data, onChange }) {
         />
       </label>
       <label>
-        Hours of Labor Required
+         <span>
+          Hours of Labor Required <span className="unit-label">hrs</span>
+        </span>
 
         <input
           type="number"
@@ -31,7 +35,9 @@ function BusinessTab({ data, onChange }) {
         />
       </label>
       <label>
-        Labor Rate
+         <span>
+          Labor Rate <span className="unit-label">$/hr</span>
+        </span>
 
         <input
           type="number"
