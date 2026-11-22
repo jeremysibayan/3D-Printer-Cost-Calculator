@@ -73,6 +73,37 @@ main.cost-build-page {
   padding: 18px;
 }
 
+/* Organize the contents inside each tab */
+.tab-content section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Organize each label and its input */
+.tab-content label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #FFFFFF
+}
+
+/* Customize the input boxes */
+.tab-content input {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 10px 12px;
+
+  background-color: #41505d;
+  color: white;
+
+  border: 1px solid #3b474f;
+  border-radius: 6px;
+
+  font-size: 14px;
+}
+
 /* Placeholder tab headings */
 .tab-content h2 {
   margin-top: 0;
@@ -82,7 +113,7 @@ main.cost-build-page {
 
 /* Placeholder tab paragraphs */
 .tab-content p {
-  color: #9aaab1;
+  color: #0E9594;
   font-size: 13px;
 }
 
