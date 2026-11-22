@@ -50,6 +50,9 @@ function CostBuildPage() {
   /* Lets the page know whether the calculation is currently being processed */
   const [isCalculating, setIsCalculating] = useState(false);
 
+  /* Store results the backend gives*/
+  const [results, setResults] = useState(null);
+
   /* Update whether a field is being changed or not */
   const handleFieldChange = (section, event) => {
     const { name, value } = event.target;
@@ -66,14 +69,11 @@ function CostBuildPage() {
     }));
   };
 
-
   /* Action when the Calculate Cost button is clicked. */
-  const handleCalculate = async (event) => {
-    /* Prevents the browser from refreshing */
-    event.preventDefault();
-    setError("");
-    setResults(null);
-    setIsCalculating(true);
+    const handleCalculate = async () => {
+      setError("");
+      setResults(null);
+      setIsCalculating(true);
 
     /* Since backend expects numbers for many fields, convert before sending to backend */
     const requestData = {
@@ -190,13 +190,56 @@ function CostBuildPage() {
           </div>
           {/* Use the content for the selected tab*/}
           <div className="tab-content">
-            {activeTab === "printer" && <PrinterTab />}
 
-            {activeTab === "material" && <MaterialTab />}
+            {/* Give PrinterTab its current data and a way to change it */}
+            {activeTab === "printer" && (
+              <PrinterTab
+                data={formData.printer}
+                onChange={(event) =>
+                  handleFieldChange("printer", event)
+                }
+              />
+            )}
 
-            {activeTab === "job-details" && <JobDetailsTab />}
+            {/* Give MaterialTab its current data and a way to change it */}
+            {activeTab === "material" && (
+              <MaterialTab
+                data={formData.material}
+                onChange={(event) =>
+                  handleFieldChange("material", event)
+                }
+              />
+            )}
 
-            {activeTab === "business" && <BusinessTab />}
+            {/* Give JobDetailsTab its current data and a way to change it */}
+            {activeTab === "job-details" && (
+              <JobDetailsTab
+                data={formData.job_details}
+                onChange={(event) =>
+                  handleFieldChange("job_details", event)
+                }
+              />
+            )}
+
+            {/* Give BusinessTab its current data and a way to change it */}
+            {activeTab === "business" && (
+              <BusinessTab
+                data={formData.business}
+                onChange={(event) =>
+                  handleFieldChange("business", event)
+                }
+              />
+            )}
+
+            {/* Calculate using all information entered into the tabs */}
+            <button
+              type="button"
+              onClick={handleCalculate}
+              disabled={isCalculating}
+            >
+              {isCalculating ? "Calculating..." : "Calculate Cost"}
+            </button>
+
           </div>
         </section>
         {/* Sections for the results of the cost calculation*/}
