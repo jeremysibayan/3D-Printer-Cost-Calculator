@@ -47,4 +47,4 @@ function MaterialTab({ data, onChange }) {
   );
 }
 
-export default PrinterTab;
+export default MaterialsTab;
