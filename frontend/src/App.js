@@ -12,6 +12,7 @@ import AppLayout from "./components/AppLayout";
 import Login from "./pages/LoginPage";
 import Register from "./pages/RegisterPage";
 import CostBuildPage from "./pages/CostBuildPage";
+import Profile from "./pages/Profile";
 
 function TemporaryPage({ title }) {
   return (
@@ -42,6 +43,12 @@ function App() {
               <Route
                 path="/build-cost"
                 element={<CostBuildPage />}
+              />
+              <Route
+                path="/profile" element={<Profile />}
+              />
+              <Route
+                path ="/account" element={<Profile />}
               />
             </Route>
           </Route>
