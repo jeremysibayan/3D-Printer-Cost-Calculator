@@ -12,7 +12,9 @@ import AppLayout from "./components/AppLayout";
 import Login from "./pages/LoginPage";
 import Register from "./pages/RegisterPage";
 import CostBuildPage from "./pages/CostBuildPage";
+import SavedBuildsPage from "./pages/SavedBuildsPage";
 import Profile from "./pages/Profile";
+
 
 function TemporaryPage({ title }) {
   return (
@@ -45,11 +47,16 @@ function App() {
                 element={<CostBuildPage />}
               />
               <Route
+                path="/saved-builds"
+                element={<SavedBuildsPage/>}
+              />
+              <Route
                 path="/profile" element={<Profile />}
               />
               <Route
                 path ="/account" element={<Profile />}
               />
+              
             </Route>
           </Route>
 
