@@ -49,18 +49,25 @@ function BusinessTab({ data, onChange }) {
           onChange={onChange}
         />
       </label>
-       <label>
-        Target Profit Margin
+      <label>
+        <span>
+        Target Profit Margin <span className="unit-label">%</span>
+        </span>
+        <div className="slider-container">
+          <input
+            type="range"
+            name="target_profit_margin"
+            min="0"
+            max="300"
+            step="1"
+            value={data.target_profit_margin}
+            onChange={onChange}
+          />
 
-        <input
-          type="number"
-
-          name="target_profit_margin"
-
-          value={data.target_profit_margin}
-
-          onChange={onChange}
-        />
+          <span className="slider-value">
+            {data.target_profit_margin}%
+          </span>
+        </div>
       </label>
     </section>
   );
