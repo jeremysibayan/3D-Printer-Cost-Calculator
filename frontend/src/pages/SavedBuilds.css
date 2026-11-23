@@ -1,0 +1,25 @@
+/* 
+.saved-builds-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.saved-builds-heading {
+    margin-bottom: 2rem;
+}
+
+.saved-builds-heading h1 {
+    margin-bottom: 0.5rem;
+}
+
+.saved-builds-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 360px) 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.saved-build-form,
+.saved-build-card */
