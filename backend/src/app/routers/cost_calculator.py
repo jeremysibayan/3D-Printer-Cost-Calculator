@@ -27,10 +27,9 @@ from app.services.cost_calculator import (
 router = APIRouter()
 
 #Calculate the cost 
-@router.post("/cost-calculator", response_model=CostCalculatorResponse,)
+@router.post("/cost-calculator", response_model=CostCalculatorResponse, dependencies=[Depends(get_current_user)])
 def calculate_printing_cost(
     calculator_in: CostCalculatorCreate,
-    current_user=Depends(get_current_user),
 ):
     try:
         calculation = calculate_cost(calculator_in=calculator_in,)
@@ -47,10 +46,9 @@ def calculate_printing_cost(
     
 
 #Input printer data for calculation
-@router.post("/cost-calculator/printer", response_model=PrinterResponse)
+@router.post("/cost-calculator/printer", response_model=PrinterResponse, dependencies=[Depends(get_current_user)])
 def submit_printer(
     printer_in: PrinterCalculation,
-    current_user=Depends(get_current_user),
 ):
     try:
         printer = submit_printer_info(printer_in)
@@ -68,10 +66,9 @@ def submit_printer(
     
 
 #Input material data for calculation
-@router.post("/cost-calculator/material", response_model=MaterialResponse)
+@router.post("/cost-calculator/material", response_model=MaterialResponse, dependencies=[Depends(get_current_user)])
 def submit_material(
     material_in: MaterialCalculation,
-    current_user=Depends(get_current_user),
 ):
     try:
         material = submit_material_info(material_in)
@@ -87,10 +84,9 @@ def submit_material(
         ) from error
 
 #Input job details for calculation
-@router.post("/cost-calculator/job-details", response_model=JobDetailsResponse)
+@router.post("/cost-calculator/job-details", response_model=JobDetailsResponse, dependencies=[Depends(get_current_user)])
 def submit_job_information(
     job_details_in: JobDetailsCreate,
-    current_user=Depends(get_current_user),
 ):    
     try:
         job_details = submit_job_details(job_details_in)
@@ -106,10 +102,9 @@ def submit_job_information(
         ) from error
 
 #Input business details for calculation
-@router.post("/cost-calculator/business", response_model=BusinessResponse)
+@router.post("/cost-calculator/business", response_model=BusinessResponse, dependencies=[Depends(get_current_user)])
 def submit_business_information(
     business_in: BusinessCreate,
-    current_user=Depends(get_current_user),
 ):
     try:
         business = submit_business_info(business_in)

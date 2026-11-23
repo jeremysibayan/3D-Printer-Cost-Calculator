@@ -6,76 +6,60 @@ import {
   Routes,
 } from "react-router-dom";
 
-import AppLayout from "./components/AppLayout";
-import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
+import ProtectedRoute from "./components/ProtectedRoute";
+import AppLayout from "./components/AppLayout";
+import Login from "./pages/LoginPage";
+import Register from "./pages/RegisterPage";
+import CostBuildPage from "./pages/CostBuildPage";
+import Profile from "./pages/Profile";
 
 function TemporaryPage({ title }) {
   return (
     <section>
       <h1>{title}</h1>
-      <p>This page will be completed in its assigned section.</p>
+      <p>This page will be completed next.</p>
     </section>
   );
 }
 
 function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
+    <AuthProvider>
+      <BrowserRouter>
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
 
           <Route path="/login" element={<Login />} />
+
           <Route path="/register" element={<Register />} />
 
-          <Route
-            element={
-              <ProtectedRoute>
-                <AppLayout />
-              </ProtectedRoute>
-            }
-          >
-            <Route
-              path="/dashboard"
-              element={<TemporaryPage title="Dashboard" />}
-            />
-
-            <Route
-              path="/calculator"
-              element={<TemporaryPage title="Cost Calculator" />}
-            />
-
-            <Route
-              path="/saved-builds"
-              element={<TemporaryPage title="Saved Builds" />}
-            />
-
-            <Route
-              path="/print-queue"
-              element={<TemporaryPage title="Print Queue" />}
-            />
-
-            <Route
-              path="/shop"
-              element={<TemporaryPage title="Shop" />}
-            />
-
-            <Route
-              path="/profile"
-              element={<TemporaryPage title="Profile" />}
-            />
+          <Route element={<ProtectedRoute />}>
+            <Route element={<AppLayout />}>
+              <Route
+                path="/dashboard"
+                element={<TemporaryPage title="Dashboard" />}
+              />
+              <Route
+                path="/build-cost"
+                element={<CostBuildPage />}
+              />
+              <Route
+                path="/profile" element={<Profile />}
+              />
+              <Route
+                path ="/account" element={<Profile />}
+              />
+            </Route>
           </Route>
 
           <Route
             path="*"
-            element={<Navigate to="/" replace />}
+            element={<TemporaryPage title="Page Not Found" />}
           />
         </Routes>
-      </AuthProvider>
-    </BrowserRouter>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 

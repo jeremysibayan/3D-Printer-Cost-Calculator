@@ -84,6 +84,7 @@ def load_saved_build(
         saved_build = get_saved_configuration(
             db,
             saved_build_id,
+            current_user.id,
         )
 
         if saved_build is None:
@@ -116,6 +117,7 @@ def update_saved_build_info(
         return update_saved_configuration(
             db,
             saved_build_id,
+            current_user.id,
             build_in,
         )
 
@@ -149,6 +151,7 @@ def delete_saved_build_info(
         delete_saved_configuration(
             db,
             saved_build_id,
+            current_user.id
         )
 
         return {

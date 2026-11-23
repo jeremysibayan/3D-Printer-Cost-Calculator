@@ -74,7 +74,14 @@ def create_listing(
     current_user=Depends(get_current_user),
 ):
     # Try to create the listing in the database.
-    return create_post(db, current_user.id, listing_in)
+    try:
+        return create_post(db, current_user.id, listing_in)
+
+    except ValueError:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid listing data",
+        )
 
 #A vendor updates an existing product listing
 # Allows an authenticated vendor to update their own listing.
@@ -105,21 +112,21 @@ def delete_listing(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-        listing = get_post(
-            db=db, post_id=listing_id,
-        )
+    listing = get_post(
+        db=db, post_id=listing_id,
+    )
 
-        if listing is None:
-            raise HTTPException(status_code=404, detail="Shop listing not fond")
+    if listing is None:
+        raise HTTPException(status_code=404, detail="Shop listing not found")
 
-        if listing.vendor_id != current_user.id:
-            raise HTTPException(status_code=403, detail="User does not own this listing")
+    if listing.vendor_id != current_user.id:
+        raise HTTPException(status_code=403, detail="User does not own this listing")
 
-        delete_post(db, listing_id)
-        
-        return {
-            "success": True,
-        }
+    delete_post(db, listing_id)
+    
+    return {
+        "success": True,
+    }
 
 #A customer can request a custom print
 @router.post("/commission-requests", response_model=CommissionRequestRead, status_code=201)
@@ -129,9 +136,16 @@ def create_request(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    return create_commission_request(
+    try:
+        return create_commission_request(
         db,
         client_id=current_user.id,
         vendor_id=vendor_id,
-        request_in=request_in
-    )
+        request_in=request_in,
+        )
+
+    except ValueError:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid commission request data",
+        )

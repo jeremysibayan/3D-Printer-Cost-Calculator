@@ -1,14 +1,19 @@
 import React from "react";
 import {
-  NavLink,
+  Link,
   Outlet,
   useNavigate,
 } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
+import NavigationDock from "./TopNavDock";
 
 function AppLayout() {
-  const { user, logout } = useAuth();
+  const {
+    user,
+    logout,
+  } = useAuth();
+
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -16,44 +21,11 @@ function AppLayout() {
     navigate("/login", { replace: true });
   };
 
-  const navigationLinks = [
-    { path: "/dashboard", label: "Dashboard" },
-    { path: "/calculator", label: "Cost Calculator" },
-    { path: "/saved-builds", label: "Saved Builds" },
-    { path: "/print-queue", label: "Print Queue" },
-    { path: "/shop", label: "Shop" },
-  ];
-
   return (
     <div>
+      {/* Use the universal top nav dock */}
       <header>
-        <NavLink to="/dashboard">
-          <strong>PrintCost</strong>
-        </NavLink>
-
-        <nav aria-label="Main navigation">
-          {navigationLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              className={({ isActive }) =>
-                isActive ? "active" : ""
-              }
-            >
-              {link.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div>
-          <NavLink to="/profile">
-            {user?.username || "Profile"}
-          </NavLink>
-
-          <button type="button" onClick={handleLogout}>
-            Log Out
-          </button>
-        </div>
+        <NavigationDock />
       </header>
 
       <main>
