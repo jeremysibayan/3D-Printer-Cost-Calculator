@@ -213,6 +213,7 @@ main.cost-build-page {
   min-width: 45px;
 }
 
+/* Customize buttons for the strength options */
 .strength-options {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -231,4 +232,15 @@ main.cost-build-page {
 .strength-options button.selected {
   color: #61c4c5;
   border-color: #61c4c5;
+}
+
+/* Customize buttont to calculate cost */
+.calculate-button {
+  padding: 10px 20px;
+  margin-bottom: 20px;
+  background-color: #0E9594;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
 }

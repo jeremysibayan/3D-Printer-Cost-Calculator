@@ -16,7 +16,7 @@ function NavigationDock() {
       <div className="dock-links">
         
         <Link to="/build-cost">
-          Calculate Cost
+          Calculate 
         </Link>
 
         <Link to="/shop">

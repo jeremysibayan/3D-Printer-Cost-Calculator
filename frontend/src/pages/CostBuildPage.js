@@ -227,22 +227,22 @@ function CostBuildPage() {
                 }
               />
             )}
-
-            {/* Calculate using all information entered into the tabs */}
-            <button
-              type="button"
-              onClick={handleCalculate}
-              disabled={isCalculating}
-            >
-              {isCalculating ? "Calculating..." : "Calculate Cost"}
-            </button>
-
           </div>
         </section>
         {/* Sections for the results of the cost calculation*/}
         {/* Sections for the results of the cost calculation */}
         <section className="analysis-area">
           <h2>Cost Analysis</h2>
+
+          {/* Calculate using all information entered into the tabs */}
+            <button
+              className="calculate-button"
+              type="button"
+              onClick={handleCalculate}
+              disabled={isCalculating}
+            >
+              {isCalculating ? "Calculating..." : "Calculate Cost"}
+            </button>
 
           {/* Summary */}
           <div className="analysis-box">

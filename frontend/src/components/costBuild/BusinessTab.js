@@ -58,7 +58,7 @@ function BusinessTab({ data, onChange }) {
             type="range"
             name="target_profit_margin"
             min="0"
-            max="300"
+            max="100"
             step="1"
             value={data.target_profit_margin}
             onChange={onChange}
