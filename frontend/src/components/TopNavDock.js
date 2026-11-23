@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import "./TopNavDock.css";
 import logo from "../assets/loginLogo.png";
 
@@ -15,21 +15,22 @@ function NavigationDock() {
       {/* Control arrangement of links */}
       <div className="dock-links">
         
-        <Link to="/build-cost">
+        <NavLink to="/build-cost">
           Calculate 
-        </Link>
+        </NavLink>
 
-        <Link to="/shop">
+        <NavLink to="/shop">
           Shop
-        </Link>
+        </NavLink>
 
-        <Link to="/print-queue">
+        <NavLink to="/print-queue">
           Print Queue
-        </Link>
+        </NavLink>
 
-        <Link to="/saved-builds">
+        <NavLink to="/saved-builds">
           Saved Builds
-        </Link>
+        </NavLink>
+
       </div>
 
       <Link to="/profile" className="account-button">

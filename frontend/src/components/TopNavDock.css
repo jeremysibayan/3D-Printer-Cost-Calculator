@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 24px 0 0;
-  height: 70px;
+  height: 45px;
   background-color: #127475;
   border-bottom: 5px solid #0E9594;
 }
@@ -21,8 +21,8 @@
 
 .dock-logo img {
   display: block;
-  width: 70px;
-  height: 70px;
+  width: 45px;
+  height: 45px;
 }
 
 .dock-links {
@@ -34,21 +34,27 @@
 .dock-links a,
 .account-button {
   padding: 8px 4px;
-  border: 3px solid #0E9594;
+  /* border: 3px solid #0E9594; */
   background-color: #075b5b;
   color: #ffffff;
   text-decoration: none;
-  font-size: 18px;
+  font-size: 16px;
   width: 120px;
-  height: 35px;
+  height: 20px;
   text-align: center;
   align-items: center;
+  border-radius: 8px;
 }
 
 /* Customize link button when cursor is over it */
 .dock-links a:hover,
 .account-button:hover {
-  background-color: #eeeeee;
+  background-color: #F2542D;
+}
+
+/* Highlight link for page currently selected */
+.dock-links a.active {
+  color: #ee7a5e;
 }
 
 .account-button {
