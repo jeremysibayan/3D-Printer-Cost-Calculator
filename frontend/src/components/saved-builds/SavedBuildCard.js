@@ -22,7 +22,7 @@ function SavedBuildCard({build, onEdit, onDelete})
                 </div>
 
     
-                <div className="saved-build-detals">
+                <div className="saved-build-details">
                     <p>
                         <strong>Printer ID:</strong> {build.printer_id}
                     </p>
