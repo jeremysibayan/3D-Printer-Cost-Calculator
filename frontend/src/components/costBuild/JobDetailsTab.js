@@ -1,21 +1,60 @@
 /* data is the current printer information */
 /* onChange is the function used when an input changes */
 function JobDetailsTab({ data, onChange }) {
+  const handleStrengthChange = (strength, infill) => {
+  onChange({
+    target: {
+      name: "desired_strength",
+      value: strength,
+    },
+  });
+
+  onChange({
+    target: {
+      name: "infill_percentage",
+      value: infill,
+    },
+  });
+};
   return (
     <section>
       <h2>JOB DETAILS</h2>
       <label>
         Desired Strength
 
-        <input
-          type="text"
+        <div className="strength-options">
+          <button
+            type="button"
+            className={data.desired_strength === "draft" ? "selected" : ""}
+            onClick={() => handleStrengthChange("draft", 10)}
+          >
+            Draft
+          </button>
 
-          name="desired_strength"
+          <button
+            type="button"
+            className={data.desired_strength === "standard" ? "selected" : ""}
+            onClick={() => handleStrengthChange("standard", 20)}
+          >
+            Standard
+          </button>
 
-          value={data.desired_strength}
+          <button
+            type="button"
+            className={data.desired_strength === "strong" ? "selected" : ""}
+            onClick={() => handleStrengthChange("strong", 40)}
+          >
+            Strong
+          </button>
 
-          onChange={onChange}
-        />
+          <button
+            type="button"
+            className={data.desired_strength === "structural" ? "selected" : ""}
+            onClick={() => handleStrengthChange("structural", 60)}
+          >
+            Structural
+          </button>
+        </div>
       </label>
       <label>
          <span>

@@ -212,3 +212,23 @@ main.cost-build-page {
   font-size: 14px;
   min-width: 45px;
 }
+
+.strength-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.strength-options button {
+  padding: 10px;
+  background-color: #293139;
+  color: #71858e;
+  border: 1px solid #3b474f;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.strength-options button.selected {
+  color: #61c4c5;
+  border-color: #61c4c5;
+}
