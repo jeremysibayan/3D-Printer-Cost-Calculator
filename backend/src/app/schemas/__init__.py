@@ -21,11 +21,22 @@ from app.schemas.material import (
 	MaterialUpdate,
 )
 
+# from app.schemas.savedconfigurations import (
+#     SavedConfigurationBase,
+# 	SavedConfigurationCreate,
+# 	SavedConfigurationRead,
+# 	SavedConfigurationUpdate,
+# )
+
 from app.schemas.savedconfigurations import (
-    SavedConfigurationBase,
-	SavedConfigurationCreate,
-	SavedConfigurationRead,
-	SavedConfigurationUpdate,
+    PrinterSettings,
+    MaterialSettings,
+    JobDetailsSettings,
+    BusinessSettings,
+    CalculatorConfiguration,
+    SavedConfigurationCreate,
+    SavedConfigurationUpdate,
+    SavedConfigurationRead
 )
 
 from app.schemas.post import (

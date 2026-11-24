@@ -7,6 +7,7 @@ from sqlalchemy import (
 	ForeignKey,
 	Integer,
 	String,
+	JSON,
 )
 from sqlalchemy.orm import relationship
 
@@ -18,11 +19,12 @@ class SavedConfiguration(Base):
 
 	id = Column(Integer, primary_key=True, index=True, autoincrement=True)
 	vendor_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
-	printer_id = Column(Integer, ForeignKey("printers.id"), nullable=False, index=True)
+	printer_id = Column(Integer, ForeignKey("printers.id"), nullable=True, index=True)
 	config_name = Column(String(100), nullable=False)
-	layer_height = Column(Float, nullable=False)
-	infill_percentage = Column(Integer, nullable=False)
-	print_speed = Column(Integer, nullable=False)
+	configuration = Column(JSON, nullable=False)
+	# layer_height = Column(Float, nullable=False)
+	# infill_percentage = Column(Integer, nullable=False)
+	# print_speed = Column(Integer, nullable=False)
 	build_cost = Column(Float, nullable=True)
 	number_of_times_built = Column(Integer, nullable=False, default=0, server_default="0")
 	date_last_used = Column(DateTime(timezone=True), nullable=True)

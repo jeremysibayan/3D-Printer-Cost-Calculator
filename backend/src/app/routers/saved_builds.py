@@ -9,6 +9,7 @@ from app.crud.savedconfigurations import (
     delete_saved_configuration,
     get_saved_configuration,
     get_saved_configurations,
+    load_saved_configuration,
     update_saved_configuration,
 )
 
@@ -69,8 +70,37 @@ def save_build(
             detail="Authentication is required",
         )
 
+# Load a saved build & record usage
+@router.post(
+        "/saved-builds/{saved_build_id}/load",
+        response_model=SavedConfigurationRead,
+)
+def load_saved_build_configuration(
+    saved_build_id: int,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    try:
+        return load_saved_configuration(
+            db,
+            saved_build_id,
+            current_user.id,
+        )
+    
+    except LookupError:
+        raise HTTPException(
+            status_code=404,
+            detail="Saved build not found",
+        )
 
-# Load a saved build
+    except PermissionError:
+        raise HTTPException(
+            status_code=401,
+            detail="Authentication is required",
+        )
+
+
+# Fetch and return a saved build
 @router.get(
     "/saved-builds/{saved_build_id}",
     response_model=SavedConfigurationRead,
