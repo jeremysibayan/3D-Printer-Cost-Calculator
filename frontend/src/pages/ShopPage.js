@@ -8,6 +8,7 @@ import {
 import ShopFilters from "../components/ShopFilters";
 import ProductCard from "../components/ProductCard";
 import CommissionModal from "../components/CommissionModal";
+import { useAuth } from "../context/AuthContext";
 
 import "./ShopPage.css";
 
@@ -56,6 +57,9 @@ const DEFAULT_NEW_LISTING = {
 };
 
 function ShopPage() {
+    const { user } = useAuth();
+    const isVendor =
+        String(user?.role || "").toLowerCase() === "vendor";
     const [listings, setListings] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -97,6 +101,12 @@ function ShopPage() {
 
     async function handleCreateListing(event) {
         event.preventDefault();
+
+        if (!isVendor) {
+            setError("Only vendors can create shop listings.");
+            return;
+        }
+        
         setSubmitting(true);
 
         try {
@@ -172,12 +182,16 @@ function ShopPage() {
                     </p>
                 </div>
 
+                {isVendor && (
                 <button
                     type="button"
                     onClick={() => setShowCreateForm((prev) => !prev)}
                 >
-                    {showCreateForm ? "Close Listing Form" : "+ Create Listing"}
+                    {showCreateForm
+                        ? "Close Listing Form"
+                        : "+ Create Listing"}
                 </button>
+            )}
             </div>
 
             {error && (
@@ -186,7 +200,7 @@ function ShopPage() {
                 </p>
             )}
 
-            {showCreateForm && (
+            {isVendor && showCreateForm && (
                 <form className="shop-create-form" onSubmit={handleCreateListing}>
                     <h2>New Vendor Listing</h2>
 
