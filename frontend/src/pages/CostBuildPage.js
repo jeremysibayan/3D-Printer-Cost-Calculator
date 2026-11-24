@@ -185,7 +185,32 @@ function CostBuildPage() {
         },
       });
     }
-  
+
+  /* Cost values used to create the breakdown bars */
+  const costItems = results
+    ? [
+        {
+          name: "Material",
+          value: Number(results.cost_breakdown.material_cost),
+        },
+        {
+          name: "Electricity",
+          value: Number(results.cost_breakdown.electricity_cost),
+        },
+        {
+          name: "Labor",
+          value: Number(results.cost_breakdown.labor_cost),
+        },
+        {
+          name: "Overhead",
+          value: Number(results.cost_breakdown.overhead_cost),
+        },
+      ]
+    : [];
+
+  const totalCost = Number(
+    results?.summary_breakdown.total_cost || 0
+  );
 
   /* Everything under return will be displayed */
   return (
@@ -321,30 +346,44 @@ function CostBuildPage() {
           <div className="analysis-box">
             <h3>Cost Breakdown</h3>
 
-            {results && (
+            {results ? (
               <>
-                <p>
-                  Material Cost: $
-                  {results.cost_breakdown.material_cost}
-                </p>
+                <div className="cost-breakdown-list">
+                  {costItems.map((item) => {
+                    /* ADDED: calculates the bar width */
+                    const percentage = totalCost
+                      ? (item.value / totalCost) * 100
+                      : 0;
 
-                <p>
-                  Electricity Cost: $
-                  {results.cost_breakdown.electricity_cost}
-                </p>
+                    return (
+                      <div className="cost-breakdown-row" key={item.name}>
+                        <div className="cost-breakdown-label">
+                          <span>{item.name}</span>
+                          <strong>${item.value.toFixed(2)}</strong>
+                        </div>
 
-                <p>
-                  Labor Cost: $
-                  {results.cost_breakdown.labor_cost}
-                </p>
+                        {/* ADDED: background track and colored bar */}
+                        <div className="cost-bar">
+                          <span
+                            className="cost-bar-fill"
+                            style={{ width: `${percentage}%` }}
+                          ></span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
 
-                <p>
-                  Overhead Cost: $
-                  {results.cost_breakdown.overhead_cost}
-                </p>
-              </>
-            )}
-          </div>
+      {/* ADDED: total row at the bottom */}
+      <div className="cost-total-row">
+        <strong>Total Cost</strong>
+        <strong>${totalCost.toFixed(2)}</strong>
+      </div>
+    </>
+  ) : (
+    <p>Calculate the cost to see the breakdown.</p>
+  )}
+</div>
 
           {/* Recommendation */}
           <div className="analysis-box">
