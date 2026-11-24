@@ -244,3 +244,36 @@ main.cost-build-page {
   border-radius: 6px;
   cursor: pointer;
 }
+
+/* Save the current calculator configuration */
+.save-current-button {
+  padding: 10px 16px;
+  margin-left: 10px;
+  margin-bottom: 20px;
+  background: #c97552;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.save-current-button:hover {
+  background-color: #b76545;
+}
+
+.save-current-button:disabled {
+  background-color: #555;
+  cursor: not-allowed;
+}
+
+/* Loaded build message notification */
+.loaded-build-message {
+  margin: 0;
+  padding: 14px 24px;
+  background-color: #293139;
+  border-bottom: 1px solid #343e46;
+  border-left: 4px solid #61c4c5;
+  color: #61c4c5;
+  font-size: 16px;
+  font-weight: bold;
+}

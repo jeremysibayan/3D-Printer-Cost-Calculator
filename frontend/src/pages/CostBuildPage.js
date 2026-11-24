@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import "./CostBuildPage.css";
 
+import { useLocation, useNavigate } from "react-router-dom";
+
 /* Import this function which sends data to the backend */
 import { calculateTotalCost } from "../api/costCalculatorApi";
 
@@ -12,6 +14,10 @@ import BusinessTab from "../components/costBuild/BusinessTab";
 
 function CostBuildPage() {
   /* Determine which tab is currently selected and open */
+  // OLD: const [activeTab, setActiveTab] = useState("printer");
+  // NEW:
+  const navigate = useNavigate();
+  const location = useLocation();
   const [activeTab, setActiveTab] = useState("printer");
   /* Stores all values entered into all four tabs */
   const [formData, setFormData] = useState({
@@ -40,9 +46,20 @@ function CostBuildPage() {
       electricity_rate: "",
       labor_hours: "",
       labor_rate: "",
-      target_profit_margin: "",
+      target_profit_margin: "50",
     },
   });
+
+  // NEW EFFECT:
+  React.useEffect(() => {
+    const savedBuild = location.state?.savedBuild;
+
+    if (!savedBuild) {
+      return;
+    }
+
+    setFormData(savedBuild.configuration);
+  }, [location.state]);
 
   /* Stores an error message if the backend request fails */
   const [error, setError] = useState("");
@@ -151,9 +168,35 @@ function CostBuildPage() {
     }
   };
 
+  function handleSaveCurrent() {
+      if(!results) {
+        setError("Calculate the cost before saving the build.")
+        return;
+      }
+
+        navigate("/saved-builds", {
+        state: {
+          openSaveForm: true,
+          currentBuild: {
+            config_name: "",
+            configuration: formData,
+            build_cost: results.summary_breakdown.total_cost,
+          },
+        },
+      });
+    }
+  
+
   /* Everything under return will be displayed */
   return (
     <main className="cost-build-page">
+      {/* NEW */}
+      {location.state?.savedBuild && (
+        <p className="loaded-build-message">
+          Loaded saved build:{" "}
+          {location.state.savedBuild.config_name}
+        </p>
+      )}
       <h1>Build / Calculate Page</h1>
 
       <section className="cost-build-layout">
@@ -243,6 +286,16 @@ function CostBuildPage() {
             >
               {isCalculating ? "Calculating..." : "Calculate Cost"}
             </button>
+          
+          {/* Save build after the calculation */}
+          <button
+            className="save-current-button"
+            type="button"
+            onClick={handleSaveCurrent}
+            disabled={!results}
+          >
+            Save Current
+          </button>
 
           {/* Summary */}
           <div className="analysis-box">
