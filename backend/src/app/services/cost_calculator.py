@@ -14,7 +14,7 @@ def calculate_cost(calculator_in: CostCalculatorCreate) -> dict:
     business = calculator_in.business
 
     material_cost = (
-        material.cost_per_gram_or_ml
+        (material.cost_per_gram_or_ml / 1000)
         * (material.estimated_weight_grams + job.support_material_grams)
         * job.copy_quantity
     )
