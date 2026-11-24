@@ -1,83 +1,378 @@
-import React, { useState, useEffect } from 'react';
-import { getAllShopList } from '../api/shopApi';
-import ShopFilters from '../components/ShopFilters';
-import ProductCard from '../components/ProductCard';
+import React, { useEffect, useState } from "react";
+import {
+    customerRequestProduct,
+    getAllShopList,
+    vendorCreateProduct,
+} from "../api/shopApi";
 
-const ShopPage = () => {
-  const [listings, setListings] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+import ShopFilters from "../components/ShopFilters";
+import ProductCard from "../components/ProductCard";
+import CommissionModal from "../components/CommissionModal";
 
-  // Filter state matching the Figma wireframe specifications
-  const [filters, setFilters] = useState({
-    budget: 200,
-    shippingDistance: 500,
-    deliveryTime: 14,
-    materials: [],
-    category: ''
-  });
+import "./ShopPage.css";
 
-  useEffect(() => {
-    const fetchListings = async () => {
-      try {
-        setLoading(true);
-        // Calls the API function provided by your groupmate
-        const data = await getAllShopList();
-        setListings(data);
-      } catch (err) {
-        console.error('Error fetching shop listings:', err);
-        setError('Failed to load marketplace listings. Please try again later.');
-      } finally {
-        setLoading(false);
-      }
-    };
+function formatApiError(requestError, fallbackMessage) {
+    const detail = requestError?.response?.data?.detail;
 
-    fetchListings();
-  }, []);
+    if (!detail) {
+        return requestError?.message || fallbackMessage;
+    }
 
-  return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-6">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-8">
-        
-        {/* Left Sidebar: Filters */}
-        <aside className="w-full md:w-64 shrink-0">
-          <ShopFilters filters={filters} setFilters={setFilters} />
-        </aside>
+    if (typeof detail === "string") {
+        return detail;
+    }
 
-        {/* Main Marketplace Area */}
-        <main className="flex-1">
-          <div className="flex justify-between items-center mb-6">
-            <div>
-              <h1 className="text-2xl font-bold">Shop & Commissions</h1>
-              <p className="text-slate-400 text-sm">Browse 3D printed products and commission local vendors.</p>
-            </div>
-            <span className="text-slate-400 text-sm">{listings.length} results</span>
-          </div>
+    if (Array.isArray(detail)) {
+        return detail
+            .map((err) => {
+                if (typeof err === "string") return err;
+                const field = Array.isArray(err?.loc)
+                    ? err.loc.filter((part) => part !== "body").join(".")
+                    : "";
+                return field
+                    ? `${field}: ${err?.msg}`
+                    : err?.msg || JSON.stringify(err);
+            })
+            .join(" | ");
+    }
 
-          {loading ? (
-            <div className="flex justify-center items-center h-64 text-slate-400">
-              Loading marketplace listings...
-            </div>
-          ) : error ? (
-            <div className="bg-red-950/50 border border-red-800 text-red-200 p-4 rounded-lg">
-              {error}
-            </div>
-          ) : listings.length === 0 ? (
-            <div className="text-center py-16 text-slate-400">
-              No listings found matching your criteria.
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {listings.map((item) => (
-                <ProductCard key={item.id || item._id} item={item} />
-              ))}
-            </div>
-          )}
-        </main>
+    if (typeof detail === "object") {
+        return detail.msg || JSON.stringify(detail);
+    }
 
-      </div>
-    </div>
-  );
+    return fallbackMessage;
+}
+
+const DEFAULT_NEW_LISTING = {
+    title: "",
+    description: "",
+    post_type: "product",
+    material: "PLA",
+    price: "",
+    estimated_delivery_days: "3",
+    distance: "10 mi",
+    shippingTime: "3d ship",
+    category: "Figurines & Miniatures",
 };
+
+function ShopPage() {
+    const [listings, setListings] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+    const [submitting, setSubmitting] = useState(false);
+
+    const [selectedItemForQuote, setSelectedItemForQuote] = useState(null);
+    const [isCommissionModalOpen, setIsCommissionModalOpen] = useState(false);
+    const [showCreateForm, setShowCreateForm] = useState(false);
+
+    const [newListing, setNewListing] = useState(DEFAULT_NEW_LISTING);
+
+    const [filters, setFilters] = useState({
+        budget: 200,
+        shippingDistance: 500,
+        deliveryTime: 14,
+        materials: [],
+        category: "",
+    });
+
+    useEffect(() => {
+        loadListings();
+    }, []);
+
+    async function loadListings() {
+        try {
+            setLoading(true);
+            setError("");
+
+            const data = await getAllShopList();
+            setListings(Array.isArray(data) ? data : []);
+        } catch (requestError) {
+            setError(
+                formatApiError(requestError, "Unable to load shop listings.")
+            );
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    async function handleCreateListing(event) {
+        event.preventDefault();
+        setSubmitting(true);
+
+        try {
+            setError("");
+            const numericPrice = Number(newListing.price);
+            const numericDeliveryDays = Number(newListing.estimated_delivery_days);
+
+            await vendorCreateProduct({
+                title: newListing.title,
+                description: newListing.description,
+                post_type: newListing.post_type,
+                material_type: newListing.material,
+                material: newListing.material,
+                base_price: numericPrice,
+                price: numericPrice,
+                estimated_delivery_days: numericDeliveryDays,
+                category: newListing.category,
+                distance: newListing.distance,
+                shippingTime: `${numericDeliveryDays}d ship`,
+            });
+
+            await loadListings();
+            setNewListing(DEFAULT_NEW_LISTING);
+            setShowCreateForm(false);
+        } catch (requestError) {
+            setError(
+                formatApiError(requestError, "Unable to create listing.")
+            );
+        } finally {
+            setSubmitting(false);
+        }
+    }
+
+    function handleOpenQuoteModal(item) {
+        setSelectedItemForQuote(item);
+        setIsCommissionModalOpen(true);
+    }
+
+    function handleCloseQuoteModal() {
+        setIsCommissionModalOpen(false);
+        setSelectedItemForQuote(null);
+    }
+
+    const filteredListings = listings.filter((item) => {
+        const itemPrice = Number(item.base_price ?? item.price ?? 0);
+        const itemMaterial = item.material_type ?? item.material;
+        const matchesBudget = itemPrice <= filters.budget;
+        const matchesMaterial =
+            filters.materials.length === 0 ||
+            filters.materials.includes(itemMaterial);
+        const matchesCategory =
+            !filters.category || item.category === filters.category;
+
+        return matchesBudget && matchesMaterial && matchesCategory;
+    });
+
+    if (loading) {
+        return (
+            <main className="shop-page">
+                <p>Loading shop listings...</p>
+            </main>
+        );
+    }
+
+    return (
+        <main className="shop-page">
+            <div className="shop-heading">
+                <div>
+                    <h1>Shop &amp; Commissions</h1>
+                    <p>
+                        Browse 3D printed products, filter by material or budget,
+                        and request custom commissions.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    onClick={() => setShowCreateForm((prev) => !prev)}
+                >
+                    {showCreateForm ? "Close Listing Form" : "+ Create Listing"}
+                </button>
+            </div>
+
+            {error && (
+                <p className="page-error" role="alert">
+                    {error}
+                </p>
+            )}
+
+            {showCreateForm && (
+                <form className="shop-create-form" onSubmit={handleCreateListing}>
+                    <h2>New Vendor Listing</h2>
+
+                    <label>
+                        Listing Title
+                        <input
+                            type="text"
+                            placeholder="e.g. Calibration Benchy"
+                            value={newListing.title}
+                            onChange={(e) =>
+                                setNewListing({
+                                    ...newListing,
+                                    title: e.target.value,
+                                })
+                            }
+                            required
+                        />
+                    </label>
+
+                    <label>
+                        Description
+                        <textarea
+                            rows="3"
+                            placeholder="Describe dimensions, finish, print quality, or notes..."
+                            value={newListing.description}
+                            onChange={(e) =>
+                                setNewListing({
+                                    ...newListing,
+                                    description: e.target.value,
+                                })
+                            }
+                            required
+                        />
+                    </label>
+
+                    <label>
+                        Post Type
+                        <select
+                            value={newListing.post_type}
+                            onChange={(e) =>
+                                setNewListing({
+                                    ...newListing,
+                                    post_type: e.target.value,
+                                })
+                            }
+                        >
+                            <option value="product">Product</option>
+                            <option value="commission">Commission</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Material
+                        <select
+                            value={newListing.material}
+                            onChange={(e) =>
+                                setNewListing({
+                                    ...newListing,
+                                    material: e.target.value,
+                                })
+                            }
+                        >
+                            <option value="PLA">PLA</option>
+                            <option value="ABS">ABS</option>
+                            <option value="PETG">PETG</option>
+                            <option value="TPU">TPU</option>
+                            <option value="Resin">Resin</option>
+                            <option value="Nylon">Nylon</option>
+                            <option value="Carbon Fiber">Carbon Fiber</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Category
+                        <select
+                            value={newListing.category}
+                            onChange={(e) =>
+                                setNewListing({
+                                    ...newListing,
+                                    category: e.target.value,
+                                })
+                            }
+                        >
+                            <option value="Figurines & Miniatures">
+                                Figurines &amp; Miniatures
+                            </option>
+                            <option value="Engineering Parts">
+                                Engineering Parts
+                            </option>
+                            <option value="Home Decor">Home Decor</option>
+                            <option value="Tabletop Gaming">
+                                Tabletop Gaming
+                            </option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Base Price ($)
+                        <input
+                            type="number"
+                            placeholder="e.g. 15"
+                            min="1"
+                            step="any"
+                            value={newListing.price}
+                            onChange={(e) =>
+                                setNewListing({
+                                    ...newListing,
+                                    price: e.target.value,
+                                })
+                            }
+                            required
+                        />
+                    </label>
+
+                    <label>
+                        Estimated Delivery (Days)
+                        <input
+                            type="number"
+                            placeholder="e.g. 3"
+                            min="1"
+                            step="1"
+                            value={newListing.estimated_delivery_days}
+                            onChange={(e) =>
+                                setNewListing({
+                                    ...newListing,
+                                    estimated_delivery_days: e.target.value,
+                                })
+                            }
+                            required
+                        />
+                    </label>
+
+                    <button type="submit" disabled={submitting}>
+                        {submitting ? "Saving..." : "Publish Listing"}
+                    </button>
+                </form>
+            )}
+
+            <div className="shop-layout">
+                <aside className="shop-sidebar">
+                    <ShopFilters filters={filters} setFilters={setFilters} />
+                </aside>
+
+                <section className="shop-results">
+                    <h2>Available Listings ({filteredListings.length})</h2>
+
+                    {filteredListings.length === 0 ? (
+                        <p className="empty-message">
+                            No listings match your current filters.
+                        </p>
+                    ) : (
+                        <div className="shop-grid">
+                            {filteredListings.map((item) => (
+                                <ProductCard
+                                    key={item.id || item._id}
+                                    item={{
+                                        ...item,
+                                        material:
+                                            item.material_type || item.material,
+                                        price:
+                                            item.base_price ?? item.price,
+                                        shippingTime:
+                                            item.estimated_delivery_days
+                                                ? `${item.estimated_delivery_days}d ship`
+                                                : item.shippingTime,
+                                    }}
+                                    onRequestQuote={handleOpenQuoteModal}
+                                />
+                            ))}
+                        </div>
+                    )}
+                </section>
+            </div>
+
+            <CommissionModal
+                isOpen={isCommissionModalOpen}
+                onClose={handleCloseQuoteModal}
+                vendorId={
+                    selectedItemForQuote?.vendor_id ||
+                    selectedItemForQuote?.vendorId
+                }
+                itemTitle={selectedItemForQuote?.title}
+                onSubmitRequest={customerRequestProduct}
+            />
+        </main>
+    );
+}
 
 export default ShopPage;

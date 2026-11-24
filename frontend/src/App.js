@@ -14,6 +14,7 @@ import Register from "./pages/RegisterPage";
 import CostBuildPage from "./pages/CostBuildPage";
 import SavedBuildsPage from "./pages/SavedBuildsPage";
 import Profile from "./pages/Profile";
+import ShopPage from "./pages/ShopPage";
 
 
 function TemporaryPage({ title }) {
@@ -55,6 +56,9 @@ function App() {
               />
               <Route
                 path ="/account" element={<Profile />}
+              />
+              <Route
+                path="/shop" element={<ShopPage />}
               />
               
             </Route>
