@@ -1,3 +1,4 @@
+import { configure } from "@testing-library/react";
 import React, { useEffect, useState } from "react";
 
 // This file deals with Saved Build parameter handling.
@@ -5,13 +6,57 @@ import React, { useEffect, useState } from "react";
 // Create initial form values
 // If a build is supplied, values are used for editing 
 function getInitialFormState(build) {
+    const configuration = build?.configuration || {};
+
     return {
-        printer_id: build?.printer_id ?? "",
-        config_name: build?.config_name ?? "",
-        layer_height: build?.layer_height ?? "",
-        infill_percentage: build?.infill_percentage ?? "",
-        print_speed: build?.print_speed ?? "",
-        build_cost: build?.build_cost ?? "",
+        config_name: build?.config_name || "",
+
+        configuration: {
+            printer: {
+                model_name: configuration.printer?.model_name || "",
+                power_consumption_watts:
+                    configuration.printer?.power_consumption_watts || "",
+                number_of_printers:
+                    configuration.printer?.number_of_printers || "",
+                overhead_rate:
+                    configuration.printer?.overhead_rate || "",
+            },
+
+            material: {
+                material_type:
+                    configuration.material?.material_type || "",
+                cost_per_gram_or_ml:
+                    configuration.material?.cost_per_gram_or_ml || "",
+                estimated_weight_grams:
+                    configuration.material?.estimated_weight_grams || "",
+            },
+
+            job_details: {
+                desired_strength:
+                    configuration.job_details?.desired_strength || "",
+                infill_percentage:
+                    configuration.job_details?.infill_percentage || "",
+                estimated_print_time_hours:
+                    configuration.job_details?.estimated_print_time_hours || "",
+                support_material_grams:
+                    configuration.job_details?.support_material_grams || "",
+                copy_quantity:
+                    configuration.job_details?.copy_quantity || "",
+            },
+
+            business: {
+                electricity_rate:
+                    configuration.business?.electricity_rate || "",
+                labor_hours:
+                    configuration.business?.labor_hours || "",
+                labor_rate:
+                    configuration.business?.labor_rate || "",
+                target_profit_margin:
+                    configuration.business?.target_profit_margin ?? 50,
+            },
+        },
+
+        build_cost: build?.build_cost ?? null,
     };
 }
 
@@ -29,7 +74,7 @@ function SavedBuildForm({
     const [error, setError] = useState("");
 
     // Determines whether form is editing or creating
-    const isEditing = initialBuild !== null;
+    const isEditing = Boolean(initialBuild?.id);
 
     // Reset form whenever a different build is selected
     useEffect(() => {
@@ -37,9 +82,7 @@ function SavedBuildForm({
         setError("");
     }, [initialBuild]);
 
-    // Update corresponding form field when the user types
-    function handleChange(event)
-    {
+    function handleTopLevelChange(event) {
         const { name, value } = event.target;
 
         setForm((currentForm) => ({
@@ -48,51 +91,116 @@ function SavedBuildForm({
         }));
     }
 
+    // Update corresponding form field when the user types
+    function handleConfigurationChange(section, event)
+    {
+        const { name, value } = event.target;
+
+        setForm((currentForm) => ({
+            ...currentForm,
+            configuration: {
+                ...currentForm.configuration,
+                [section]: {
+                    ...currentForm.configuration[section],
+                    [name]: value,
+                },
+            },
+        }));
+    }
+
     // Validates and submits the form
     async function handleSubmit(event) {
         event.preventDefault();
         setError("");
 
-        // Check the required fields before reaching the backend
-        if (
-            !form.printer_id ||
-            !form.config_name ||
-            !form.layer_height ||
-            !form.infill_percentage ||
-            !form.print_speed
-        ) {
-            setError("Please fill in all required fields/");
+        if (!form.config_name.trim()) {
+            setError("Please enter a configuration name.")
             return;
         }
 
-        // Convert numeric inputs from strings to Numbers
-        const buildData = {
-            printer_id: Number(form.printer_id),
-            config_name: form.config_name.trim(),
-            layer_height: Number(form.layer_height),
-            infill_percentage: Number(form.infill_percentage),
-            print_speed: Number(form.print_speed),
-            build_cost:
-                form.build_cost === ""
-                    ? null
-                    : Number(form.build_cost),
+        const configuration = {
+            printer: {
+                model_name:
+                    form.configuration.printer.model_name.trim(),
+                power_consumption_watts: Number(
+                    form.configuration.printer.power_consumption_watts
+                ),
+                number_of_printers: Number(
+                    form.configuration.printer.number_of_printers
+                ),
+                overhead_rate: Number(
+                    form.configuration.printer.overhead_rate
+                ),
+            },
+
+            material: {
+                material_type:
+                    form.configuration.material.material_type,
+                cost_per_gram_or_ml: Number(
+                    form.configuration.material.cost_per_gram_or_ml
+                ),
+                estimated_weight_grams: Number(
+                    form.configuration.material.estimated_weight_grams
+                ),
+            },
+
+            job_details: {
+                desired_strength:
+                    form.configuration.job_details.desired_strength,
+                infill_percentage: Number(
+                    form.configuration.job_details.infill_percentage
+                ),
+                estimated_print_time_hours: Number(
+                    form.configuration.job_details.estimated_print_time_hours
+                ),
+                support_material_grams: Number(
+                    form.configuration.job_details.support_material_grams
+                ),
+                copy_quantity: Number(
+                    form.configuration.job_details.copy_quantity
+                ),
+            },
+
+            business: {
+                electricity_rate: Number(
+                    form.configuration.business.electricity_rate
+                ),
+                labor_hours: Number(
+                    form.configuration.business.labor_hours
+                ),
+                labor_rate: Number(
+                    form.configuration.business.labor_rate
+                ),
+                target_profit_margin: Number(
+                    form.configuration.business.target_profit_margin
+                ),
+            },
         };
 
-        // CLient-side validation
+        // Check the required fields before reaching the backend
         if (
-            buildData.printer_id <= 0 ||
-            buildData.layer_height <= 0 ||
-            buildData.print_speed <= 0 ||
-            buildData.infill_percentage < 0 ||
-            buildData.infill_percentage > 100
+            configuration.printer.power_consumption_watts <= 0 ||
+            configuration.printer.number_of_printers <= 0 ||
+            configuration.material.cost_per_gram_or_ml <= 0 ||
+            configuration.material.estimated_weight_grams <= 0 ||
+            configuration.material.estimated_weight_grams <= 0 ||
+            configuration.job_details.infill_percentage < 0 ||
+            configuration.job_details.infill_percentage > 100 ||
+            configuration.job_details.estimated_print_time_hours <= 0 ||
+            configuration.job_details.copy_quantity <= 0
         ) {
-            setError("Please enter valid build values.");
+            setError("Please enter valid configuration values");
             return;
         }
+
 
         try {
             // Parent page decides whether this creates or updates
-            await onSubmit(buildData);
+            await onSubmit({
+                config_name: form.config_name.trim(),
+                configuration,
+                build_cost: form.build_cost,
+            });
         } catch (submitError) {
             setError(
                 submitError.response?.data?.detail ||
@@ -117,33 +225,143 @@ function SavedBuildForm({
                     type="text"
                     name="config_name"
                     value={form.config_name}
-                    onChange={handleChange}
+                    onChange={handleTopLevelChange}
                     maxLength={100}
                     required
                 />
             </label>
 
+            <h3>Printer</h3>
+
             <label>
-                Printer ID
+                Model name
+                <input
+                    type="text"
+                    name="model_name"
+                    value={
+                        form.configuration.printer.model_name
+                    }
+                    onChange={(event) =>
+                        handleConfigurationChange("printer", event)
+                    }
+                    required
+                />
+            </label>
+            
+            <label>
+                Power consumption watts
                 <input
                     type="number"
-                    name="printer_id"
-                    value={form.printer_id}
-                    onChange={handleChange}
+                    name="power_consumption_watts"
+                    value={
+                        form.configuration.printer.power_consumption_watts
+                    }
+                    onChange={(event) =>
+                        handleConfigurationChange("printer", event)
+                    }
+                    min="0.01"
+                    step="0.01"
+                    required
+                />
+            </label>
+
+            <label>
+                Number of Printers
+                <input
+                    type="number"
+                    name="number_of_printers"
+                    value={
+                        form.configuration.printer.number_of_printers
+                    }
+                    onChange={(event) =>
+                        handleConfigurationChange("printer", event)
+                    }
                     min="1"
                     required
                 />
             </label>
 
             <label>
-                Layer height
+                Overhead rate
                 <input
                     type="number"
-                    name="layer_height"
-                    value={form.layer_height}
-                    onChange={handleChange}
+                    name="overhead_rate"
+                    value={
+                        form.configuration.printer.overhead_rate
+                    }
+                    onChange={(event) =>
+                            handleConfigurationChange("printer", event)
+                    }
+                    min="0"
+                    step="0.01"
+                    required
+                />
+            </label>
+
+            <h3>Material</h3>
+
+            <label>
+                Material type
+                <input
+                    type="text"
+                    name="material_type"
+                    value={
+                        form.configuration.material.material_type
+                    }
+                    onChange={(event) =>
+                        handleConfigurationChange("material", event)
+                    }
+                    required
+                />
+            </label>
+
+            <label>
+                Cost per gram or milliliter
+                <input
+                    type="number"
+                    name="cost_per_gram_or_ml"
+                    value={
+                        form.configuration.material.cost_per_gram_or_ml
+                    }
+                    onChange={(event) =>
+                        handleConfigurationChange("material", event)
+                    }
                     min="0.01"
                     step="0.01"
+                    required
+                />
+            </label>
+            
+            <label>
+                Estimated weight
+                <input
+                    type="number"
+                    name="estimated_weight_grams"
+                    value={
+                        form.configuration.material.estimated_weight_grams
+                    }
+                    onChange={(event) =>
+                        handleConfigurationChange("material", event)
+                    }
+                    min="0.01"
+                    step="0.01"
+                    required
+                />
+            </label>
+
+            <h3>Job Details</h3>
+
+            <label>
+                Desired Strength
+                <input
+                    type="text"
+                    name="desired_strength"
+                    value={
+                        form.configuration.job_details.desired_strength
+                    }
+                    onChange={(event) =>
+                        handleConfigurationChange("job_details", event)
+                    }
                     required
                 />
             </label>
@@ -153,8 +371,12 @@ function SavedBuildForm({
                 <input
                     type="number"
                     name="infill_percentage"
-                    value={form.infill_percentage}
-                    onChange={handleChange}
+                    value={
+                        form.configuration.job_details.infill_percentage
+                    }
+                    onChange={(event) =>
+                        handleConfigurationChange("job_details", event)
+                    }
                     min="0"
                     max="100"
                     required
@@ -162,28 +384,134 @@ function SavedBuildForm({
             </label>
 
             <label>
-                Print speed
+                Estimated print time
                 <input
                     type="number"
-                    name="print_speed"
-                    value={form.print_speed}
-                    onChange={handleChange}
-                    min="1"
+                    name="estimated_print_time_hours"
+                    value={
+                        form.configuration.job_details.estimated_print_time_hours
+                    }
+                    onChange={(event) =>
+                        handleConfigurationChange("job_details", event)
+                    }
+                    min="0.01"
+                    step="0.01"
                     required
                 />
             </label>
 
             <label>
-                Build cost
+                Support material grams
                 <input
                     type="number"
-                    name="build_cost"
-                    value={form.build_cost}
-                    onChange={handleChange}
+                    name="support_material_grams"
+                    value={
+                        form.configuration.job_details.support_material_grams
+                    }
+                    onChange={(event) =>
+                        handleConfigurationChange("job_details", event)
+                    }
                     min="0"
                     step="0.01"
+                    required
                 />
             </label>
+
+            <label>
+                Copy quantity
+                <input
+                    type="number"
+                    name="copy_quantity"
+                    value={
+                        form.configuration.job_details.copy_quantity
+                    }
+                    onChange={(event) =>
+                        handleConfigurationChange("job_details", event)
+                    }
+                    min="1"
+                    required
+                />
+            </label>
+
+            <h3>Business</h3>
+
+            <label>
+                Electricity rate
+                <input
+                    type="number"
+                    name="electricity_rate"
+                    value={
+                        form.configuration.business.electricity_rate
+                    }
+                    onChange={(event) =>
+                        handleConfigurationChange("business", event)
+                    }
+                    min="0"
+                    step="0.01"
+                    required
+                />
+            </label>
+
+            <label>
+                Labor hours
+                <input
+                type="number"
+                name="labor_hours"
+                value={
+                    form.configuration.business.labor_hours
+                }
+                onChange={(event) =>
+                        handleConfigurationChange("business", event)
+                }
+                min="0"
+                step="0.01"
+                required
+            />
+            </label>
+
+            <label>
+                Labor rate
+                <input
+                    type="number"
+                    name="labor_rate"
+                    value={
+                        form.configuration.business.labor_rate
+                    }
+                    onChange={(event) =>
+                        handleConfigurationChange("business", event)
+                    }
+                    min="0"
+                    step="0.01"
+                    required
+                />
+            </label>
+
+            <label>
+                Target profit margin
+                <input
+                    type="number"
+                    name="target_profit_margin"
+                    value={
+                        form.configuration.business.target_profit_margin
+                    }
+                    onChange={(event) =>
+                        handleConfigurationChange("business", event)
+                    }
+                    min="0"
+                    step="0.01"
+                    required
+                />
+            </label>
+
+            <label>
+                Calculated build cost
+                <input
+                    type="number"
+                    value={form.build_cost ?? ""}
+                    readOnly
+                />
+            </label>
+
 
             <div className="form-actions">
                 <button type="submit" disabled={submitting}>
@@ -194,10 +522,9 @@ function SavedBuildForm({
                             : "Save Build"}
                 </button>
 
-                {isEditing && (
+                {onCancel && (
                     <button
                         type="button"
-                        className="secondary-button"
                         onClick={onCancel}
                         disabled={submitting}
                     >

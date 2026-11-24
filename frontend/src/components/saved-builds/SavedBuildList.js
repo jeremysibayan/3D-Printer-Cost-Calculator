@@ -2,7 +2,7 @@ import React from "react";
 import SavedBuildCard from "./SavedBuildCard";
 
 
-function SavedBuildList({builds, onEdit, onDelete})
+function SavedBuildList({builds, onEdit, onDelete, onLoad})
 {
     if (builds.length == 0) {
         return (
@@ -20,6 +20,7 @@ function SavedBuildList({builds, onEdit, onDelete})
                     build={build}
                     onEdit={onEdit}
                     onDelete={onDelete}
+                    onLoad={onLoad}
                 />
             ))}
         </section>

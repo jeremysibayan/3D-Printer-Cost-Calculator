@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import {
     createSavedBuild,
     deleteSavedBuild,
     getSavedBuild,
     getSavedBuilds,
+    loadSavedBuild,
     updateSavedBuild,
 } from "../api/savedBuildsApi";
 
@@ -14,6 +16,13 @@ import SavedBuildList from "../components/saved-builds/SavedBuildList";
 import "./SavedBuilds.css";
 
 function SavedBuildsPage() {
+
+    const location = useLocation();
+
+    const [currentBuild, setCurrentBuild] = useState(null);
+    const [showSaveForm, setShowSaveForm] = useState(false);
+
+
     // Stores all builds returned by backend
     const [builds, setBuilds] = useState([]);
 
@@ -29,10 +38,20 @@ function SavedBuildsPage() {
     // Tracks form submission status.
     const [submitting, setSubmitting] = useState(false);
 
+    // Create navigation object
+    const navigate = useNavigate();
+
     // Load saved builds when the page opens
     useEffect(() => {
         loadBuilds();
     }, []);
+
+    useEffect(() => {
+        if (location.state?.currentBuild) {
+            setCurrentBuild(location.state.currentBuild);
+            setShowSaveForm(location.state.openSaveForm);
+        }
+    }, [location.state]);
     
     // Retrieve saved builds from backend
     async function loadBuilds() {
@@ -71,17 +90,48 @@ function SavedBuildsPage() {
                 setEditingBuild(null);
             } else {
                 // Create new build
-                const newBuild = await createSavedBuild(buildData);
-
+                await createSavedBuild(buildData);
                 await loadBuilds();
+
+                setCurrentBuild(null);
+                setShowSaveForm(false);
             }
         } catch (error) {
+            console.error(
+                "Save build failed:",
+                error.response?.data || error
+            );
+            // setError(
+            //     error.response?.data?.detail ||
+            //     "Unable to save build."
+            // );
             setError(
-                error.response?.data?.detail ||
-                "Unable to save build."
+                getApiErrorMessage(
+                    error,
+                    "Unable to save build."
+                )
             );
         } finally {
             setSubmitting(false);
+        }
+    }
+
+    async function handleLoad(id) {
+        try {
+            setError("");
+
+            const loadedBuild = await loadSavedBuild(id);
+
+            navigate("/build-cost", {
+                state: {
+                    savedBuild: loadedBuild,
+                },
+            });
+        } catch (requestError) {
+            setError(
+                requestError.response?.data?.detail ||
+                "Unable to load saved build."
+            );
         }
     }
    
@@ -143,9 +193,13 @@ function SavedBuildsPage() {
 
             <div className="saved-builds-layout">
                 <SavedBuildForm
-                    initialBuild={editingBuild}
+                    initialBuild={editingBuild || currentBuild}
                     onSubmit={handleSubmit}
-                    onCancel={() => setEditingBuild(null)}
+                    onCancel={() => {
+                        setEditingBuild(null);
+                        setCurrentBuild(null);
+                        setShowSaveForm(false);
+                    }}
                     submitting={submitting}
                 />
 
@@ -156,6 +210,7 @@ function SavedBuildsPage() {
                         builds={builds}
                         onEdit={setEditingBuild}
                         onDelete={handleDelete}
+                        onLoad={handleLoad}
                     />
                 </section>
             </div>

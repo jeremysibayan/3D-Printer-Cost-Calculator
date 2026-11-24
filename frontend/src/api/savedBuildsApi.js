@@ -27,6 +27,11 @@ export const updateSavedBuild = async (savedBuildId, buildData) => {
   const response = await api.put(`/api/saved-builds/${savedBuildId}`, buildData, authConfig());
   return response.data;
 };
+//Load a saved build and update its usage information
+export const loadSavedBuild = async (savedBuildId) => {
+  const response = await api.post(`/api/saved-builds/${savedBuildId}/load`, {}, authConfig());
+  return response.data;
+}
 //Delete a saved build from the backend
 export const deleteSavedBuild = async (savedBuildId) => {
   const response = await api.delete(`/api/saved-builds/${savedBuildId}`,authConfig());
