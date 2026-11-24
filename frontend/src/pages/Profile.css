@@ -130,6 +130,24 @@
   color: #176b3a;
 }
 
+.profile-logout-button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid #c62828;
+  border-radius: 5px;
+  background-color: #ffffff;
+  color: #c62828;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.profile-logout-button:hover {
+  background-color: #c62828;
+  color: #ffffff;
+}
+
 @media (max-width: 600px) {
   .profile-page {
     padding: 24px 14px;

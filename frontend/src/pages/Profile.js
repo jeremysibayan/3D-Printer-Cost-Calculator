@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
-import {
-  getCurrentUserInfo,
-  updateCurrentUserInfo,
-} from "../api/userApi";
+import { getCurrentUserInfo, updateCurrentUserInfo, } from "../api/userApi";
 import "./Profile.css";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function Profile() {
   const [profile, setProfile] = useState(null);
@@ -11,6 +10,8 @@ function Profile() {
     username: "",
     email: "",
   });
+  const { logout } = useAuth();
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -43,6 +44,11 @@ function Profile() {
       ...formData,
       [event.target.name]: event.target.value,
     });
+  };
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login", { replace: true });
   };
 
   const handleSubmit = async (event) => {
@@ -141,6 +147,13 @@ function Profile() {
           {saving ? "Saving..." : "Save Changes"}
         </button>
       </form>
+      <button
+        type="button"
+        className="profile-logout-button"
+        onClick={handleLogout}
+      >
+        Log Out
+      </button>
     </div>
   </section>
   );

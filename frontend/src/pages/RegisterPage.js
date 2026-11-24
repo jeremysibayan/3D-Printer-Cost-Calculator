@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
+import "./RegisterPage.css";
 
 function Register() {
   const { register } = useAuth();
@@ -45,7 +46,7 @@ function Register() {
   };
 
   return (
-    <main>
+    <main className="register-page">
       <h1>Create an Account</h1>
 
       <form onSubmit={handleSubmit}>
