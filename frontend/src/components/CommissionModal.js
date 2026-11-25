@@ -1,17 +1,68 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { customerRequestProduct } from "../api/shopApi";
 
-function CommissionModal({ isOpen, onClose, vendorId, itemTitle }) {
+function formatApiError(requestError, fallbackMessage) {
+    const detail = requestError?.response?.data?.detail;
+
+    if (!detail) {
+        return requestError?.message || fallbackMessage;
+    }
+
+    if (typeof detail === "string") {
+        return detail;
+    }
+
+    if (Array.isArray(detail)) {
+        return detail
+            .map((err) => {
+                if (typeof err === "string") return err;
+                const field = Array.isArray(err?.loc)
+                    ? err.loc.filter((part) => part !== "body").join(".")
+                    : "";
+                return field
+                    ? `${field}: ${err?.msg}`
+                    : err?.msg || JSON.stringify(err);
+            })
+            .join(" | ");
+    }
+
+    if (typeof detail === "object") {
+        return detail.msg || JSON.stringify(detail);
+    }
+
+    return fallbackMessage;
+}
+
+function CommissionModal({ isOpen, onClose, selectedItem }) {
     const [formData, setFormData] = useState({
+        item_name: "",
         description: "",
-        material: "PLA",
-        quantity: 1,
+        material_type: "PLA",
         budget: "",
-        deliveryDays: 7,
+        delivery_days: 7,
     });
     const [submitting, setSubmitting] = useState(false);
     const [successMessage, setSuccessMessage] = useState("");
     const [error, setError] = useState("");
+
+    useEffect(() => {
+        if (isOpen) {
+            setFormData({
+                item_name: selectedItem?.title || "",
+                description: "",
+                material_type:
+                    selectedItem?.material_type ||
+                    selectedItem?.material ||
+                    "PLA",
+                budget:
+                    selectedItem?.base_price ?? selectedItem?.price ?? "",
+                delivery_days:
+                    selectedItem?.estimated_delivery_days ?? 7,
+            });
+            setError("");
+            setSuccessMessage("");
+        }
+    }, [isOpen, selectedItem]);
 
     if (!isOpen) {
         return null;
@@ -30,29 +81,32 @@ function CommissionModal({ isOpen, onClose, vendorId, itemTitle }) {
         setSubmitting(true);
         setError("");
 
+        const vendorId =
+            selectedItem?.vendor_id || selectedItem?.vendorId || 1;
+        const jobId = Number(
+            selectedItem?.job_id ?? selectedItem?.id ?? 1
+        );
+
         try {
-            await customerRequestProduct(vendorId || 1, {
-                ...formData,
-                quantity: Number(formData.quantity),
+            await customerRequestProduct(vendorId, {
+                job_id: jobId,
+                item_name: formData.item_name,
+                description: formData.description,
+                material_type: formData.material_type,
                 budget: Number(formData.budget),
-                deliveryDays: Number(formData.deliveryDays),
+                delivery_days: Number(formData.delivery_days),
             });
             setSuccessMessage("Commission request sent successfully!");
             setTimeout(() => {
                 setSuccessMessage("");
-                setFormData({
-                    description: "",
-                    material: "PLA",
-                    quantity: 1,
-                    budget: "",
-                    deliveryDays: 7,
-                });
                 onClose();
             }, 1500);
         } catch (requestError) {
             setError(
-                requestError.response?.data?.detail ||
+                formatApiError(
+                    requestError,
                     "Failed to send request. Please check your inputs and try again."
+                )
             );
         } finally {
             setSubmitting(false);
@@ -81,9 +135,10 @@ function CommissionModal({ isOpen, onClose, vendorId, itemTitle }) {
                     </button>
                 </div>
 
-                {itemTitle && (
+                {selectedItem?.title && (
                     <p className="commission-modal-subtitle">
-                        Inquiring about listing: <strong>{itemTitle}</strong>
+                        Inquiring about listing:{" "}
+                        <strong>{selectedItem.title}</strong>
                     </p>
                 )}
 
@@ -103,6 +158,18 @@ function CommissionModal({ isOpen, onClose, vendorId, itemTitle }) {
                         )}
 
                         <label>
+                            Item / Project Name
+                            <input
+                                type="text"
+                                name="item_name"
+                                required
+                                value={formData.item_name}
+                                onChange={handleChange}
+                                placeholder="e.g. Custom Benchy Print"
+                            />
+                        </label>
+
+                        <label>
                             Project Description &amp; Requirements
                             <textarea
                                 name="description"
@@ -110,42 +177,28 @@ function CommissionModal({ isOpen, onClose, vendorId, itemTitle }) {
                                 required
                                 value={formData.description}
                                 onChange={handleChange}
-                                placeholder="Describe your model specifications, dimensions, or special instructions..."
+                                placeholder="Describe dimensions, color, infill, or special instructions..."
                             />
                         </label>
 
-                        <div className="commission-modal-row">
-                            <label>
-                                Preferred Material
-                                <select
-                                    name="material"
-                                    value={formData.material}
-                                    onChange={handleChange}
-                                >
-                                    <option value="PLA">PLA</option>
-                                    <option value="ABS">ABS</option>
-                                    <option value="PETG">PETG</option>
-                                    <option value="TPU">TPU</option>
-                                    <option value="Resin">Resin</option>
-                                    <option value="Nylon">Nylon</option>
-                                    <option value="Carbon Fiber">
-                                        Carbon Fiber
-                                    </option>
-                                </select>
-                            </label>
-
-                            <label>
-                                Quantity
-                                <input
-                                    type="number"
-                                    name="quantity"
-                                    min="1"
-                                    required
-                                    value={formData.quantity}
-                                    onChange={handleChange}
-                                />
-                            </label>
-                        </div>
+                        <label>
+                            Preferred Material
+                            <select
+                                name="material_type"
+                                value={formData.material_type}
+                                onChange={handleChange}
+                            >
+                                <option value="PLA">PLA</option>
+                                <option value="ABS">ABS</option>
+                                <option value="PETG">PETG</option>
+                                <option value="TPU">TPU</option>
+                                <option value="Resin">Resin</option>
+                                <option value="Nylon">Nylon</option>
+                                <option value="Carbon Fiber">
+                                    Carbon Fiber
+                                </option>
+                            </select>
+                        </label>
 
                         <div className="commission-modal-row">
                             <label>
@@ -154,7 +207,8 @@ function CommissionModal({ isOpen, onClose, vendorId, itemTitle }) {
                                     type="number"
                                     name="budget"
                                     min="1"
-                                    placeholder="e.g. 50"
+                                    step="any"
+                                    placeholder="e.g. 25"
                                     required
                                     value={formData.budget}
                                     onChange={handleChange}
@@ -165,10 +219,11 @@ function CommissionModal({ isOpen, onClose, vendorId, itemTitle }) {
                                 Target Delivery (Days)
                                 <input
                                     type="number"
-                                    name="deliveryDays"
+                                    name="delivery_days"
                                     min="1"
+                                    step="1"
                                     required
-                                    value={formData.deliveryDays}
+                                    value={formData.delivery_days}
                                     onChange={handleChange}
                                 />
                             </label>

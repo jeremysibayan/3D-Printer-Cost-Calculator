@@ -378,12 +378,7 @@ function ShopPage() {
             <CommissionModal
                 isOpen={isCommissionModalOpen}
                 onClose={handleCloseQuoteModal}
-                vendorId={
-                    selectedItemForQuote?.vendor_id ||
-                    selectedItemForQuote?.vendorId
-                }
-                itemTitle={selectedItemForQuote?.title}
-                onSubmitRequest={customerRequestProduct}
+                selectedItem={selectedItemForQuote}
             />
         </main>
     );
