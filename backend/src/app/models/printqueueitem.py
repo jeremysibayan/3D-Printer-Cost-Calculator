@@ -8,6 +8,7 @@ from sqlalchemy import (
 	ForeignKey,
 	Integer,
 	UniqueConstraint,
+	func,
 )
 from sqlalchemy.orm import relationship
 
@@ -39,7 +40,7 @@ class PrintQueueItem(Base):
 	)
 
 	id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-	job_id = Column(Integer, ForeignKey("jobs.id"), nullable=False, unique=True, index=True)
+	job_id = Column(Integer, ForeignKey("jobs.id"), nullable=False, index=True)
 	vendor_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
 	queue_status = Column(
 		enum_column(QueueStatus, "queue_status"),
@@ -48,9 +49,10 @@ class PrintQueueItem(Base):
 	)
 	progress_percentage = Column(Integer, nullable=False, default=0, server_default="0")
 	time_remaining = Column(Float, nullable=True)
-	priority = Column(Integer, nullable=True, default=0, server_default="0")
+	priority = Column(Integer, nullable=False, default=0, server_default="0")
 	started_at = Column(DateTime(timezone=True), nullable=True)
 	completed_at = Column(DateTime(timezone=True), nullable=True)
+	created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
 	job = relationship("Job", back_populates="print_queue_item")
 	vendor = relationship("User", back_populates="queue_items")

@@ -6,6 +6,8 @@ from app.schemas.printqueueitem import (
     PrintQueueItemUpdate,
 )
 
+from sqlalchemy.exc import IntegrityError
+
 
 def create_print_queue_item(
     db: Session,
@@ -17,10 +19,16 @@ def create_print_queue_item(
         **queue_in.model_dump(),
     )
 
-    db.add(db_queue_item)
-    db.commit()
-    db.refresh(db_queue_item)
+    try:
+        db.add(db_queue_item)
+        db.commit()
+        db.refresh(db_queue_item)
 
+    except IntegrityError:
+        db.rollback()
+        raise ValueError("This job is already in the print queue or is invalid")
+        
+    
     return db_queue_item
 
 
@@ -47,6 +55,10 @@ def get_print_queue_items(
         db.query(PrintQueueItem)
         .filter(
             PrintQueueItem.vendor_id == vendor_id,
+        )
+        .order_by(
+            PrintQueueItem.created_at.asc(),
+            PrintQueueItem.id.asc(),
         )
         .all()
     )

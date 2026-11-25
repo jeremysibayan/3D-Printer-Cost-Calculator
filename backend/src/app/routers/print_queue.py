@@ -48,10 +48,8 @@ def add_queue_item(
     try:
         queue_item = create_print_queue_item(db=db, vendor_id=current_user.id, queue_in=queue_item_in)
 
-        return {
-            "success": True,
-            "queue_item": queue_item,
-        }
+        return queue_item
+    
     except ValueError:
         raise HTTPException(
             status_code=400,
@@ -74,10 +72,7 @@ def update_queue_item(
     try:
         queue_item = update_print_queue_item(db=db, queue_item_id=queue_item_id, vendor_id=current_user.id, queue_in=queue_item_in)
 
-        return {
-            "success": True,
-            "queue_item": queue_item,
-        }
+        return queue_item
     
     except LookupError:
         raise HTTPException(
