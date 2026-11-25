@@ -15,6 +15,7 @@ import CostBuildPage from "./pages/CostBuildPage";
 import SavedBuildsPage from "./pages/SavedBuildsPage";
 import Profile from "./pages/Profile";
 import ShopPage from "./pages/ShopPage";
+import PrintQueuePage from "./pages/PrintQueuePage";
 
 
 function TemporaryPage({ title }) {
@@ -40,10 +41,6 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
               <Route
-                path="/dashboard"
-                element={<TemporaryPage title="Dashboard" />}
-              />
-              <Route
                 path="/build-cost"
                 element={<CostBuildPage />}
               />
@@ -59,6 +56,10 @@ function App() {
               />
               <Route
                 path="/shop" element={<ShopPage />}
+              />
+              <Route
+                path="/print-queue"
+                element={<PrintQueuePage />}
               />
               
             </Route>
