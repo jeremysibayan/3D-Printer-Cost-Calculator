@@ -1,0 +1,247 @@
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+/* Entire print queue page */
+.print-queue-page {
+  min-height: calc(100vh - 70px);
+  padding: 32px;
+  box-sizing: border-box;
+  background-color: #1b2025;
+  color: white;
+}
+
+/* Main content panel */
+.print-queue-card {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Page heading */
+.print-queue-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.print-queue-eyebrow {
+  margin: 0 0 8px;
+  color: #61c4c5;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.print-queue-header h1 {
+  margin: 0 0 8px;
+  color: #61c4c5;
+}
+
+.print-queue-header p {
+  margin: 0;
+  color: #f5dfbb;
+}
+
+.queue-count {
+  padding: 10px 14px;
+  border: 1px solid #3b474f;
+  border-radius: 8px;
+  background-color: #293139;
+  color: #91b8bd;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Messages */
+.queue-message {
+  margin: 0 0 20px;
+  font-weight: bold;
+}
+
+.queue-error {
+  color: #ff8a80;
+}
+
+.queue-success {
+  color: #61c4c5;
+}
+
+/* Queue list */
+.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Individual queue cards */
+.queue-item {
+  padding: 22px 26px;
+  background-color: #293139;
+  border: 1px solid #343e46;
+  border-radius: 10px;
+  color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.queue-item-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.queue-item-main h2 {
+  margin: 8px 0 0;
+  color: #91b8bd;
+  font-size: 18px;
+}
+
+.queue-item-main p {
+  margin: 8px 0 0;
+  color: #f5dfbb;
+}
+
+.queue-item-label {
+  margin: 0 !important;
+  color: #61c4c5 !important;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Print details */
+.queue-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.queue-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px;
+  background-color: #20282e;
+  border: 1px solid #303940;
+  border-radius: 6px;
+}
+
+.queue-details span {
+  color: #61c4c5;
+  font-size: 13px;
+}
+
+.queue-details strong {
+  color: #f5dfbb;
+}
+
+/* Status and action controls */
+.queue-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #3b474f;
+}
+
+.queue-actions label {
+  color: #61c4c5;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.queue-actions select {
+  padding: 9px 12px;
+  background-color: #41505d;
+  color: white;
+  border: 1px solid #3b474f;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.queue-actions select:focus {
+  outline: none;
+  border-color: #61c4c5;
+}
+
+.queue-delete-button {
+  margin-left: auto;
+  padding: 9px 18px;
+  background-color: #a94442;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.queue-delete-button:hover {
+  background-color: #c62828;
+}
+
+.queue-delete-button:disabled,
+.queue-actions select:disabled {
+  background-color: #555555;
+  cursor: not-allowed;
+}
+
+/* Empty queue */
+.empty-queue {
+  padding: 24px;
+  background-color: #20282e;
+  border: 1px solid #303940;
+  border-radius: 8px;
+}
+
+.empty-queue h2 {
+  margin-top: 0;
+  color: #61c4c5;
+}
+
+.empty-queue p {
+  color: #91b8bd;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+  .print-queue-page {
+    padding: 24px 16px;
+  }
+
+  .print-queue-header {
+    flex-direction: column;
+  }
+
+  .queue-item {
+    padding: 18px;
+  }
+
+  .queue-item-main {
+    flex-direction: column;
+  }
+
+  .queue-details {
+    grid-template-columns: 1fr;
+  }
+
+  .queue-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .queue-actions select,
+  .queue-delete-button {
+    width: 100%;
+    margin-left: 0;
+  }
+}
