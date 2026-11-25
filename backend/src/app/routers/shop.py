@@ -41,10 +41,10 @@ def get_listings(
         if material_type not in valid_material_types:
             raise HTTPException(status_code=400, detail=f"Invalid material type. Choose from: {valid_material_types}",)
 
-    listings = [
-        item for item in listings
-        if getattr(item.material_type, "value", item.material_type) == material_type
-    ]
+        listings = [
+            item for item in listings
+            if getattr(item.material_type, "value", item.material_type) == material_type
+        ]
     if category is not None:
         listings = [item for item in listings if item.category == category]
 
