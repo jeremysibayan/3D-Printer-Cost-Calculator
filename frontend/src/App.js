@@ -41,10 +41,6 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
               <Route
-                path="/dashboard"
-                element={<TemporaryPage title="Dashboard" />}
-              />
-              <Route
                 path="/build-cost"
                 element={<CostBuildPage />}
               />

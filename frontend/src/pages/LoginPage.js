@@ -33,7 +33,7 @@ function Login() {
 
     try {
       await login(formData);
-      navigate("/dashboard");
+      navigate("/build-cost");
     } catch (error) {
       setError(
         error.response?.data?.detail ||
