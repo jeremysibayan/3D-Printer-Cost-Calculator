@@ -1,13 +1,17 @@
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
+
 /* data is the current printer information */
 /* onChange is the function used when an input changes */
 function PrinterTab({ data, onChange }) {
   return (
     <section>
       <h2>PRINTER INFORMATION</h2>
-      <label>
+      <Label>
         Printer Model
 
-        <input
+        <Input
           type="text"
 
           // Tells handleFieldChange which field is changing
@@ -19,13 +23,13 @@ function PrinterTab({ data, onChange }) {
           // Calls handleFieldChange when the user types
           onChange={onChange}
         />
-      </label>
-       <label>
+      </Label>
+      <Label>
         <span>
           Power Consumption <span className="unit-label">Watts</span>
         </span>
 
-        <input
+        <Input
           type="number"
 
           name="power_consumption_watts"
@@ -34,11 +38,11 @@ function PrinterTab({ data, onChange }) {
 
           onChange={onChange}
         />
-      </label>
-      <label>
+      </Label>
+      <Label>
         Number of Printers
 
-        <input
+        <Input
           type="number"
 
           name="number_of_printers"
@@ -47,13 +51,13 @@ function PrinterTab({ data, onChange }) {
 
           onChange={onChange}
         />
-      </label>
-      <label>
+      </Label>
+      <Label>
         <span>
           Overhead Rate <span className="unit-label">$/hr</span>
         </span>
 
-        <input
+        <Input
           type="number"
 
           name="overhead_rate"
@@ -62,7 +66,7 @@ function PrinterTab({ data, onChange }) {
 
           onChange={onChange}
         />
-      </label>
+      </Label>
     </section>
   );
 }

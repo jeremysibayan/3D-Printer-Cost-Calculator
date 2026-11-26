@@ -1,15 +1,19 @@
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
+
 /* data is the current printer information */
 /* onChange is the function used when an input changes */
+
 function BusinessTab({ data, onChange }) {
   return (
     <section>
       <h2>BUSINESS DETAILS</h2>
-      <label>
+      <Label>
         <span>
           Rate of Electricity <span className="unit-label">$/kWh</span>
         </span>
 
-        <input
+        <Input
           type="text"
 
           name="electricity_rate"
@@ -18,13 +22,13 @@ function BusinessTab({ data, onChange }) {
 
           onChange={onChange}
         />
-      </label>
-      <label>
+      </Label>
+      <Label>
          <span>
           Hours of Labor Required <span className="unit-label">hrs</span>
         </span>
 
-        <input
+        <Input
           type="number"
 
           name="labor_hours"
@@ -33,13 +37,13 @@ function BusinessTab({ data, onChange }) {
 
           onChange={onChange}
         />
-      </label>
-      <label>
+      </Label>
+      <Label>
          <span>
           Labor Rate <span className="unit-label">$/hr</span>
         </span>
 
-        <input
+        <Input
           type="number"
 
           name="labor_rate"
@@ -48,13 +52,13 @@ function BusinessTab({ data, onChange }) {
 
           onChange={onChange}
         />
-      </label>
-      <label>
+      </Label>
+      <Label>
         <span>
         Target Profit Margin <span className="unit-label">%</span>
         </span>
         <div className="slider-container">
-          <input
+          <Input
             type="range"
             name="target_profit_margin"
             min="0"
@@ -68,7 +72,7 @@ function BusinessTab({ data, onChange }) {
             {data.target_profit_margin}%
           </span>
         </div>
-      </label>
+      </Label>
     </section>
   );
 }

@@ -55,9 +55,9 @@ function Login() {
 
       <form onSubmit={handleSubmit}>
         <div>
-          <label htmlFor="username_or_email">
+          <Label htmlFor="username_or_email">
             Username or Email
-          </label>
+          </Label>
 
           <Input
             id="username_or_email"
@@ -70,7 +70,7 @@ function Login() {
         </div>
 
         <div>
-          <label htmlFor="password">Password</label>
+          <Label htmlFor="password">Password</Label>
 
           <Input
             id="password"

@@ -1,3 +1,7 @@
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
+
 /* data is the current printer information */
 /* onChange is the function used when an input changes */
 function JobDetailsTab({ data, onChange }) {
@@ -19,49 +23,49 @@ function JobDetailsTab({ data, onChange }) {
   return (
     <section>
       <h2>JOB DETAILS</h2>
-      <label>
+      <Label>
         Desired Strength
 
         <div className="strength-options">
-          <button
+          <Button
             type="button"
             className={data.desired_strength === "draft" ? "selected" : ""}
             onClick={() => handleStrengthChange("draft", 10)}
           >
             Draft
-          </button>
+          </Button>
 
-          <button
+          <Button
             type="button"
             className={data.desired_strength === "standard" ? "selected" : ""}
             onClick={() => handleStrengthChange("standard", 20)}
           >
             Standard
-          </button>
+          </Button>
 
-          <button
+          <Button
             type="button"
             className={data.desired_strength === "strong" ? "selected" : ""}
             onClick={() => handleStrengthChange("strong", 40)}
           >
             Strong
-          </button>
+          </Button>
 
-          <button
+          <Button
             type="button"
             className={data.desired_strength === "structural" ? "selected" : ""}
             onClick={() => handleStrengthChange("structural", 60)}
           >
             Structural
-          </button>
+          </Button>
         </div>
-      </label>
-      <label>
+      </Label>
+      <Label>
          <span>
           Infill Percentage <span className="unit-label">%</span>
         </span>
 
-        <input
+        <Input
           type="number"
 
           name="infill_percentage"
@@ -70,13 +74,13 @@ function JobDetailsTab({ data, onChange }) {
 
           onChange={onChange}
         />
-      </label>
-      <label>
+      </Label>
+      <Label>
          <span>
           Estimated Print Time <span className="unit-label">Hrs</span>
         </span>
 
-        <input
+        <Input
           type="number"
 
           name="estimated_print_time_hours"
@@ -85,13 +89,13 @@ function JobDetailsTab({ data, onChange }) {
 
           onChange={onChange}
         />
-      </label>
-       <label>
+      </Label>
+       <Label>
          <span>
           Weight of Supports <span className="unit-label">Grams</span>
         </span>
 
-        <input
+        <Input
           type="number"
 
           name="support_material_grams"
@@ -100,11 +104,11 @@ function JobDetailsTab({ data, onChange }) {
 
           onChange={onChange}
         />
-      </label>
-       <label>
+      </Label>
+       <Label>
         Number of Copies
 
-        <input
+        <Input
           type="number"
 
           name="copy_quantity"
@@ -113,7 +117,7 @@ function JobDetailsTab({ data, onChange }) {
 
           onChange={onChange}
         />
-      </label>
+      </Label>
     </section>
   );
 }

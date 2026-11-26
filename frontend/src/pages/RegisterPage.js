@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Label } from "../components/ui/label";
 
 import { useAuth } from "../context/AuthContext";
 import "./RegisterPage.css";
@@ -66,7 +69,7 @@ function Register() {
         <div>
           <label htmlFor="email">Email</label>
 
-          <input
+          <Input
             id="email"
             name="email"
             type="email"
@@ -79,7 +82,7 @@ function Register() {
         <div>
           <label htmlFor="password">Password</label>
 
-          <input
+          <Input
             id="password"
             name="password"
             type="password"
@@ -106,9 +109,9 @@ function Register() {
 
         {error && <p role="alert">{error}</p>}
 
-        <button type="submit" disabled={isSubmitting}>
+        <Button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Creating Account..." : "Register"}
-        </button>
+        </Button>
       </form>
 
       <p>
