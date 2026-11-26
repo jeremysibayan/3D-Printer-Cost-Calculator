@@ -12,7 +12,7 @@ const UserProfile = () => {
             //Retrieve saved login token from browser
             const token = localStorage.getItem('token');
             //Send get response to the backend
-            const response = await api.get('/users/profile', {
+            const response = await api.get('/users/me', {
                 headers: { Authorization: `Bearer ${token}` },
             });
             //Update user with acquired backend response
