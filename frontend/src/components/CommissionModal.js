@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { customerRequestProduct } from "../api/shopApi";
-import { Button } from "../components/ui/button";
-import { Input } from "../components/ui/input";
-import { Label } from "../components/ui/label";
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
+import { Label } from "./ui/label";
 
 function formatApiError(requestError, fallbackMessage) {
     const detail = requestError?.response?.data?.detail;

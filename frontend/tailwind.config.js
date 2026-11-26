@@ -1,6 +1,10 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./src/**/*.{js,jsx}"],
+/* Ensure that existing css files and components are not overridden */
+   corePlugins: {
+    preflight: false,
+  },
   theme: {
     extend: {
       colors: {
