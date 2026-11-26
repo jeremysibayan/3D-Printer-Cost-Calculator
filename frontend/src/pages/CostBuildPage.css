@@ -120,6 +120,7 @@ main.cost-build-page {
   margin-top: 0;
   color: #61c4c5;
   font-size: 17px;
+  font-weight: bold;
   border-bottom: 1px solid #3b474f;
   padding-bottom: 10px;
 }

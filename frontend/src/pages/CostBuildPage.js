@@ -215,7 +215,6 @@ function CostBuildPage() {
   /* Everything under return will be displayed */
   return (
     <main className="cost-build-page">
-      {/* NEW */}
       {location.state?.savedBuild && (
         <p className="loaded-build-message">
           Loaded saved build:{" "}
