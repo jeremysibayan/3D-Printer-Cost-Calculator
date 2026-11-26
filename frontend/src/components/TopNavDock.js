@@ -9,7 +9,7 @@ function NavigationDock() {
     /* Tell the site that this dock is used to navigate the site  */
     <nav className="navigation-dock">
       {/* Dock website logo */}
-      <Link to="/dashboard" className="dock-logo"> 
+      <Link to="/build-cost" className="dock-logo"> 
           <img src={logo} alt="PrintCost logo" />
       </Link>
       {/* Control arrangement of links */}
