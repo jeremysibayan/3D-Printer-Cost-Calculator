@@ -99,3 +99,32 @@ body,
   color: #f5dfbb;
   font-weight: bold;
 }   
+
+@media (max-width: 600px) {
+  .login-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .login-page img {
+    width: 140px;
+  }
+
+  .login-page h1 {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .login-page form {
+    width: 100%;
+    max-width: 400px;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+
+  .login-page form div {
+    margin-bottom: 30px;
+  }
+}

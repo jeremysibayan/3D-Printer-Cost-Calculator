@@ -85,3 +85,24 @@
   color: #f5dfbb;
   font-weight: bold;
 }
+
+@media (max-width: 600px) {
+  .register-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .register-page h1 {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .register-page form {
+    width: 100%;
+    max-width: 350px;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+}

@@ -340,3 +340,42 @@ main.cost-build-page {
   color: #ffffff;
   font-size: 14px;
 }
+
+@media (max-width: 768px) {
+  .cost-build-layout {
+    flex-direction: column;
+  }
+
+  .input-area {
+    width: 100%;
+    min-height: auto;
+    border-right: none;
+    border-bottom: 1px solid #303940;
+  }
+
+  .analysis-area {
+    width: 100%;
+    padding: 20px 16px 32px;
+    box-sizing: border-box;
+  }
+
+  .side-tabs {
+    overflow-x: auto;
+  }
+
+  .side-tabs button {
+    min-width: 100px;
+  }
+
+  .calculate-button,
+  .save-current-button {
+    width: 100%;
+    margin-left: 0;
+    margin-bottom: 10px;
+  }
+
+  .loaded-build-message {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
