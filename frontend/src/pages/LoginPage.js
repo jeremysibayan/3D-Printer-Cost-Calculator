@@ -2,6 +2,9 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./LoginPage.css";
 import logo from "../assets/loginLogo.png";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Label } from "../components/ui/label";
 
 import { useAuth } from "../context/AuthContext";
 
@@ -56,7 +59,7 @@ function Login() {
             Username or Email
           </label>
 
-          <input
+          <Input
             id="username_or_email"
             name="username_or_email"
             type="text"
@@ -69,7 +72,7 @@ function Login() {
         <div>
           <label htmlFor="password">Password</label>
 
-          <input
+          <Input
             id="password"
             name="password"
             type="password"
@@ -81,9 +84,9 @@ function Login() {
 
         {error && <p role="alert">{error}</p>}
 
-        <button type="submit" disabled={isSubmitting}>
+        <Button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Logging in..." : "Log In"}
-        </button>
+        </Button>
       </form>
 
       <p>
