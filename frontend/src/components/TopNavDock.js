@@ -9,9 +9,9 @@ function NavigationDock() {
     /* Tell the site that this dock is used to navigate the site  */
     <nav className="navigation-dock">
       {/* Dock website logo */}
-      <Link to="/dashboard" className="dock-logo"> 
+      <div className="dock-logo"> 
           <img src={logo} alt="PrintCost logo" />
-      </Link>
+      </div>
       {/* Control arrangement of links */}
       <div className="dock-links">
         
