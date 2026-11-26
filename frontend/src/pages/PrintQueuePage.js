@@ -5,6 +5,8 @@ import {
   updateQueuedPrint,
 } from "../api/printQueueApi";
 import "./PrintQueuePage.css";
+import { Button } from "../components/ui/button";
+import { Label } from "../components/ui/label";
 
 function PrintQueuePage() {
   const [queueItems, setQueueItems] = useState([]);
@@ -177,9 +179,9 @@ function PrintQueuePage() {
                 </div>
 
                 <div className="queue-actions">
-                  <label htmlFor={`status-${item.id}`}>
+                  <Label htmlFor={`status-${item.id}`}>
                     Status
-                  </label>
+                  </Label>
 
                   <select
                     id={`status-${item.id}`}
@@ -198,14 +200,14 @@ function PrintQueuePage() {
                     <option value="Failed">Failed</option>
                   </select>
 
-                  <button
+                  <Button
                     type="button"
                     className="queue-delete-button"
                     disabled={saving === item.id}
                     onClick={() => handleDelete(item.id)}
                   >
                     {saving === item.id ? "Saving..." : "Remove"}
-                  </button>
+                  </Button>
                 </div>
               </article>
             ))}

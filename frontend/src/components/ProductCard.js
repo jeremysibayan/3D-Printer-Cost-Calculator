@@ -1,4 +1,5 @@
 import React from "react";
+import { Button } from "../components/ui/button";
 
 function ProductCard({ item, onRequestQuote }) {
     const {
@@ -59,12 +60,12 @@ function ProductCard({ item, onRequestQuote }) {
                     <span className="product-card-price">${price}</span>
                 </div>
 
-                <button
+                <Button
                     type="button"
                     onClick={() => onRequestQuote && onRequestQuote(item)}
                 >
                     Request Quote
-                </button>
+                </Button>
             </div>
         </article>
     );

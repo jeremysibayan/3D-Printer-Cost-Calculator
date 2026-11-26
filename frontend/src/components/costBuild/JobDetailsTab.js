@@ -25,7 +25,6 @@ function JobDetailsTab({ data, onChange }) {
       <h2>JOB DETAILS</h2>
       <Label>
         Desired Strength
-
         <div className="strength-options">
           <Button
             type="button"
@@ -34,7 +33,6 @@ function JobDetailsTab({ data, onChange }) {
           >
             Draft
           </Button>
-
           <Button
             type="button"
             className={data.desired_strength === "standard" ? "selected" : ""}
@@ -42,7 +40,6 @@ function JobDetailsTab({ data, onChange }) {
           >
             Standard
           </Button>
-
           <Button
             type="button"
             className={data.desired_strength === "strong" ? "selected" : ""}
@@ -50,7 +47,6 @@ function JobDetailsTab({ data, onChange }) {
           >
             Strong
           </Button>
-
           <Button
             type="button"
             className={data.desired_strength === "structural" ? "selected" : ""}
@@ -64,14 +60,10 @@ function JobDetailsTab({ data, onChange }) {
          <span>
           Infill Percentage <span className="unit-label">%</span>
         </span>
-
         <Input
           type="number"
-
           name="infill_percentage"
-
           value={data.infill_percentage}
-
           onChange={onChange}
         />
       </Label>
@@ -79,14 +71,10 @@ function JobDetailsTab({ data, onChange }) {
          <span>
           Estimated Print Time <span className="unit-label">Hrs</span>
         </span>
-
         <Input
           type="number"
-
           name="estimated_print_time_hours"
-
           value={data.estimated_print_time_hours}
-
           onChange={onChange}
         />
       </Label>
@@ -94,27 +82,19 @@ function JobDetailsTab({ data, onChange }) {
          <span>
           Weight of Supports <span className="unit-label">Grams</span>
         </span>
-
         <Input
           type="number"
-
           name="support_material_grams"
-
           value={data.support_material_grams}
-
           onChange={onChange}
         />
       </Label>
        <Label>
         Number of Copies
-
         <Input
           type="number"
-
           name="copy_quantity"
-
           value={data.copy_quantity}
-
           onChange={onChange}
         />
       </Label>

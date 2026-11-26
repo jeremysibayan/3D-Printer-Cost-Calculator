@@ -1,5 +1,8 @@
 import { configure } from "@testing-library/react";
 import React, { useEffect, useState } from "react";
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
 
 // This file deals with Saved Build parameter handling.
 
@@ -219,9 +222,9 @@ function SavedBuildForm({
                 </p>
             )}
 
-            <label>
+            <Label>
                 Configuration name
-                <input 
+                <Input 
                     type="text"
                     name="config_name"
                     value={form.config_name}
@@ -229,13 +232,13 @@ function SavedBuildForm({
                     maxLength={100}
                     required
                 />
-            </label>
+            </Label>
 
             <h3>Printer</h3>
 
-            <label>
+            <Label>
                 Model name
-                <input
+                <Input
                     type="text"
                     name="model_name"
                     value={
@@ -246,11 +249,11 @@ function SavedBuildForm({
                     }
                     required
                 />
-            </label>
-            
-            <label>
+            </Label>
+
+            <Label>
                 Power consumption watts
-                <input
+                <Input
                     type="number"
                     name="power_consumption_watts"
                     value={
@@ -263,11 +266,11 @@ function SavedBuildForm({
                     step="0.01"
                     required
                 />
-            </label>
+            </Label>
 
-            <label>
+            <Label>
                 Number of Printers
-                <input
+                <Input
                     type="number"
                     name="number_of_printers"
                     value={
@@ -279,11 +282,11 @@ function SavedBuildForm({
                     min="1"
                     required
                 />
-            </label>
+            </Label>
 
-            <label>
+            <Label>
                 Overhead rate
-                <input
+                <Input
                     type="number"
                     name="overhead_rate"
                     value={
@@ -296,13 +299,13 @@ function SavedBuildForm({
                     step="0.01"
                     required
                 />
-            </label>
+            </Label>
 
             <h3>Material</h3>
 
-            <label>
+            <Label>
                 Material type
-                <input
+                <Input
                     type="text"
                     name="material_type"
                     value={
@@ -313,11 +316,11 @@ function SavedBuildForm({
                     }
                     required
                 />
-            </label>
+            </Label>
 
-            <label>
+            <Label>
                 Cost per gram or milliliter
-                <input
+                <Input
                     type="number"
                     name="cost_per_gram_or_ml"
                     value={
@@ -330,11 +333,11 @@ function SavedBuildForm({
                     step="0.01"
                     required
                 />
-            </label>
+            </Label>
             
-            <label>
+            <Label>
                 Estimated weight
-                <input
+                <Input
                     type="number"
                     name="estimated_weight_grams"
                     value={
@@ -347,13 +350,13 @@ function SavedBuildForm({
                     step="0.01"
                     required
                 />
-            </label>
+            </Label>
 
             <h3>Job Details</h3>
 
-            <label>
+            <Label>
                 Desired Strength
-                <input
+                <Input
                     type="text"
                     name="desired_strength"
                     value={
@@ -364,11 +367,11 @@ function SavedBuildForm({
                     }
                     required
                 />
-            </label>
+            </Label>
 
-            <label>
+            <Label>
                 Infill percentage
-                <input
+                <Input
                     type="number"
                     name="infill_percentage"
                     value={
@@ -381,11 +384,11 @@ function SavedBuildForm({
                     max="100"
                     required
                 />
-            </label>
+            </Label>
 
-            <label>
+            <Label>
                 Estimated print time
-                <input
+                <Input
                     type="number"
                     name="estimated_print_time_hours"
                     value={
@@ -398,11 +401,11 @@ function SavedBuildForm({
                     step="0.01"
                     required
                 />
-            </label>
+            </Label>
 
-            <label>
+            <Label>
                 Support material grams
-                <input
+                <Input
                     type="number"
                     name="support_material_grams"
                     value={
@@ -415,11 +418,11 @@ function SavedBuildForm({
                     step="0.01"
                     required
                 />
-            </label>
+            </Label>
 
-            <label>
+            <Label>
                 Copy quantity
-                <input
+                <Input
                     type="number"
                     name="copy_quantity"
                     value={
@@ -431,13 +434,13 @@ function SavedBuildForm({
                     min="1"
                     required
                 />
-            </label>
+            </Label>
 
             <h3>Business</h3>
 
-            <label>
+            <Label>
                 Electricity rate
-                <input
+                <Input
                     type="number"
                     name="electricity_rate"
                     value={
@@ -450,11 +453,11 @@ function SavedBuildForm({
                     step="0.01"
                     required
                 />
-            </label>
+            </Label>
 
-            <label>
+            <Label>
                 Labor hours
-                <input
+                <Input
                 type="number"
                 name="labor_hours"
                 value={
@@ -467,11 +470,11 @@ function SavedBuildForm({
                 step="0.01"
                 required
             />
-            </label>
+            </Label>
 
-            <label>
+            <Label>
                 Labor rate
-                <input
+                <Input
                     type="number"
                     name="labor_rate"
                     value={
@@ -484,11 +487,11 @@ function SavedBuildForm({
                     step="0.01"
                     required
                 />
-            </label>
+            </Label>
 
-            <label>
+            <Label>
                 Target profit margin
-                <input
+                <Input
                     type="number"
                     name="target_profit_margin"
                     value={
@@ -501,35 +504,35 @@ function SavedBuildForm({
                     step="0.01"
                     required
                 />
-            </label>
+            </Label>
 
-            <label>
+            <Label>
                 Calculated build cost
-                <input
+                <Input
                     type="number"
                     value={form.build_cost ?? ""}
                     readOnly
                 />
-            </label>
+            </Label>
 
 
             <div className="form-actions">
-                <button type="submit" disabled={submitting}>
+                <Button type="submit" disabled={submitting}>
                     {submitting
                         ? "Saving..."
                         : isEditing
                             ? "Update Build"
                             : "Save Build"}
-                </button>
+                </Button>
 
                 {onCancel && (
-                    <button
+                    <Button
                         type="button"
                         onClick={onCancel}
                         disabled={submitting}
                     >
                         Cancel
-                    </button>
+                    </Button>
                 )}
             </div>
         </form>

@@ -3,6 +3,9 @@ import { getCurrentUserInfo, updateCurrentUserInfo, } from "../api/userApi";
 import "./Profile.css";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Label } from "../components/ui/label";
 
 function Profile() {
   const [profile, setProfile] = useState(null);
@@ -120,8 +123,8 @@ function Profile() {
 
       <form className="profile-form" onSubmit={handleSubmit}>
         <div>
-          <label htmlFor="username">Username</label>
-          <input
+          <Label htmlFor="username">Username</Label>
+          <Input
             id="username"
             name="username"
             type="text"
@@ -132,8 +135,8 @@ function Profile() {
         </div>
 
         <div>
-          <label htmlFor="email">Email</label>
-          <input
+          <Label htmlFor="email">Email</Label>
+          <Input
             id="email"
             name="email"
             type="email"
@@ -143,17 +146,17 @@ function Profile() {
           />
         </div>
 
-        <button className="profile-button" type="submit" disabled={saving}>
+        <Button className="profile-button" type="submit" disabled={saving}>
           {saving ? "Saving..." : "Save Changes"}
-        </button>
+        </Button>
       </form>
-      <button
+      <Button
         type="button"
         className="profile-logout-button"
         onClick={handleLogout}
       >
         Log Out
-      </button>
+      </Button>
     </div>
   </section>
   );

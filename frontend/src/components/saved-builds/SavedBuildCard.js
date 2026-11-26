@@ -1,4 +1,5 @@
 import React from "react";
+import { Button } from "../ui/button";
 
 // Ensure time converts correctly to the user's timezone
 function formatLastUsedDate(value) {
@@ -104,9 +105,9 @@ function SavedBuildCard({ build, onLoad, onEdit, onDelete}) {
                     </p>
                 </div>
 
-                <button onClick={() => onLoad(build.id)}>
+                <Button onClick={() => onLoad(build.id)}>
                     Load
-                </button>
+                </Button>
             </div>
 
             <details>
@@ -168,12 +169,12 @@ function SavedBuildCard({ build, onLoad, onEdit, onDelete}) {
             </details>
 
             <div className="saved-build-actions">
-                <button onClick={() => onEdit(build)}>
+                <Button onClick={() => onEdit(build)}>
                     Edit
-                </button>
-                <button onClick={() => onDelete(build.id)}>
+                </Button>
+                <Button onClick={() => onDelete(build.id)}>
                     Delete
-                </button>
+                </Button>
             </div>
         </article>
     );

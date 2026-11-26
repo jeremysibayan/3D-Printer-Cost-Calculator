@@ -54,9 +54,9 @@ function Register() {
 
       <form onSubmit={handleSubmit}>
         <div>
-          <label htmlFor="username">Username</label>
+          <Label htmlFor="username">Username</Label>
 
-          <input
+          <Input
             id="username"
             name="username"
             type="text"
@@ -67,7 +67,7 @@ function Register() {
         </div>
 
         <div>
-          <label htmlFor="email">Email</label>
+          <Label htmlFor="email">Email</Label>
 
           <Input
             id="email"
@@ -80,7 +80,7 @@ function Register() {
         </div>
 
         <div>
-          <label htmlFor="password">Password</label>
+          <Label htmlFor="password">Password</Label>
 
           <Input
             id="password"
@@ -94,7 +94,7 @@ function Register() {
         </div>
 
         <div>
-          <label htmlFor="role">Account Type</label>
+          <Label htmlFor="role">Account Type</Label>
 
           <select
             id="role"

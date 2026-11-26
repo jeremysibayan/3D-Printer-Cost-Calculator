@@ -12,14 +12,10 @@ function BusinessTab({ data, onChange }) {
         <span>
           Rate of Electricity <span className="unit-label">$/kWh</span>
         </span>
-
         <Input
           type="text"
-
           name="electricity_rate"
-
           value={data.electricity_rate}
-
           onChange={onChange}
         />
       </Label>
@@ -30,11 +26,8 @@ function BusinessTab({ data, onChange }) {
 
         <Input
           type="number"
-
           name="labor_hours"
-
           value={data.labor_hours}
-
           onChange={onChange}
         />
       </Label>
@@ -42,14 +35,10 @@ function BusinessTab({ data, onChange }) {
          <span>
           Labor Rate <span className="unit-label">$/hr</span>
         </span>
-
         <Input
           type="number"
-
           name="labor_rate"
-
           value={data.labor_rate}
-
           onChange={onChange}
         />
       </Label>
@@ -67,7 +56,6 @@ function BusinessTab({ data, onChange }) {
             value={data.target_profit_margin}
             onChange={onChange}
           />
-
           <span className="slider-value">
             {data.target_profit_margin}%
           </span>

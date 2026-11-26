@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { customerRequestProduct } from "../api/shopApi";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Label } from "../components/ui/label";
 
 function formatApiError(requestError, fallbackMessage) {
     const detail = requestError?.response?.data?.detail;
@@ -125,14 +128,14 @@ function CommissionModal({ isOpen, onClose, selectedItem }) {
                     <h2 id="commission-modal-title">
                         Request Custom Commission
                     </h2>
-                    <button
+                    <Button
                         type="button"
                         className="commission-modal-close"
                         onClick={onClose}
                         aria-label="Close modal"
                     >
                         ✕
-                    </button>
+                    </Button>
                 </div>
 
                 {selectedItem?.title && (
@@ -157,9 +160,9 @@ function CommissionModal({ isOpen, onClose, selectedItem }) {
                             </p>
                         )}
 
-                        <label>
+                        <Label>
                             Item / Project Name
-                            <input
+                            <Input
                                 type="text"
                                 name="item_name"
                                 required
@@ -167,9 +170,9 @@ function CommissionModal({ isOpen, onClose, selectedItem }) {
                                 onChange={handleChange}
                                 placeholder="e.g. Custom Benchy Print"
                             />
-                        </label>
+                        </Label>
 
-                        <label>
+                        <Label>
                             Project Description &amp; Requirements
                             <textarea
                                 name="description"
@@ -179,9 +182,9 @@ function CommissionModal({ isOpen, onClose, selectedItem }) {
                                 onChange={handleChange}
                                 placeholder="Describe dimensions, color, infill, or special instructions..."
                             />
-                        </label>
+                        </Label>
 
-                        <label>
+                        <Label>
                             Preferred Material
                             <select
                                 name="material_type"
@@ -198,12 +201,12 @@ function CommissionModal({ isOpen, onClose, selectedItem }) {
                                     Carbon Fiber
                                 </option>
                             </select>
-                        </label>
+                        </Label>
 
                         <div className="commission-modal-row">
-                            <label>
+                            <Label>
                                 Target Budget ($)
-                                <input
+                                <Input
                                     type="number"
                                     name="budget"
                                     min="1"
@@ -213,11 +216,11 @@ function CommissionModal({ isOpen, onClose, selectedItem }) {
                                     value={formData.budget}
                                     onChange={handleChange}
                                 />
-                            </label>
+                            </Label>
 
-                            <label>
+                            <Label>
                                 Target Delivery (Days)
-                                <input
+                                <Input
                                     type="number"
                                     name="delivery_days"
                                     min="1"
@@ -226,20 +229,20 @@ function CommissionModal({ isOpen, onClose, selectedItem }) {
                                     value={formData.delivery_days}
                                     onChange={handleChange}
                                 />
-                            </label>
+                            </Label>
                         </div>
 
                         <div className="commission-modal-actions">
-                            <button
+                            <Button
                                 type="button"
                                 className="secondary-button"
                                 onClick={onClose}
                             >
                                 Cancel
-                            </button>
-                            <button type="submit" disabled={submitting}>
+                            </Button>
+                            <Button type="submit" disabled={submitting}>
                                 {submitting ? "Sending..." : "Submit Request"}
-                            </button>
+                            </Button>
                         </div>
                     </form>
                 )}

@@ -9,6 +9,9 @@ import ShopFilters from "../components/ShopFilters";
 import ProductCard from "../components/ProductCard";
 import CommissionModal from "../components/CommissionModal";
 import { useAuth } from "../context/AuthContext";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Label } from "../components/ui/label";
 
 import "./ShopPage.css";
 
@@ -183,14 +186,14 @@ function ShopPage() {
                 </div>
 
                 {isVendor && (
-                <button
+                <Button
                     type="button"
                     onClick={() => setShowCreateForm((prev) => !prev)}
                 >
                     {showCreateForm
                         ? "Close Listing Form"
                         : "+ Create Listing"}
-                </button>
+                </Button>
             )}
             </div>
 
@@ -204,9 +207,9 @@ function ShopPage() {
                 <form className="shop-create-form" onSubmit={handleCreateListing}>
                     <h2>New Vendor Listing</h2>
 
-                    <label>
+                    <Label>
                         Listing Title
-                        <input
+                        <Input
                             type="text"
                             placeholder="e.g. Calibration Benchy"
                             value={newListing.title}
@@ -218,9 +221,9 @@ function ShopPage() {
                             }
                             required
                         />
-                    </label>
+                    </Label>
 
-                    <label>
+                    <Label>
                         Description
                         <textarea
                             rows="3"
@@ -234,9 +237,9 @@ function ShopPage() {
                             }
                             required
                         />
-                    </label>
+                    </Label>
 
-                    <label>
+                    <Label>
                         Post Type
                         <select
                             value={newListing.post_type}
@@ -250,9 +253,9 @@ function ShopPage() {
                             <option value="product">Product</option>
                             <option value="commission">Commission</option>
                         </select>
-                    </label>
+                    </Label>
 
-                    <label>
+                    <Label>
                         Material
                         <select
                             value={newListing.material}
@@ -271,9 +274,9 @@ function ShopPage() {
                             <option value="Nylon">Nylon</option>
                             <option value="Carbon Fiber">Carbon Fiber</option>
                         </select>
-                    </label>
+                    </Label>
 
-                    <label>
+                    <Label>
                         Category
                         <select
                             value={newListing.category}
@@ -295,11 +298,11 @@ function ShopPage() {
                                 Tabletop Gaming
                             </option>
                         </select>
-                    </label>
+                    </Label>
 
-                    <label>
+                    <Label>
                         Base Price ($)
-                        <input
+                        <Input
                             type="number"
                             placeholder="e.g. 15"
                             min="1"
@@ -313,11 +316,11 @@ function ShopPage() {
                             }
                             required
                         />
-                    </label>
+                    </Label>
 
-                    <label>
+                    <Label>
                         Estimated Delivery (Days)
-                        <input
+                        <Input
                             type="number"
                             placeholder="e.g. 3"
                             min="1"
@@ -331,11 +334,11 @@ function ShopPage() {
                             }
                             required
                         />
-                    </label>
+                    </Label>
 
-                    <button type="submit" disabled={submitting}>
+                    <Button type="submit" disabled={submitting}>
                         {submitting ? "Saving..." : "Publish Listing"}
-                    </button>
+                    </Button>
                 </form>
             )}
 

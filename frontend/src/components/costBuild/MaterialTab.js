@@ -10,7 +10,6 @@ function MaterialTab({ data, onChange }) {
       <h2>MATERIAL INFORMATION</h2>
       <Label>
         Material Type
-
         <div className="option-buttons">
           {["PLA", "PETG", "ABS", "TPU", "Resin"].map((material) => (
             <Button
@@ -35,14 +34,10 @@ function MaterialTab({ data, onChange }) {
          <span>
           Cost per Unit <span className="unit-label">$/kg</span>
         </span>
-
         <Input
           type="number"
-
           name="cost_per_gram_or_ml"
-
           value={data.cost_per_gram_or_ml}
-
           onChange={onChange}
         />
       </Label>
@@ -50,14 +45,10 @@ function MaterialTab({ data, onChange }) {
         <span>
           Estimated Weight <span className="unit-label">Grams</span>
         </span>
-
         <Input
           type="number"
-
           name="estimated_weight_grams"
-
           value={data.estimated_weight_grams}
-
           onChange={onChange}
         />
       </Label>

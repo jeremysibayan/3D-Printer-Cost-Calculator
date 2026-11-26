@@ -1,4 +1,7 @@
 import React from "react";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Label } from "../components/ui/label";
 
 function ShopFilters({ filters, setFilters }) {
     const materialsList = [
@@ -58,22 +61,22 @@ function ShopFilters({ filters, setFilters }) {
         <div className="shop-filters">
             <div className="shop-filters-header">
                 <h2>Filters</h2>
-                <button
+                <Button
                     type="button"
                     className="shop-reset-button"
                     onClick={handleReset}
                 >
                     Reset
-                </button>
+                </Button>
             </div>
 
             {/* Budget Filter */}
             <div className="shop-filter-group">
                 <div className="shop-filter-label-row">
-                    <label htmlFor="filter-budget">Max Budget</label>
+                    <Label htmlFor="filter-budget">Max Budget</Label>
                     <span>${filters.budget}</span>
                 </div>
-                <input
+                <Input
                     id="filter-budget"
                     type="range"
                     min="10"
@@ -87,10 +90,10 @@ function ShopFilters({ filters, setFilters }) {
             {/* Shipping Distance Filter */}
             <div className="shop-filter-group">
                 <div className="shop-filter-label-row">
-                    <label htmlFor="filter-distance">Shipping Distance</label>
+                    <Label htmlFor="filter-distance">Shipping Distance</Label>
                     <span>Within {filters.shippingDistance} mi</span>
                 </div>
-                <input
+                <Input
                     id="filter-distance"
                     type="range"
                     min="10"
@@ -104,10 +107,10 @@ function ShopFilters({ filters, setFilters }) {
             {/* Delivery Time Filter */}
             <div className="shop-filter-group">
                 <div className="shop-filter-label-row">
-                    <label htmlFor="filter-delivery">Delivery Time</label>
+                    <Label htmlFor="filter-delivery">Delivery Time</Label>
                     <span>Within {filters.deliveryTime} days</span>
                 </div>
-                <input
+                <Input
                     id="filter-delivery"
                     type="range"
                     min="1"
@@ -125,11 +128,11 @@ function ShopFilters({ filters, setFilters }) {
                 <h3>Material</h3>
                 <div className="shop-filter-checkboxes">
                     {materialsList.map((mat) => (
-                        <label
+                        <Label
                             key={mat.name}
                             className="shop-filter-checkbox"
                         >
-                            <input
+                            <Input
                                 type="checkbox"
                                 checked={filters.materials.includes(mat.name)}
                                 onChange={() => handleMaterialToggle(mat.name)}
@@ -139,7 +142,7 @@ function ShopFilters({ filters, setFilters }) {
                                 style={{ backgroundColor: mat.color }}
                             />
                             <span className="material-name">{mat.name}</span>
-                        </label>
+                        </Label>
                     ))}
                 </div>
             </div>
@@ -153,7 +156,7 @@ function ShopFilters({ filters, setFilters }) {
                     {categoriesList.map((cat) => {
                         const isActive = filters.category === cat;
                         return (
-                            <button
+                            <Button
                                 key={cat}
                                 type="button"
                                 className={`shop-category-button ${
@@ -162,7 +165,7 @@ function ShopFilters({ filters, setFilters }) {
                                 onClick={() => handleCategorySelect(cat)}
                             >
                                 {cat}
-                            </button>
+                            </Button>
                         );
                     })}
                 </div>
