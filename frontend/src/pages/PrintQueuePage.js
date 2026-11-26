@@ -145,72 +145,100 @@ function PrintQueuePage() {
           </div>
         ) : (
           <div className="queue-list">
-            {queueItems.map((item) => (
-              <article className="queue-item" key={item.id}>
-                <div className="queue-item-main">
-                  <div>
-                    <p className="queue-item-label">Job ID</p>
-                    <h2>#{item.job_id}</h2>
-                  </div>
+            {queueItems.map((item) => {
+  const progress = Math.max(
+    0,
+    Math.min(100, Number(item.progress_percentage) || 0)
+  );
 
-                  <div>
-                    <p className="queue-item-label">Added</p>
-                    <p>{formatDateTime(item.created_at)}</p>
-                  </div>
-                </div>
+  return (
+    <article className="queue-item" key={item.id}>
+      <div className="queue-item-main">
+        <div>
+          <p className="queue-item-label">Job ID</p>
+          <h2>#{item.job_id}</h2>
+        </div>
 
-                <div className="queue-details">
-                  <div>
-                    <span>Progress</span>
-                    <strong>{item.progress_percentage}%</strong>
-                  </div>
+        <div>
+          <p className="queue-item-label">Added</p>
+          <p>{formatDateTime(item.created_at)}</p>
+        </div>
+      </div>
 
-                  <div>
-                    <span>Priority</span>
-                    <strong>{item.priority}</strong>
-                  </div>
+      <div className="queue-details">
+        <div>
+          <span>Progress</span>
+          <strong>{progress}%</strong>
+        </div>
 
-                  <div>
-                    <span>Time Remaining</span>
-                    <strong>
-                      {item.time_remaining ?? "Not available"}
-                    </strong>
-                  </div>
-                </div>
+        <div>
+          <span>Priority</span>
+          <strong>{item.priority}</strong>
+        </div>
 
-                <div className="queue-actions">
-                  <Label htmlFor={`status-${item.id}`}>
-                    Status
-                  </Label>
+        <div>
+          <span>Time Remaining</span>
+          <strong>
+            {item.time_remaining ?? "Not available"}
+          </strong>
+        </div>
+      </div>
 
-                  <select
-                    id={`status-${item.id}`}
-                    value={item.queue_status}
-                    disabled={saving === item.id}
-                    onChange={(event) =>
-                      handleStatusChange(
-                        item.id,
-                        event.target.value
-                      )
-                    }
-                  >
-                    <option value="Queued">Queued</option>
-                    <option value="Printing">Printing</option>
-                    <option value="Done">Done</option>
-                    <option value="Failed">Failed</option>
-                  </select>
+      <div className="queue-progress">
+        <div className="queue-progress-label">
+          <span>Print Progress</span>
+          <strong>{progress}%</strong>
+        </div>
 
-                  <Button
-                    type="button"
-                    className="queue-delete-button"
-                    disabled={saving === item.id}
-                    onClick={() => handleDelete(item.id)}
-                  >
-                    {saving === item.id ? "Saving..." : "Remove"}
-                  </Button>
-                </div>
-              </article>
-            ))}
+        <div
+          className="queue-progress-track"
+          role="progressbar"
+          aria-valuenow={progress}
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-label={`Progress for job ${item.job_id}`}
+        >
+          <span
+            className="queue-progress-fill"
+            style={{ width: `${progress}%` }}
+          ></span>
+        </div>
+      </div>
+
+      <div className="queue-actions">
+        <Label htmlFor={`status-${item.id}`}>
+          Status
+        </Label>
+
+        <select
+          id={`status-${item.id}`}
+          value={item.queue_status}
+          disabled={saving === item.id}
+          onChange={(event) =>
+            handleStatusChange(
+              item.id,
+              event.target.value
+            )
+          }
+        >
+          <option value="Queued">Queued</option>
+          <option value="Printing">Printing</option>
+          <option value="Done">Done</option>
+          <option value="Failed">Failed</option>
+        </select>
+
+        <Button
+          type="button"
+          className="queue-delete-button"
+          disabled={saving === item.id}
+          onClick={() => handleDelete(item.id)}
+        >
+          {saving === item.id ? "Saving..." : "Remove"}
+        </Button>
+      </div>
+    </article>
+  );
+})}
           </div>
         )}
       </div>
