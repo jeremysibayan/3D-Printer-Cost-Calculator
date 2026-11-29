@@ -82,6 +82,7 @@ function ShopPage() {
         deliveryTime: 14,
         materials: [],
         category: "",
+        myOwnListings: false,
     });
 
     useEffect(() => {
@@ -199,7 +200,10 @@ function ShopPage() {
         const matchesCategory =
             !filters.category || item.category === filters.category;
 
-        return matchesBudget && matchesMaterial && matchesCategory;
+        const matchesOwner = !filters.showOnlyMine || String(item.vendor_id) === String(user?.id);
+
+        return matchesBudget && matchesMaterial && matchesCategory && matchesOwner;
+        
     });
 
     if (loading) {
@@ -395,7 +399,7 @@ function ShopPage() {
 
             <div className="shop-layout">
                 <aside className="shop-sidebar">
-                    <ShopFilters filters={filters} setFilters={setFilters} />
+                    <ShopFilters filters={filters} setFilters={setFilters} isVendor={isVendor} />
                 </aside>
 
                 <section className="shop-results">

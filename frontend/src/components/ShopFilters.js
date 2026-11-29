@@ -3,7 +3,7 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 
-function ShopFilters({ filters, setFilters }) {
+function ShopFilters({ filters, setFilters, isVendor }) {
     const materialsList = [
         { name: "PLA", color: "#10b981" },
         { name: "ABS", color: "#f59e0b" },
@@ -54,6 +54,7 @@ function ShopFilters({ filters, setFilters }) {
             deliveryTime: 14,
             materials: [],
             category: "",
+            showOnlyMine: false,
         });
     }
 
@@ -69,6 +70,26 @@ function ShopFilters({ filters, setFilters }) {
                     Reset
                 </Button>
             </div>
+
+            {/* Vendor-specific filter: Show only my listings */ }
+            {isVendor && (
+                <div className="shop-filter-group">
+                    <Label className="shop-filter-checkbox">
+                        <Input
+                            type="checkbox"
+                            checked={filters.showOnlyMine}
+                            onChange={(event) =>
+                                setFilters({
+                                    ...filters,
+                                    showOnlyMine: event.target.checked,
+                                })
+                            }
+                        />
+
+                        <span>Only show my listings</span>
+                    </Label>
+                </div>
+            )}
 
             {/* Budget Filter */}
             <div className="shop-filter-group">
