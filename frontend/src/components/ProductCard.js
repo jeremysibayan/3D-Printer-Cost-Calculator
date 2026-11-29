@@ -1,5 +1,6 @@
 import React from "react";
 import { Button } from "./ui/button";
+import { useNavigate } from "react-router-dom";
 
 function ProductCard({ item, onRequestQuote }) {
     const {
@@ -14,6 +15,8 @@ function ProductCard({ item, onRequestQuote }) {
         isFeatured = true,
         image_url,
     } = item || {};
+
+    const navigate = useNavigate();
 
     return (
         <article className="product-card">
@@ -59,14 +62,25 @@ function ProductCard({ item, onRequestQuote }) {
                     </span>
                     <span className="product-card-price">${price}</span>
                 </div>
+                    <div className="product-card-actions">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            className="flex-1"
+                            onClick={() => navigate(`/shop/${item.id}`)}
+                        >
+                            View More
+                        </Button>
 
-                <Button
-                    type="button"
-                    onClick={() => onRequestQuote && onRequestQuote(item)}
-                >
-                    Request Quote
-                </Button>
-            </div>
+                        <Button
+                            type="button"
+                            className="flex-1"
+                            onClick={() => onRequestQuote && onRequestQuote(item)}
+                        >
+                            Request Quote
+                        </Button>
+                    </div>
+                </div>
         </article>
     );
 }

@@ -16,7 +16,7 @@ import SavedBuildsPage from "./pages/SavedBuildsPage";
 import Profile from "./pages/Profile";
 import ShopPage from "./pages/ShopPage";
 import PrintQueuePage from "./pages/PrintQueuePage";
-
+import ShopListingPage from "./pages/ShopListingPage";
 
 function TemporaryPage({ title }) {
   return (
@@ -61,6 +61,10 @@ function App() {
                 path="/print-queue"
                 element={<PrintQueuePage />}
               />
+              <Route
+                path="/shop/:listingId"
+                element={<ShopListingPage />}
+            />
               
             </Route>
           </Route>
