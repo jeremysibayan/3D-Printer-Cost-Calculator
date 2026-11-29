@@ -50,6 +50,7 @@ function formatApiError(requestError, fallbackMessage) {
 const DEFAULT_NEW_LISTING = {
     title: "",
     description: "",
+    image_url: "",
     post_type: "product",
     material: "PLA",
     price: "",
@@ -120,6 +121,7 @@ function ShopPage() {
             await vendorCreateProduct({
                 title: newListing.title,
                 description: newListing.description,
+                image_url: newListing.image_url.trim() || null,
                 post_type: newListing.post_type,
                 material_type: newListing.material,
                 material: newListing.material,
@@ -236,6 +238,21 @@ function ShopPage() {
                                 })
                             }
                             required
+                        />
+                    </Label>
+
+                    <Label>
+                        Image URL (optional)
+                        <Input
+                            type="url"
+                            placeholder="https://example.com/my-print.jpg"
+                            value={newListing.image_url}
+                            onChange={(e) =>
+                                setNewListing({
+                                    ...newListing,
+                                    image_url: e.target.value,
+                                })
+                            }
                         />
                     </Label>
 

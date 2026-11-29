@@ -12,15 +12,15 @@ function ProductCard({ item, onRequestQuote }) {
         price = "25",
         material = "PLA",
         isFeatured = true,
-        imageUrl,
+        image_url,
     } = item || {};
 
     return (
         <article className="product-card">
             <div>
                 <div className="product-card-media">
-                    {imageUrl ? (
-                        <img src={imageUrl} alt={title} />
+                    {image_url ? (
+                        <img src={image_url} alt={title} />
                     ) : (
                         <span className="product-card-placeholder">
                             3D Model Preview
