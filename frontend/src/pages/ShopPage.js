@@ -3,6 +3,7 @@ import {
     customerRequestProduct,
     getAllShopList,
     vendorCreateProduct,
+    deleteCertainShoplist,
 } from "../api/shopApi";
 
 import ShopFilters from "../components/ShopFilters";
@@ -144,6 +145,39 @@ function ShopPage() {
             setSubmitting(false);
         }
     }
+
+    async function handleDeleteListing(listingId) {
+    const confirmed = window.confirm(
+        "Are you sure you want to delete this listing?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+        setError("");
+
+        await deleteCertainShoplist(listingId);
+
+        // Remove the deleted listing from the screen immediately
+        setListings((currentListings) =>
+            currentListings.filter(
+                (listing) =>
+                    String(listing.id) !== String(listingId)
+            )
+        );
+    } catch (requestError) {
+        console.error("Delete listing error:", requestError);
+
+        setError(
+            formatApiError(
+                requestError,
+                "Unable to delete this listing."
+            )
+        );
+    }
+}
 
     function handleOpenQuoteModal(item) {
         setSelectedItemForQuote(item);
@@ -388,6 +422,8 @@ function ShopPage() {
                                                 : item.shippingTime,
                                     }}
                                     onRequestQuote={handleOpenQuoteModal}
+                                      canDelete={isVendor && String(item.vendor_id) === String(user.id)}
+                                    onDelete={handleDeleteListing}
                                 />
                             ))}
                         </div>

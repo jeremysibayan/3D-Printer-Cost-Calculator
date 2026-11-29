@@ -523,3 +523,14 @@ body,
         grid-template-columns: 1fr;
     }
 }
+
+.product-card-footer .delete-button {
+    background-color: #dc2626;
+    border-color: #dc2626;
+    color: white;
+}
+
+.product-card-footer .delete-button:hover {
+    background-color: #b91c1c;
+    border-color: #b91c1c;
+}

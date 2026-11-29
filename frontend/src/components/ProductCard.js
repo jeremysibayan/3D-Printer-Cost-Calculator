@@ -2,7 +2,7 @@ import React from "react";
 import { Button } from "./ui/button";
 import { useNavigate } from "react-router-dom";
 
-function ProductCard({ item, onRequestQuote }) {
+function ProductCard({ item, onRequestQuote, onDelete, canDelete }) {
     const {
         title = "3D Printed Custom Model",
         seller = "PrintStudio",
@@ -79,6 +79,17 @@ function ProductCard({ item, onRequestQuote }) {
                         >
                             Request Quote
                         </Button>
+
+                        {canDelete && (
+                            <Button
+                                type="button"
+                                variant="outline"
+                                className="flex-1 delete-button"
+                                onClick={() => onDelete(item.id)}
+                            >
+                                Delete
+                            </Button>
+                        )}
                     </div>
                 </div>
         </article>
