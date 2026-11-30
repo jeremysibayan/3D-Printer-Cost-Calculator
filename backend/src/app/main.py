@@ -3,8 +3,8 @@ from app.routers import user
 
 app = FastAPI()
 
-app.include_router(user.router)
+app.include_router(user.router, prefix="/api")
 
 @app.get("/")
 async def root():
-    return {"message:" "API is running"}
+    return {"message": "API is running"}

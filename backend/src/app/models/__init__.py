@@ -1,1 +1,1 @@
-#please fill this in with init.py stuff !!! 
+from app.models.user import User 

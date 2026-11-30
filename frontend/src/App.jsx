@@ -1,9 +1,9 @@
-
 import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Navigate,
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate,
+    Outlet,
 } from "react-router-dom";
 
 import { AuthProvider } from "./context/AuthContext";
@@ -13,38 +13,59 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 
+// Layout for pages that display the navigation bar.
+function MainLayout() {
+    return (
+        <>
+            <Navbar />
+            <main>
+                <Outlet />
+            </main>
+        </>
+    );
+}
+
 function App() {
-  return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
+    return (
+        <AuthProvider>
+            <BrowserRouter>
+                <Routes>
 
-          <Route
-            path="/"
-            element={<Navigate to="/login" replace />}
-          />
+                    {/* Default Route */}
+                    <Route
+                        path="/"
+                        element={<Navigate to="/login" replace />}
+                    />
 
-          <Route
-            path="/login"
-            element={<Login />}
-          />
+                    {/* Authentication Pages */}
+                    <Route
+                        path="/login"
+                        element={<Login />}
+                    />
 
-          <Route
-            path="/register"
-            element={<Register />}
-          />
+                    <Route
+                        path="/register"
+                        element={<Register />}
+                    />
 
-          <Route element={<ProtectedRoute />}>
-            <Route
-              path="/dashboard"
-              element={<Dashboard />}
-            />
-          </Route>
+                    {/* Main Application Pages */}
+                    <Route element={<MainLayout />}>
+                        <Route element={<ProtectedRoute />}>
+                            <Route
+                                path="/dashboard"
+                                element={<Dashboard />}
+                            />
+                        </Route>
+                    </Route>
 
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
-  );
+                </Routes>
+            </BrowserRouter>
+        </AuthProvider>
+    );
 }
 
 export default App;
+
+
+
+
