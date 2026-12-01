@@ -13,3 +13,23 @@
 4 - Start up the frontend using the command: npm run start
     a - This should immediately open PrintCost in the browser.
     b - If not, there should be a URL to copy from the terminal that can be pasted into a browser.
+
+
+# YOU CAN ALSO USE DOCKER TO BUILD THIS APPLICATION
+1 - Open a new terminal
+    a - Change directory to "...\3D-Printer-Cost-Calculator"
+    b - run the following command: docker compose up -d --build
+    
+2 - Expect the following output
+    ✔ Image 3d-printer-cost-calculator-backend     Built
+    ✔ Image 3d-printer-cost-calculator-frontend    Built
+    ✔ Network 3d-printer-cost-calculator_default   Created
+    ✔ Container printcost-backend                  Started
+    ✔ Container printcost-frontend                 Started
+
+3 - run command: docker compose ps
+    a - Locate printcost-frontend's port #
+        0.0.0.0:<PORT#>
+    
+4 - Enter the URL into your browser: http://localhost:<PORT#>
+
