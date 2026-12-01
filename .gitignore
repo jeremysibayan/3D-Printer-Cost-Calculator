@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.db
+.pytest_cache/
+*.egg-info/
+*.pyc
+frontend/node_modules/
+frontend/build/
+backend/uv.lock

@@ -1,0 +1,381 @@
+/* Remove default browser spacing */
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+}
+
+/* Entire cost-build page */
+main.cost-build-page {
+  display: block;
+  width: 100%;
+  min-height: calc(100vh - 50px);  
+  padding: 0;
+  background-color: #1b2025;
+}
+
+/* Page title */
+.cost-build-page > h1 {
+  display: none;
+  height: calc(100vh - 50px);
+}   
+
+/* Left side and right side */
+.cost-build-layout {    
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: calc(100vh - 50px);
+  align-items: stretch;
+}
+
+/* Left panel containing tabs and tab content */
+.input-area {
+  display: flex;
+  flex-direction: column;
+  width: 475px;
+  min-height: calc(100vh - 70px);
+  flex-shrink: 0;
+  background-color: #20282e;
+  border-right: 1px solid #303940;
+}
+
+/* Tabs across the top of the left panel */
+.side-tabs {
+  display: flex;
+  width: 100%;
+  background-color: #20282e;
+  border-bottom: 1px solid #303940;
+}
+
+/* Individual tab buttons */
+.side-tabs button {
+  flex: 1;
+  padding: 14px 6px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background-color: transparent;
+  color: #71858e;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Active tab color */
+.side-tabs button.active {
+  color: #ffffff;
+  border-bottom-color: #61c4c5;
+}
+
+/* Tab when the mouse is over it */
+.side-tabs button:hover {
+  color: #ffffff;
+  background-color: #29343b;
+}
+
+/* Content underneath the tabs */
+.tab-content {
+  flex: 1;
+  padding: 18px;
+}
+
+/* Organize the contents inside each tab */
+.tab-content section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Organize each label and its input */
+.tab-content label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #61c4c5;
+  font-size: 14px;
+}
+
+/* Customize the input boxes */
+.tab-content input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background-color: #41505d;
+  color: white;
+  border: 1px solid #3b474f;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Customize unit label */
+.unit-label {
+  color: #F5DFBB;
+  font-size: 12px;
+  font-family: Arial, sans-serif;
+}
+
+/* Placeholder tab headings */
+.tab-content h2 {
+  margin-top: 0;
+  color: #61c4c5;
+  font-size: 17px;
+  font-weight: bold;
+  border-bottom: 1px solid #3b474f;
+  padding-bottom: 10px;
+}
+
+/* Placeholder tab paragraphs */
+.tab-content p {
+  color: #0E9594;
+  font-size: 12px;
+}
+
+/* Right side containing Cost Analysis */
+.analysis-area {
+  flex: 1;
+  padding: 28px 24px 40px;
+  background-color: #1b2025;
+}
+
+/* Cost Analysis heading */
+.analysis-area h2 {
+  margin-top: 0;
+  margin-bottom: 20px; 
+  color: #ffffff;
+  font-size: 20px;
+}
+
+/* Individual analysis boxes */
+.analysis-box {
+  min-height: 80px;
+  margin-bottom: 16px;
+  padding: 0;
+  background-color: #252c32;
+  border: 1px solid #343e46;
+  color: #ffffff;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+/* Analysis box headings */
+.analysis-box h3 {
+  margin: 0;
+  padding: 14px 16px;
+  background-color: #2c343b;
+  color: #61c4c5;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Cost values inside each analysis box */
+.analysis-box p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  padding: 13px 16px;
+  color: #e5eaec;
+  font-size: 14px;
+  border-top: 1px solid #343e46;
+}
+
+/* Customize button options for the tabs */
+.option-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.option-buttons button {
+  padding: 10px;
+
+  background-color: #293139;
+  color: #71858e;
+
+  border: 1px solid #3b474f;
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+/* Selected material option */
+.option-buttons button.selected {
+  color: #61c4c5;
+  border-color: #61c4c5;
+}
+
+/* Container for profit margin slider and displayed percentage */
+.slider-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+}
+
+.slider-container input[type="range"] {
+  flex: 1;
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
+}
+
+.slider-value {
+  color: #61c4c5;
+  font-size: 14px;
+  min-width: 45px;
+}
+
+/* Customize buttons for the strength options */
+.strength-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.strength-options button {
+  padding: 10px;
+  background-color: #293139;
+  color: #71858e;
+  border: 1px solid #3b474f;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.strength-options button.selected {
+  color: #61c4c5;
+  border-color: #61c4c5;
+}
+
+/* Customize buttont to calculate cost */
+.calculate-button {
+  padding: 10px 20px;
+  margin-bottom: 20px;
+  background-color: #0E9594;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Save the current calculator configuration */
+.save-current-button {
+  padding: 10px 16px;
+  margin-left: 10px;
+  margin-bottom: 20px;
+  background: #c97552;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.save-current-button:hover {
+  background-color: #b76545;
+}
+
+.save-current-button:disabled {
+  background-color: #555;
+  cursor: not-allowed;
+}
+
+/* Loaded build message notification */
+.loaded-build-message {
+  margin: 0;
+  padding: 14px 24px;
+  background-color: #293139;
+  border-bottom: 1px solid #343e46;
+  border-left: 4px solid #61c4c5;
+  color: #61c4c5;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* Holds all cost rows */
+.cost-breakdown-list {
+  padding: 4px 0;
+}
+
+/* Individual material/electricity/labor/overhead row */
+.cost-breakdown-row {
+  padding: 10px 16px;
+}
+
+/* Places the label on the left and price on the right */
+.cost-breakdown-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+  color: #e5eaec;
+  font-size: 14px;
+}
+
+/* Background behind each progress bar */
+.cost-bar {
+  width: 100%;
+  height: 5px;
+  background-color: #303b42;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+/* Progress bar */
+.cost-bar-fill {
+  display: block;
+  height: 100%;
+  background-color: #F2542D;
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+/* Total row at the bottom of the card */
+.cost-total-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding: 14px 16px;
+  border-top: 1px solid #3b474f;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .cost-build-layout {
+    flex-direction: column;
+  }
+
+  .input-area {
+    width: 100%;
+    min-height: auto;
+    border-right: none;
+    border-bottom: 1px solid #303940;
+  }
+
+  .analysis-area {
+    width: 100%;
+    padding: 20px 16px 32px;
+    box-sizing: border-box;
+  }
+
+  .side-tabs {
+    overflow-x: auto;
+  }
+
+  .side-tabs button {
+    min-width: 100px;
+  }
+
+  .calculate-button,
+  .save-current-button {
+    width: 100%;
+    margin-left: 0;
+    margin-bottom: 10px;
+  }
+
+  .loaded-build-message {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}

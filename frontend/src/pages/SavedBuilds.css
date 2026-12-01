@@ -1,0 +1,228 @@
+html,
+body,
+#root {
+    margin: 0;
+    min-height: 100%;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+/* Entire saved-builds page */
+.saved-builds-page {
+    min-height: calc(100vh - 70px);
+    padding: 32px;
+    box-sizing: border-box;
+    background-color: #1b2025;
+    color: white;
+}
+
+/* Page heading */
+.saved-builds-heading h1 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #61c4c5;
+}
+
+.saved-builds-heading p {
+    color: #f5dfbb;
+}
+
+/* Error messages */
+.page-error,
+.form-error {
+    color: #ff8a80;
+    font-weight: bold;
+}
+
+/* Form and results layout */
+.saved-builds-layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 420px) 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+/* Form */
+.saved-build-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+    background-color: #20282e;
+    border: 1px solid #303940;
+    border-radius: 8px;
+}
+
+.saved-build-form h2,
+.saved-build-results h2 {
+    margin-top: 0;
+    color: #61c4c5;
+}
+
+.saved-build-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #61c4c5;
+    font-size: 14px;
+}
+
+.saved-build-form input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #41505d;
+    color: white;
+    border: 1px solid #3b474f;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Saved build cards */
+.saved-builds-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.saved-build-card {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 22px 26px;
+    background-color: #293139;
+    border: 1px solid #343e46;
+    border-radius: 10px;
+    color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+/* Card title and Load button */
+.saved-build-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.saved-build-card-header h3 {
+    margin: 8px 0 0;
+    color: #91b8bd;
+    font-size: 15px;
+}
+
+.saved-build-card-header button {
+    flex-shrink: 0;
+    padding: 10px 20px;
+    background-color: transparent;
+    color: #91b8bd;
+    border: 1px solid #3b474f;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.saved-build-card-header button:hover {
+    color: #61c4c5;
+    border-color: #61c4c5;
+    background-color: #293b42;
+}
+
+/* Expandable Configuration Section */
+.saved-build-card details {
+    margin-top: 18px;
+    border-top: 1px solid #3b474f;
+    padding-top: 14px;
+}
+
+.saved-build-card summary {
+    color: #61c4c5;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+}
+
+.saved-build-card summary:hover {
+    color: #f5dfbb;
+}
+
+.saved-build-card details h4 {
+    margin: 20px 0 8px;
+    color: #61c4c5;
+    font-size: 16px;
+}
+
+.saved-build-card details p {
+    margin: 7px 0;
+    color: #f5dfbb;
+    font-size: 15px;
+}
+
+/* Edit and Delete buttons */
+/* Buttons */
+.form-actions,
+.saved-build-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.saved-build-form button,
+.saved-build-actions button {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: #0e9594;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.saved-build-form button:hover,
+.saved-build-actions button:hover {
+    background-color: #127475;
+}
+
+.saved-build-form .danger-button,
+.saved-build-actions .danger-button {
+    background-color: #a94442;
+}
+
+
+.saved-build-form .danger-button:hover,
+.saved-build-actions .danger-button:hover {
+    background-color: #c62828;
+}
+
+/* Empty build message */
+.empty-message {
+    padding: 24px;
+    color: #91b8bd;
+    background-color: #20282e;
+    border: 1px solid #303940;
+    border-radius: 8px;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .saved-build-card {
+        padding: 18px;
+    }
+
+    .saved-build-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .saved-build-card-header button {
+        width: 100%;
+    }
+
+    .saved-build-actions {
+        flex-direction: column;
+    }
+
+    .saved-build-form,
+    .saved-build-actions button {
+        width: 100%;
+    }
+}

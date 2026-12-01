@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva } from "class-variance-authority";
 import { cn } from "cn"
@@ -55,3 +56,29 @@ function Button({
 }
 
 export { Button, buttonVariants }
+=======
+import React from "react";
+import { cn } from "../../lib/utils";
+
+export function Button({
+  className,
+  variant = "default",
+  ...props
+}) {
+  const styles =
+    variant === "outline"
+      ? "border border-teal-400 text-teal-300 hover:bg-teal-600 hover:text-white"
+      : "bg-teal-600 text-white hover:bg-teal-700";
+
+  return (
+    <button
+      className={cn(
+        "rounded-md px-4 py-2 font-medium transition-colors disabled:opacity-50",
+        styles,
+        className
+      )}
+      {...props}
+    />
+  );
+}
+>>>>>>> 817c57077891c8cf4ac656ff7e0c1200b6937ed6

@@ -1,0 +1,108 @@
+/* Entire register screen */
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #88bebe;
+  font-family: Arial, sans-serif;
+}
+
+/* Register heading */
+.register-page h1 {
+  color: #1b2025;
+  margin-bottom: 20px;
+}
+
+/* Registration form */
+.register-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 350px;
+  padding: 28px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Each label and input group */
+.register-page form div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Labels */
+.register-page label {
+  color: #1b2025;
+  font-weight: bold;
+}
+
+/* Inputs and dropdown */
+.register-page input,
+.register-page select {
+  padding: 10px;
+  border: 1px solid #9aa;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+/* Register button */
+.register-page button {
+  padding: 11px;
+  background-color: #0e9594;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.register-page button:hover {
+  background-color: #127475;
+}
+
+.register-page button:disabled {
+  background-color: #777;
+  cursor: not-allowed;
+}
+
+/* Error message */
+.register-page p[role="alert"] {
+  margin: 0;
+  color: #c0392b;
+  font-size: 14px;
+}
+
+/* Login link paragraph */
+.register-page > p {
+  color: #1b2025;
+}
+
+.register-page a {
+  color: #f5dfbb;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .register-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .register-page h1 {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .register-page form {
+    width: 100%;
+    max-width: 350px;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+}

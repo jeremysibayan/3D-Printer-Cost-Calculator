@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {
   "compilerOptions": {
     "baseUrl": ".",
@@ -7,3 +8,14 @@
   },
   "exclude": ["node_modules"]
 }
+=======
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "exclude": ["node_modules"]
+}
+>>>>>>> 817c57077891c8cf4ac656ff7e0c1200b6937ed6

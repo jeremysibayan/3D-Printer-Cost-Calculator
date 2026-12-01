@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import axios from "axios";
 
 const api = axios.create({
@@ -19,3 +20,11 @@ api.interceptors.request.use((config) => {
 });
 
 export default api;
+=======
+import axios from 'axios';
+
+const api = axios.create({
+    baseURL: 'http://127.0.0.1:8000', // Based off backend work
+});
+export default api;
+>>>>>>> 817c57077891c8cf4ac656ff7e0c1200b6937ed6

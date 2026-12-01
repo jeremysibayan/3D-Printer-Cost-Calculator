@@ -1,0 +1,278 @@
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.print-queue-page {
+  min-height: calc(100vh - 70px);
+  padding: 32px 18px 40px;
+  box-sizing: border-box;
+  background-color: #1b2025;
+  color: white;
+}
+
+.print-queue-card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.print-queue-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.print-queue-eyebrow {
+  margin: 0 0 8px;
+  color: #61c4c5;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.print-queue-header h1 {
+  margin: 0 0 8px;
+  color: #61c4c5;
+}
+
+.print-queue-header p {
+  margin: 0;
+  color: #f5dfbb;
+}
+
+.queue-count {
+  padding: 10px 14px;
+  border: 1px solid #3b474f;
+  border-radius: 8px;
+  background-color: #293139;
+  color: #91b8bd;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.queue-message {
+  margin: 0 0 20px;
+  font-weight: bold;
+}
+
+.queue-error {
+  color: #ff8a80;
+}
+
+.queue-success {
+  color: #61c4c5;
+}
+
+.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.queue-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "main actions"
+    "details details"
+    "progress progress";
+  gap: 18px 28px;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #293139;
+  border: 1px solid #343e46;
+  border-radius: 10px;
+  color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.queue-item-main {
+  grid-area: main;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 48px;
+  margin: 0;
+}
+
+.queue-item-main h2 {
+  margin: 8px 0 0;
+  color: #91b8bd;
+  font-size: 18px;
+}
+
+.queue-item-main p {
+  margin: 8px 0 0;
+  color: #f5dfbb;
+}
+
+.queue-item-label {
+  margin: 0 !important;
+  color: #61c4c5 !important;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.queue-details {
+  grid-area: details;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.queue-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px;
+  background-color: #20282e;
+  border: 1px solid #303940;
+  border-radius: 6px;
+}
+
+.queue-details span {
+  color: #61c4c5;
+  font-size: 13px;
+}
+
+.queue-details strong {
+  color: #f5dfbb;
+}
+
+.queue-actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  align-self: start;
+  padding: 0;
+  border: 0;
+}
+
+.queue-actions label {
+  color: #61c4c5;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.queue-actions select {
+  padding: 9px 12px;
+  background-color: #41505d;
+  color: white;
+  border: 1px solid #3b474f;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.queue-delete-button {
+  padding: 9px 18px;
+  background-color: #a94442;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.queue-delete-button:hover {
+  background-color: #c62828;
+}
+
+.queue-progress {
+  grid-area: progress;
+}
+
+.queue-progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  color: #91b8bd;
+  font-size: 13px;
+}
+
+.queue-progress-label strong {
+  color: #f5dfbb;
+}
+
+.queue-progress-track {
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  background-color: #20282e;
+  border-radius: 999px;
+}
+
+.queue-progress-fill {
+  display: block;
+  height: 100%;
+  background-color: #61c4c5;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.empty-queue {
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #20282e;
+  border: 1px solid #303940;
+  border-radius: 8px;
+}
+
+.empty-queue h2 {
+  margin-top: 0;
+  color: #61c4c5;
+}
+
+.empty-queue p {
+  color: #91b8bd;
+}
+
+@media (max-width: 768px) {
+  .print-queue-page {
+    padding: 24px 16px;
+  }
+
+  .print-queue-header {
+    flex-direction: column;
+  }
+
+  .queue-item {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "main"
+      "actions"
+      "details"
+      "progress";
+    padding: 18px;
+  }
+
+  .queue-item-main {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .queue-details {
+    grid-template-columns: 1fr;
+  }
+
+  .queue-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .queue-actions select,
+  .queue-delete-button {
+    width: 100%;
+  }
+}
