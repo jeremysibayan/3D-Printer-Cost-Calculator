@@ -84,32 +84,33 @@ function CommissionModal({ isOpen, onClose, selectedItem }) {
         setSubmitting(true);
         setError("");
 
-        const vendorId =
-            selectedItem?.vendor_id || selectedItem?.vendorId || 1;
-        const jobId = Number(
-            selectedItem?.job_id ?? selectedItem?.id ?? 1
-        );
+        if (!selectedItem?.id) {
+            setError("The selected listing could not be identified.");
+            setSubmitting(false);
+            return;
+        }
 
         try {
-            await customerRequestProduct(vendorId, {
-                job_id: jobId,
-                item_name: formData.item_name,
-                description: formData.description,
-                material_type: formData.material_type,
-                budget: Number(formData.budget),
-                delivery_days: Number(formData.delivery_days),
+            await customerRequestProduct(selectedItem.id, {
+            item_name: formData.item_name,
+            description: formData.description,
+            material_type: formData.material_type,
+            budget: Number(formData.budget),
+            delivery_days: Number(formData.delivery_days),
             });
+
             setSuccessMessage("Commission request sent successfully!");
+
             setTimeout(() => {
-                setSuccessMessage("");
-                onClose();
+            setSuccessMessage("");
+            onClose();
             }, 1500);
         } catch (requestError) {
             setError(
-                formatApiError(
-                    requestError,
-                    "Failed to send request. Please check your inputs and try again."
-                )
+            formatApiError(
+                requestError,
+                "Failed to send request. Please check your inputs and try again."
+            )
             );
         } finally {
             setSubmitting(false);

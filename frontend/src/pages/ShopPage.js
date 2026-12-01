@@ -414,21 +414,14 @@ function ShopPage() {
                             {filteredListings.map((item) => (
                                 <ProductCard
                                     key={item.id || item._id}
-                                    item={{
-                                        ...item,
-                                        material:
-                                            item.material_type || item.material,
-                                        price:
-                                            item.base_price ?? item.price,
-                                        shippingTime:
-                                            item.estimated_delivery_days
-                                                ? `${item.estimated_delivery_days}d ship`
-                                                : item.shippingTime,
-                                    }}
+                                    item={item}
                                     onRequestQuote={handleOpenQuoteModal}
-                                      canDelete={isVendor && String(item.vendor_id) === String(user.id)}
+                                    canDelete={
+                                        isVendor &&
+                                        String(item.vendor_id) === String(user.id)
+                                    }
                                     onDelete={handleDeleteListing}
-                                />
+                                    />
                             ))}
                         </div>
                     )}

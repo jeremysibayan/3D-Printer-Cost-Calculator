@@ -53,13 +53,6 @@ from app.schemas.job import (
 	JobUpdate,
 )
 
-from app.schemas.commissionrequest import (
-    CommissionRequestBase,
-    CommissionRequestCreate,
-    CommissionRequestRead,
-    CommissionRequestUpdate,
-)
-
 from app.schemas.printqueueitem import (
     PrintQueueItemBase,
 	PrintQueueItemCreate,
@@ -82,4 +75,11 @@ from app.schemas.cost_calculator import (
 
 from app.schemas.token import (
     Token,
+)
+
+from app.schemas.commissionrequest import (
+    CommissionRequestCreate,
+    CommissionRequestRead,
+    CommissionQuote,
+    CommissionDecision,
 )
