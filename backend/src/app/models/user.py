@@ -1,9 +1,3 @@
-<<<<<<< HEAD
-from sqlalchemy import  Column, Integer, String, Text
-
-
-from app.database import Base
-=======
 from enum import Enum as PyEnum
 
 from sqlalchemy import (
@@ -35,25 +29,10 @@ def enum_column(enum_class, name):
 class UserRole(str, PyEnum):
 	CLIENT = "client"
 	VENDOR = "vendor"
->>>>>>> 817c57077891c8cf4ac656ff7e0c1200b6937ed6
 
 
 class User(Base):
 	__tablename__ = "users"
-<<<<<<< HEAD
-
-	id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-
-	username = Column(String(50), unique=True, nullable=False, index=True)
-	email = Column(String(255), unique=True, nullable=False, index=True)
-
-	hashed_password = Column(String(255), nullable=False)
-
-	role = Column(String(20), nullable=False, default="client")
-
-	business_name = Column(String(150), nullable=True)
-	biography = Column(Text, nullable=True)
-=======
 	__table_args__ = (
 		UniqueConstraint("username", name="uq_users_username"),
 		UniqueConstraint("email", name="uq_users_email"),
@@ -91,4 +70,3 @@ class User(Base):
 		back_populates="vendor",
 	)
 	queue_items = relationship("PrintQueueItem", back_populates="vendor")
->>>>>>> 817c57077891c8cf4ac656ff7e0c1200b6937ed6

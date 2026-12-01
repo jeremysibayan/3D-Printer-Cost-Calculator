@@ -51,15 +51,7 @@ app.include_router(shop.router, prefix="/api", tags=["Shop"])
 app.include_router(saved_builds.router, prefix="/api", tags=["Saved Builds"])
 app.include_router(print_queue.router, prefix="/api", tags=["Print Queue"])
 
-<<<<<<< HEAD
-app.include_router(user.router, prefix="/api")
-
-@app.get("/")
-async def root():
-    return {"message": "API is running"}
-=======
 
 @app.get("/")
 def root():
     return {"message": "PrintCost API is running"}
->>>>>>> 817c57077891c8cf4ac656ff7e0c1200b6937ed6
