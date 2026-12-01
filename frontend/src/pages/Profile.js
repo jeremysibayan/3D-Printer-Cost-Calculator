@@ -100,7 +100,7 @@ function Profile() {
         <div>
           <p className="profile-eyebrow">Account Settings</p>
           <h1>My Profile</h1>
-          <p>Manage your PrintCost account information.</p>
+          <p>Manage your account information.</p>
         </div>
       </div>
 
