@@ -58,6 +58,6 @@ export const decideCommissionRequest = async (requestId, action, clientMessage =
 };
 
 export const declineCommissionRequest = async (requestId) => {
-  const response = await api.put(`/api/commission-requests/${requestId}/vendor_decline`, {}, authConfig());
+  const response = await api.put(`/api/commission-requests/${requestId}/vendor-decline`, {}, authConfig());
   return response.data;
 }

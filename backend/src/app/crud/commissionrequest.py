@@ -46,21 +46,28 @@ def get_commission_requests_for_user(
     user_id: int,
     role: str,
 ):
-    if role == "vendor":
-        return (
-            db.query(CommissionRequest)
-            .filter(CommissionRequest.vendor_id == user_id)
-            .order_by(CommissionRequest.created_at.desc())
-            .all()
-        )
 
-    return (
-        db.query(CommissionRequest)
-        .filter(CommissionRequest.client_id == user_id)
-        .order_by(CommissionRequest.created_at.desc())
-        .all()
+    hidden_for_everyone = (
+        CommissionRequestStatus.VENDOR_DECLINED,
+        CommissionRequestStatus.REJECTED,
     )
 
+    query = db.query(CommissionRequest).filter(
+        CommissionRequest.status.notin_(hidden_for_everyone)
+    )
+    
+    if role == "vendor":
+        query = query.filter(
+            CommissionRequest.vendor_id == user_id,
+            CommissionRequest.status != CommissionRequestStatus.VENDOR_DECLINED,
+        )
+
+    else:
+        query = query.filter(
+            CommissionRequest.client_id == user_id
+        )
+
+    return query.order_by(CommissionRequest.created_at.desc()).all()
 
 def get_commission_request_for_user(
     db: Session,

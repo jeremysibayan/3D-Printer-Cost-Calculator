@@ -182,9 +182,6 @@ def update_listing(
         listing_in,
     )
 
-
-
-
 # Vendor deletes their own listing
 @router.delete("/shop/{listing_id}")
 def delete_listing(
@@ -309,6 +306,34 @@ def submit_quote(
             request_id=request_id,
             vendor_id=current_user.id,
             quote_in=quote_in,
+        )
+
+    except LookupError as error:
+        raise HTTPException(
+            status_code=404,
+            detail=str(error),
+        ) from error
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error),
+        ) from error
+
+@router.put(
+    "/commission-requests/{request_id}/vendor-decline",
+    response_model=CommissionRequestRead,
+)
+def decline_request(
+    request_id: int,
+    db: Session = Depends(get_db),
+    current_user=Depends(require_vendor),
+):
+    try:
+        return decline_commission_request(
+            db=db,
+            request_id=request_id,
+            vendor_id=current_user.id,
         )
 
     except LookupError as error:
