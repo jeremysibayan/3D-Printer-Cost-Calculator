@@ -9,6 +9,7 @@ import {
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AppLayout from "./components/AppLayout";
+
 import Login from "./pages/LoginPage";
 import Register from "./pages/RegisterPage";
 import CostBuildPage from "./pages/CostBuildPage";
@@ -17,6 +18,8 @@ import Profile from "./pages/Profile";
 import ShopPage from "./pages/ShopPage";
 import PrintQueuePage from "./pages/PrintQueuePage";
 import ShopListingPage from "./pages/ShopListingPage";
+import CommissionRequestsPage from "./pages/CommissionRequestsPage";
+import PaymentPage from "./pages/PaymentPage";
 
 function TemporaryPage({ title }) {
   return (
@@ -32,7 +35,10 @@ function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Navigate to="/login" replace />} />
+          <Route
+            path="/"
+            element={<Navigate to="/login" replace />}
+          />
 
           <Route path="/login" element={<Login />} />
 
@@ -40,32 +46,63 @@ function App() {
 
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
+              {/* Vendor-only pages */}
               <Route
-                path="/build-cost"
-                element={<CostBuildPage />}
-              />
+                element={
+                  <ProtectedRoute allowedRoles={["vendor"]} />
+                }
+              >
+                <Route
+                  path="/build-cost"
+                  element={<CostBuildPage />}
+                />
+
+                <Route
+                  path="/saved-builds"
+                  element={<SavedBuildsPage />}
+                />
+              </Route>
+
+              {/* Pages available to all authenticated users */}
               <Route
-                path="/saved-builds"
-                element={<SavedBuildsPage/>}
+                path="/profile"
+                element={<Profile />}
               />
+
               <Route
-                path="/profile" element={<Profile />}
+                path="/account"
+                element={<Profile />}
               />
+
               <Route
-                path ="/account" element={<Profile />}
+                path="/shop"
+                element={<ShopPage />}
               />
-              <Route
-                path="/shop" element={<ShopPage />}
-              />
+
               <Route
                 path="/print-queue"
                 element={<PrintQueuePage />}
               />
+
               <Route
                 path="/shop/:listingId"
                 element={<ShopListingPage />}
-            />
-              
+              />
+
+              <Route
+                path="/payment/:requestId"
+                element={
+                  <ProtectedRoute allowedRoles={["client"]}>
+                    <PaymentPage />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                  path="/commission-requests"
+                  element={<CommissionRequestsPage />}
+                />
+
             </Route>
           </Route>
 

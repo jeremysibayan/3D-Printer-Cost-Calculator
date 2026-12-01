@@ -7,9 +7,10 @@ import {
 
 import { useAuth } from "../context/AuthContext";
 
-function ProtectedRoute() {
+function ProtectedRoute({ allowedRoles }) {
   const {
     isAuthenticated,
+    user,
     loading,
   } = useAuth();
 
@@ -27,6 +28,10 @@ function ProtectedRoute() {
         state={{ from: location }}
       />
     );
+  }
+
+  if (allowedRoles && (!user || !allowedRoles.includes(user.role))) {
+    return <Navigate to="/shop" replace />;
   }
 
   return <Outlet />;

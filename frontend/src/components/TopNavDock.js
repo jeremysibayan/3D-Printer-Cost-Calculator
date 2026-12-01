@@ -1,22 +1,30 @@
-import React, { useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import React from "react";
+import { Link, NavLink, } from "react-router-dom";
+
 import "./TopNavDock.css";
 import logo from "../assets/loginLogo.png";
+import { useAuth } from "../context/AuthContext";
 
 function NavigationDock() {
-  /* Code after return is what shown on screen */
+  const { user } = useAuth();
+
+  const isVendor = user?.role === "vendor";
+
   return (
-    /* Tell the site that this dock is used to navigate the site  */
     <nav className="navigation-dock">
-      {/* Dock website logo */}
-      <div className="dock-logo"> 
-          <img src={logo} alt="PrintCost logo" />
+      <div className="dock-logo">
+        <img src={logo} alt="PrintCost logo" />
       </div>
-      {/* Control arrangement of links */}
+
       <div className="dock-links">
-        
-        <NavLink to="/build-cost">
-          Calculate 
+        {isVendor && (
+          <NavLink to="/build-cost">
+            Calculate
+          </NavLink>
+        )}
+
+        <NavLink to="/commission-requests">
+          Requests
         </NavLink>
 
         <NavLink to="/shop">
@@ -27,13 +35,17 @@ function NavigationDock() {
           Print Queue
         </NavLink>
 
-        <NavLink to="/saved-builds">
-          Saved Builds
-        </NavLink>
-
+        {isVendor && (
+          <NavLink to="/saved-builds">
+            Saved Builds
+          </NavLink>
+        )}
       </div>
 
-      <Link to="/profile" className="account-button">
+      <Link
+        to="/profile"
+        className="account-button"
+      >
         Account
       </Link>
     </nav>

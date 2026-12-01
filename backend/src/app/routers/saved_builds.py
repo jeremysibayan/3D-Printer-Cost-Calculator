@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from app.core.dependencies import get_current_user
-from  app.core.database import get_db
+from app.core.dependencies import require_vendor
+from app.core.database import get_db
 
 from app.crud.savedconfigurations import (
     create_saved_configuration,
@@ -20,29 +20,23 @@ from app.schemas.savedconfigurations import (
 )
 
 
-# Creates the router that stores the saved-build endpoints.
 router = APIRouter()
 
 
-# Retrieve the user's saved builds
 @router.get(
     "/saved-builds",
     response_model=list[SavedConfigurationRead],
 )
 def get_all_saved_builds(
     db: Session = Depends(get_db),
-    current_user=Depends(get_current_user),
+    current_user=Depends(require_vendor),
 ):
-    try:
-        return get_saved_configurations(db, current_user.id)
-    except PermissionError:
-        raise HTTPException(
-            status_code=401,
-            detail="Authentication is required",
-        )
+    return get_saved_configurations(
+        db,
+        current_user.id,
+    )
 
 
-# Save a new build
 @router.post(
     "/saved-builds",
     response_model=SavedConfigurationRead,
@@ -51,7 +45,7 @@ def get_all_saved_builds(
 def save_build(
     build_in: SavedConfigurationCreate,
     db: Session = Depends(get_db),
-    current_user=Depends(get_current_user),
+    current_user=Depends(require_vendor),
 ):
     try:
         return create_saved_configuration(
@@ -64,21 +58,16 @@ def save_build(
             status_code=400,
             detail="Invalid saved build data",
         )
-    except PermissionError:
-        raise HTTPException(
-            status_code=401,
-            detail="Authentication is required",
-        )
 
-# Load a saved build & record usage
+
 @router.post(
-        "/saved-builds/{saved_build_id}/load",
-        response_model=SavedConfigurationRead,
+    "/saved-builds/{saved_build_id}/load",
+    response_model=SavedConfigurationRead,
 )
 def load_saved_build_configuration(
     saved_build_id: int,
     db: Session = Depends(get_db),
-    current_user=Depends(get_current_user),
+    current_user=Depends(require_vendor),
 ):
     try:
         return load_saved_configuration(
@@ -86,21 +75,13 @@ def load_saved_build_configuration(
             saved_build_id,
             current_user.id,
         )
-    
     except LookupError:
         raise HTTPException(
             status_code=404,
             detail="Saved build not found",
         )
 
-    except PermissionError:
-        raise HTTPException(
-            status_code=401,
-            detail="Authentication is required",
-        )
 
-
-# Fetch and return a saved build
 @router.get(
     "/saved-builds/{saved_build_id}",
     response_model=SavedConfigurationRead,
@@ -108,31 +89,23 @@ def load_saved_build_configuration(
 def load_saved_build(
     saved_build_id: int,
     db: Session = Depends(get_db),
-    current_user=Depends(get_current_user),
+    current_user=Depends(require_vendor),
 ):
-    try:
-        saved_build = get_saved_configuration(
-            db,
-            saved_build_id,
-            current_user.id,
-        )
+    saved_build = get_saved_configuration(
+        db,
+        saved_build_id,
+        current_user.id,
+    )
 
-        if saved_build is None:
-            raise HTTPException(
-                status_code=404,
-                detail="Saved build not found",
-            )
-
-        return saved_build
-
-    except PermissionError:
+    if saved_build is None:
         raise HTTPException(
-            status_code=401,
-            detail="Authentication is required",
+            status_code=404,
+            detail="Saved build not found",
         )
 
+    return saved_build
 
-# Update a saved build
+
 @router.put(
     "/saved-builds/{saved_build_id}",
     response_model=SavedConfigurationRead,
@@ -141,7 +114,7 @@ def update_saved_build_info(
     saved_build_id: int,
     build_in: SavedConfigurationUpdate,
     db: Session = Depends(get_db),
-    current_user=Depends(get_current_user),
+    current_user=Depends(require_vendor),
 ):
     try:
         return update_saved_configuration(
@@ -150,19 +123,11 @@ def update_saved_build_info(
             current_user.id,
             build_in,
         )
-
     except LookupError as error:
         raise HTTPException(
             status_code=404,
             detail=str(error),
-        ) from error
-
-    except PermissionError:
-        raise HTTPException(
-            status_code=401,
-            detail="Authentication is required",
         )
-
     except ValueError:
         raise HTTPException(
             status_code=400,
@@ -170,32 +135,23 @@ def update_saved_build_info(
         )
 
 
-# Delete a saved build
 @router.delete("/saved-builds/{saved_build_id}")
 def delete_saved_build_info(
     saved_build_id: int,
     db: Session = Depends(get_db),
-    current_user=Depends(get_current_user),
+    current_user=Depends(require_vendor),
 ):
     try:
         delete_saved_configuration(
             db,
             saved_build_id,
-            current_user.id
+            current_user.id,
         )
 
-        return {
-            "success": True,
-        }
+        return {"success": True}
 
     except LookupError as error:
         raise HTTPException(
             status_code=404,
             detail=str(error),
-        ) from error
-
-    except PermissionError:
-        raise HTTPException(
-            status_code=401,
-            detail="Authentication is required",
         )
