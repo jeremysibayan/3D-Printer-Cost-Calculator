@@ -319,7 +319,7 @@ function SavedBuildForm({
             </Label>
 
             <Label>
-                Cost per gram or milliliter
+                Cost per Kg
                 <Input
                     type="number"
                     name="cost_per_gram_or_ml"

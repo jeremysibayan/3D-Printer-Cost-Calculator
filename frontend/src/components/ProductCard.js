@@ -13,8 +13,8 @@ function ProductCard({
         title = "3D Printed Custom Model",
         seller = item?.account_name || "PrintStudio",
         distance,
-        price = "25",
-        material = "PLA",
+        price = item?.base_price || "Best Offer",
+        material = item?.material || "Request",
         isFeatured = true,
         image_url,
     } = item || {};
