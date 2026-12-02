@@ -2,14 +2,17 @@ import React from "react";
 import { Button } from "./ui/button";
 import { useNavigate } from "react-router-dom";
 
-function ProductCard({ item, onRequestQuote, onDelete, canDelete, canRequestQuoteQuote = true }) {
+function ProductCard({
+    item,
+    onRequestQuote,
+    onDelete,
+    canDelete,
+    canRequestQuoteQuote = true,
+}) {
     const {
         title = "3D Printed Custom Model",
-        seller = "PrintStudio",
-        rating = "4.9",
-        reviewsCount = "120",
-        distance = "10 mi",
-        shippingTime = "3d ship",
+        seller = item?.account_name || "PrintStudio",
+        distance,
         price = "25",
         material = "PLA",
         isFeatured = true,
@@ -32,24 +35,33 @@ function ProductCard({ item, onRequestQuote, onDelete, canDelete, canRequestQuot
 
                     <div className="product-card-badges">
                         {isFeatured ? (
-                            <span className="badge-featured">Featured</span>
+                            <span className="badge-featured">
+                                Featured
+                            </span>
                         ) : (
                             <span />
                         )}
-                        <span className="badge-material">{material}</span>
+
+                        <span className="badge-material">
+                            {material}
+                        </span>
                     </div>
                 </div>
 
                 <div className="product-card-body">
                     <h3>{title}</h3>
-                    <p className="product-card-seller">{seller}</p>
+
+                    <p className="product-card-seller">
+                        {seller}
+                    </p>
 
                     <div className="product-card-meta">
                         <span>
-                            ★ {rating} ({reviewsCount})
-                        </span>
-                        <span>
-                            {distance} · {shippingTime}
+                            {distance !== undefined &&
+                            distance !== null &&
+                            distance !== ""
+                                ? `${distance} mi`
+                                : "Distance not provided"}
                         </span>
                     </div>
                 </div>
@@ -60,38 +72,50 @@ function ProductCard({ item, onRequestQuote, onDelete, canDelete, canRequestQuot
                     <span className="product-card-price-label">
                         Starting at
                     </span>
-                    <span className="product-card-price">${price}</span>
+
+                    <span className="product-card-price">
+                        ${price}
+                    </span>
                 </div>
-                    <div className="product-card-actions">
-                        <Button
-                            type="button"
-                            variant="outline"
-                            className="flex-1"
-                            onClick={() => navigate(`/shop/${item.id}`)}
-                        >
-                            View More
-                        </Button>
 
-                        <Button
-                            type="button"
-                            className="flex-1"
-                            onClick={() => onRequestQuote && onRequestQuote(item)}
-                        >
-                            Request Quote
-                        </Button>
+                <div className="product-card-actions">
+                    <Button
+                        type="button"
+                        variant="outline"
+                        className="flex-1"
+                        onClick={() =>
+                            navigate(`/shop/${item.id}`)
+                        }
+                    >
+                        View More
+                    </Button>
 
-                        {canDelete && typeof onDelete === "function" && (
+                    <Button
+                        type="button"
+                        className="flex-1"
+                        onClick={() =>
+                            onRequestQuote &&
+                            onRequestQuote(item)
+                        }
+                    >
+                        Request Quote
+                    </Button>
+
+                    {canDelete &&
+                        typeof onDelete === "function" && (
                             <Button
                                 type="button"
                                 variant="outline"
                                 className="flex-1 delete-button"
-                                onClick={() => onDelete(item.id)}
+                                onClick={() =>
+                                    onDelete(item.id)
+                                }
                             >
                                 Delete
                             </Button>
                         )}
-                    </div>
                 </div>
+            </div>
         </article>
     );
 }

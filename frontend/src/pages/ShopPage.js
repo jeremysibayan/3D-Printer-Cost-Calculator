@@ -31,9 +31,13 @@ function formatApiError(requestError, fallbackMessage) {
         return detail
             .map((err) => {
                 if (typeof err === "string") return err;
+
                 const field = Array.isArray(err?.loc)
-                    ? err.loc.filter((part) => part !== "body").join(".")
+                    ? err.loc
+                          .filter((part) => part !== "body")
+                          .join(".")
                     : "";
+
                 return field
                     ? `${field}: ${err?.msg}`
                     : err?.msg || JSON.stringify(err);
@@ -56,25 +60,32 @@ const DEFAULT_NEW_LISTING = {
     material: "PLA",
     price: "",
     estimated_delivery_days: "3",
-    distance: "10 mi",
+    distance: "",
     shippingTime: "3d ship",
     category: "Figurines & Miniatures",
 };
 
 function ShopPage() {
     const { user } = useAuth();
+
     const isVendor =
         String(user?.role || "").toLowerCase() === "vendor";
+
     const [listings, setListings] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false);
 
-    const [selectedItemForQuote, setSelectedItemForQuote] = useState(null);
-    const [isCommissionModalOpen, setIsCommissionModalOpen] = useState(false);
+    const [selectedItemForQuote, setSelectedItemForQuote] =
+        useState(null);
+
+    const [isCommissionModalOpen, setIsCommissionModalOpen] =
+        useState(false);
+
     const [showCreateForm, setShowCreateForm] = useState(false);
 
-    const [newListing, setNewListing] = useState(DEFAULT_NEW_LISTING);
+    const [newListing, setNewListing] =
+        useState(DEFAULT_NEW_LISTING);
 
     const [filters, setFilters] = useState({
         budget: 200,
@@ -95,10 +106,14 @@ function ShopPage() {
             setError("");
 
             const data = await getAllShopList();
+
             setListings(Array.isArray(data) ? data : []);
         } catch (requestError) {
             setError(
-                formatApiError(requestError, "Unable to load shop listings.")
+                formatApiError(
+                    requestError,
+                    "Unable to load shop listings."
+                )
             );
         } finally {
             setLoading(false);
@@ -112,35 +127,49 @@ function ShopPage() {
             setError("Only vendors can create shop listings.");
             return;
         }
-        
+
         setSubmitting(true);
 
         try {
             setError("");
+
             const numericPrice = Number(newListing.price);
-            const numericDeliveryDays = Number(newListing.estimated_delivery_days);
+
+            const numericDeliveryDays = Number(
+                newListing.estimated_delivery_days
+            );
+
+            const numericDistance = Number(
+                newListing.distance
+            );
 
             await vendorCreateProduct({
                 title: newListing.title,
                 description: newListing.description,
-                image_url: newListing.image_url.trim() || null,
+                image_url:
+                    newListing.image_url.trim() || null,
                 post_type: newListing.post_type,
                 material_type: newListing.material,
                 material: newListing.material,
                 base_price: numericPrice,
                 price: numericPrice,
-                estimated_delivery_days: numericDeliveryDays,
+                estimated_delivery_days:
+                    numericDeliveryDays,
+                distance: numericDistance,
                 category: newListing.category,
-                distance: newListing.distance,
                 shippingTime: `${numericDeliveryDays}d ship`,
             });
 
             await loadListings();
+
             setNewListing(DEFAULT_NEW_LISTING);
             setShowCreateForm(false);
         } catch (requestError) {
             setError(
-                formatApiError(requestError, "Unable to create listing.")
+                formatApiError(
+                    requestError,
+                    "Unable to create listing."
+                )
             );
         } finally {
             setSubmitting(false);
@@ -148,37 +177,40 @@ function ShopPage() {
     }
 
     async function handleDeleteListing(listingId) {
-    const confirmed = window.confirm(
-        "Are you sure you want to delete this listing?"
-    );
-
-    if (!confirmed) {
-        return;
-    }
-
-    try {
-        setError("");
-
-        await deleteCertainShoplist(listingId);
-
-        // Remove the deleted listing from the screen immediately
-        setListings((currentListings) =>
-            currentListings.filter(
-                (listing) =>
-                    String(listing.id) !== String(listingId)
-            )
+        const confirmed = window.confirm(
+            "Are you sure you want to delete this listing?"
         );
-    } catch (requestError) {
-        console.error("Delete listing error:", requestError);
 
-        setError(
-            formatApiError(
-                requestError,
-                "Unable to delete this listing."
-            )
-        );
+        if (!confirmed) {
+            return;
+        }
+
+        try {
+            setError("");
+
+            await deleteCertainShoplist(listingId);
+
+            setListings((currentListings) =>
+                currentListings.filter(
+                    (listing) =>
+                        String(listing.id) !==
+                        String(listingId)
+                )
+            );
+        } catch (requestError) {
+            console.error(
+                "Delete listing error:",
+                requestError
+            );
+
+            setError(
+                formatApiError(
+                    requestError,
+                    "Unable to delete this listing."
+                )
+            );
+        }
     }
-}
 
     function handleOpenQuoteModal(item) {
         setSelectedItemForQuote(item);
@@ -191,19 +223,35 @@ function ShopPage() {
     }
 
     const filteredListings = listings.filter((item) => {
-        const itemPrice = Number(item.base_price ?? item.price ?? 0);
-        const itemMaterial = item.material_type ?? item.material;
-        const matchesBudget = itemPrice <= filters.budget;
+        const itemPrice = Number(
+            item.base_price ?? item.price ?? 0
+        );
+
+        const itemMaterial =
+            item.material_type ?? item.material;
+
+        const matchesBudget =
+            itemPrice <= filters.budget;
+
         const matchesMaterial =
             filters.materials.length === 0 ||
             filters.materials.includes(itemMaterial);
+
         const matchesCategory =
-            !filters.category || item.category === filters.category;
+            !filters.category ||
+            item.category === filters.category;
 
-        const matchesOwner = !filters.showOnlyMine || String(item.vendor_id) === String(user?.id);
+        const matchesOwner =
+            !filters.showOnlyMine ||
+            String(item.vendor_id) ===
+                String(user?.id);
 
-        return matchesBudget && matchesMaterial && matchesCategory && matchesOwner;
-        
+        return (
+            matchesBudget &&
+            matchesMaterial &&
+            matchesCategory &&
+            matchesOwner
+        );
     });
 
     if (loading) {
@@ -219,22 +267,29 @@ function ShopPage() {
             <div className="shop-heading">
                 <div>
                     <h1>Shop &amp; Commissions</h1>
+
                     <p>
-                        Browse 3D printed products, filter by material or budget,
-                        and request custom commissions.
+                        Browse 3D printed products, filter by
+                        material or budget, and request custom
+                        commissions.
                     </p>
                 </div>
 
                 {isVendor && (
-                <Button
-                    type="button"
-                    onClick={() => setShowCreateForm((prev) => !prev)}
-                >
-                    {showCreateForm
-                        ? "Close Listing Form"
-                        : "+ Create Listing"}
-                </Button>
-            )}
+                    <Button
+                        type="button"
+                        onClick={() =>
+                            setShowCreateForm(
+                                (previousValue) =>
+                                    !previousValue
+                            )
+                        }
+                    >
+                        {showCreateForm
+                            ? "Close Listing Form"
+                            : "+ Create Listing"}
+                    </Button>
+                )}
             </div>
 
             {error && (
@@ -244,19 +299,23 @@ function ShopPage() {
             )}
 
             {isVendor && showCreateForm && (
-                <form className="shop-create-form" onSubmit={handleCreateListing}>
+                <form
+                    className="shop-create-form"
+                    onSubmit={handleCreateListing}
+                >
                     <h2>New Vendor Listing</h2>
 
                     <Label>
                         Listing Title
+
                         <Input
                             type="text"
                             placeholder="e.g. Calibration Benchy"
                             value={newListing.title}
-                            onChange={(e) =>
+                            onChange={(event) =>
                                 setNewListing({
                                     ...newListing,
-                                    title: e.target.value,
+                                    title: event.target.value,
                                 })
                             }
                             required
@@ -265,14 +324,16 @@ function ShopPage() {
 
                     <Label>
                         Description
+
                         <textarea
                             rows="3"
                             placeholder="Describe dimensions, finish, print quality, or notes..."
                             value={newListing.description}
-                            onChange={(e) =>
+                            onChange={(event) =>
                                 setNewListing({
                                     ...newListing,
-                                    description: e.target.value,
+                                    description:
+                                        event.target.value,
                                 })
                             }
                             required
@@ -281,14 +342,16 @@ function ShopPage() {
 
                     <Label>
                         Image URL (optional)
+
                         <Input
                             type="url"
                             placeholder="https://example.com/my-print.jpg"
                             value={newListing.image_url}
-                            onChange={(e) =>
+                            onChange={(event) =>
                                 setNewListing({
                                     ...newListing,
-                                    image_url: e.target.value,
+                                    image_url:
+                                        event.target.value,
                                 })
                             }
                         />
@@ -296,28 +359,37 @@ function ShopPage() {
 
                     <Label>
                         Post Type
+
                         <select
                             value={newListing.post_type}
-                            onChange={(e) =>
+                            onChange={(event) =>
                                 setNewListing({
                                     ...newListing,
-                                    post_type: e.target.value,
+                                    post_type:
+                                        event.target.value,
                                 })
                             }
                         >
-                            <option value="product">Product</option>
-                            <option value="commission">Commission</option>
+                            <option value="product">
+                                Product
+                            </option>
+
+                            <option value="commission">
+                                Commission
+                            </option>
                         </select>
                     </Label>
 
                     <Label>
                         Material
+
                         <select
                             value={newListing.material}
-                            onChange={(e) =>
+                            onChange={(event) =>
                                 setNewListing({
                                     ...newListing,
-                                    material: e.target.value,
+                                    material:
+                                        event.target.value,
                                 })
                             }
                         >
@@ -327,28 +399,37 @@ function ShopPage() {
                             <option value="TPU">TPU</option>
                             <option value="Resin">Resin</option>
                             <option value="Nylon">Nylon</option>
-                            <option value="Carbon Fiber">Carbon Fiber</option>
+                            <option value="Carbon Fiber">
+                                Carbon Fiber
+                            </option>
                         </select>
                     </Label>
 
                     <Label>
                         Category
+
                         <select
                             value={newListing.category}
-                            onChange={(e) =>
+                            onChange={(event) =>
                                 setNewListing({
                                     ...newListing,
-                                    category: e.target.value,
+                                    category:
+                                        event.target.value,
                                 })
                             }
                         >
                             <option value="Figurines & Miniatures">
                                 Figurines &amp; Miniatures
                             </option>
+
                             <option value="Engineering Parts">
                                 Engineering Parts
                             </option>
-                            <option value="Home Decor">Home Decor</option>
+
+                            <option value="Home Decor">
+                                Home Decor
+                            </option>
+
                             <option value="Tabletop Gaming">
                                 Tabletop Gaming
                             </option>
@@ -357,16 +438,17 @@ function ShopPage() {
 
                     <Label>
                         Base Price ($)
+
                         <Input
                             type="number"
                             placeholder="e.g. 15"
                             min="1"
                             step="any"
                             value={newListing.price}
-                            onChange={(e) =>
+                            onChange={(event) =>
                                 setNewListing({
                                     ...newListing,
-                                    price: e.target.value,
+                                    price: event.target.value,
                                 })
                             }
                             required
@@ -375,39 +457,76 @@ function ShopPage() {
 
                     <Label>
                         Estimated Delivery (Days)
+
                         <Input
                             type="number"
                             placeholder="e.g. 3"
                             min="1"
                             step="1"
-                            value={newListing.estimated_delivery_days}
-                            onChange={(e) =>
+                            value={
+                                newListing.estimated_delivery_days
+                            }
+                            onChange={(event) =>
                                 setNewListing({
                                     ...newListing,
-                                    estimated_delivery_days: e.target.value,
+                                    estimated_delivery_days:
+                                        event.target.value,
                                 })
                             }
                             required
                         />
                     </Label>
 
-                    <Button type="submit" disabled={submitting}>
-                        {submitting ? "Saving..." : "Publish Listing"}
+                    <Label>
+                        Distance (Miles)
+
+                        <Input
+                            type="number"
+                            placeholder="e.g. 10"
+                            min="0"
+                            step="0.1"
+                            value={newListing.distance}
+                            onChange={(event) =>
+                                setNewListing({
+                                    ...newListing,
+                                    distance:
+                                        event.target.value,
+                                })
+                            }
+                            required
+                        />
+                    </Label>
+
+                    <Button
+                        type="submit"
+                        disabled={submitting}
+                    >
+                        {submitting
+                            ? "Saving..."
+                            : "Publish Listing"}
                     </Button>
                 </form>
             )}
 
             <div className="shop-layout">
                 <aside className="shop-sidebar">
-                    <ShopFilters filters={filters} setFilters={setFilters} isVendor={isVendor} />
+                    <ShopFilters
+                        filters={filters}
+                        setFilters={setFilters}
+                        isVendor={isVendor}
+                    />
                 </aside>
 
                 <section className="shop-results">
-                    <h2>Available Listings ({filteredListings.length})</h2>
+                    <h2>
+                        Available Listings (
+                        {filteredListings.length})
+                    </h2>
 
                     {filteredListings.length === 0 ? (
                         <p className="empty-message">
-                            No listings match your current filters.
+                            No listings match your current
+                            filters.
                         </p>
                     ) : (
                         <div className="shop-grid">
@@ -415,13 +534,18 @@ function ShopPage() {
                                 <ProductCard
                                     key={item.id || item._id}
                                     item={item}
-                                    onRequestQuote={handleOpenQuoteModal}
+                                    onRequestQuote={
+                                        handleOpenQuoteModal
+                                    }
                                     canDelete={
                                         isVendor &&
-                                        String(item.vendor_id) === String(user.id)
+                                        String(item.vendor_id) ===
+                                            String(user.id)
                                     }
-                                    onDelete={handleDeleteListing}
-                                    />
+                                    onDelete={
+                                        handleDeleteListing
+                                    }
+                                />
                             ))}
                         </div>
                     )}

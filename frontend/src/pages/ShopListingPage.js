@@ -13,10 +13,14 @@ function ShopListingPage() {
     useEffect(() => {
         async function loadListing() {
             try {
-                const data = await getCertainShoplist(listingId);
+                const data =
+                    await getCertainShoplist(listingId);
+
                 setListing(data);
             } catch (requestError) {
-                setError("Unable to load this product listing.");
+                setError(
+                    "Unable to load this product listing."
+                );
             } finally {
                 setLoading(false);
             }
@@ -26,7 +30,11 @@ function ShopListingPage() {
     }, [listingId]);
 
     if (loading) {
-        return <main className="listing-page">Loading listing...</main>;
+        return (
+            <main className="listing-page">
+                Loading listing...
+            </main>
+        );
     }
 
     if (error || !listing) {
@@ -40,7 +48,10 @@ function ShopListingPage() {
 
     return (
         <main className="listing-page">
-            <Link to="/shop" className="back-to-shop">
+            <Link
+                to="/shop"
+                className="back-to-shop"
+            >
                 ← Back to Shop
             </Link>
 
@@ -72,11 +83,6 @@ function ShopListingPage() {
                     <p>
                         <strong>Price:</strong>{" "}
                         ${listing.base_price}
-                    </p>
-
-                    <p>
-                        <strong>Estimated Delivery:</strong>{" "}
-                        {listing.estimated_delivery_days} days
                     </p>
 
                     <button type="button">
