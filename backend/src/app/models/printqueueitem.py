@@ -36,12 +36,20 @@ class QueueStatus(str, PyEnum):
 class PrintQueueItem(Base):
 	__tablename__ = "print_queue_items"
 	__table_args__ = (
-		UniqueConstraint("job_id", name="uq_print_queue_items_job_id"),
-	)
+    UniqueConstraint(
+        "job_id",
+        name="uq_print_queue_items_job_id",
+    ),
+    UniqueConstraint(
+        "commission_request_id",
+        name="uq_print_queue_items_request_id",
+    ),
+)
 
 	id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-	job_id = Column(Integer, ForeignKey("jobs.id"), nullable=False, index=True)
+	job_id = Column(Integer, ForeignKey("jobs.id"), nullable=True, index=True)
 	vendor_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+	commission_request_id = Column(Integer, ForeignKey("commission_requests.id"), nullable=True, index=True)
 	queue_status = Column(
 		enum_column(QueueStatus, "queue_status"),
 		nullable=False,
@@ -55,4 +63,5 @@ class PrintQueueItem(Base):
 	created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
 	job = relationship("Job", back_populates="print_queue_item")
+	commission_request = relationship("CommissionRequest")
 	vendor = relationship("User", back_populates="queue_items")

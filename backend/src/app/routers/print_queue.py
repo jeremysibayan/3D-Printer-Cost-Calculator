@@ -2,9 +2,13 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from  app.core.database import get_db
-from app.core.dependencies import get_current_user
+from app.core.dependencies import (
+    get_current_user,
+    require_vendor,
+)
 
 from app.crud.printqueueitem import (
+    add_commission_request_to_queue,
     create_print_queue_item,
     delete_print_queue_item,
     get_print_queue_item,
@@ -28,10 +32,18 @@ def list_print_queue(
     current_user=Depends(get_current_user),
 ):
     try:
+        role = getattr(
+            current_user.role,
+            "value",
+            current_user.role,
+        )
+
         return get_print_queue_items(
             db=db,
-            vendor_id=current_user.id,
+            user_id=current_user.id,
+            role=role,
         )
+
     except PermissionError:
         raise HTTPException(
             status_code=401,
@@ -43,7 +55,7 @@ def list_print_queue(
 def add_queue_item(
     queue_item_in: PrintQueueItemCreate,
     db: Session = Depends(get_db),
-    current_user=Depends(get_current_user),
+    current_user=Depends(require_vendor),
 ):
     try:
         queue_item = create_print_queue_item(db=db, vendor_id=current_user.id, queue_in=queue_item_in)
@@ -61,13 +73,42 @@ def add_queue_item(
             detail="Authentication is required",
         )
 
+@router.post(
+    "/print-queue/from-request/{request_id}",
+    response_model=PrintQueueItemRead,
+    status_code=201,
+)
+def add_request_to_queue(
+    request_id: int,
+    db: Session = Depends(get_db),
+    current_user=Depends(require_vendor),
+):
+    try:
+        return add_commission_request_to_queue(
+            db=db,
+            request_id=request_id,
+            vendor_id=current_user.id,
+        )
+
+    except LookupError as error:
+        raise HTTPException(
+            status_code=404,
+            detail=str(error),
+        ) from error
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error),
+        ) from error
+
 #Update a queued job's status
 @router.put("/print-queue/{queue_item_id}", response_model=PrintQueueItemRead)
 def update_queue_item(
     queue_item_id: int,
     queue_item_in: PrintQueueItemUpdate,
     db: Session = Depends(get_db),
-    current_user=Depends(get_current_user),
+    current_user=Depends(require_vendor),
 ):
     try:
         queue_item = update_print_queue_item(db=db, queue_item_id=queue_item_id, vendor_id=current_user.id, queue_in=queue_item_in)
@@ -95,7 +136,7 @@ def update_queue_item(
 def remove_queue_item(
     queue_item_id: int,
     db: Session = Depends(get_db),
-    current_user=Depends(get_current_user),
+    current_user=Depends(require_vendor),
 ):
     try:
         delete_print_queue_item(db=db, queue_item_id=queue_item_id, vendor_id=current_user.id)

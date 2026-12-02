@@ -8,6 +8,9 @@ import {
   submitCommissionQuote,
 } from "../api/shopApi";
 
+import { addRequestToQueue } from "../api/printQueueApi";
+
+import { Button } from "../components/ui/button";
 import { useAuth } from "../context/AuthContext";
 import "./CommissionRequestPage.css";
 
@@ -21,6 +24,12 @@ function CommissionRequestsPage() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [quoteInputs, setQuoteInputs] = useState({});
+
+  const [queueingRequestId, setQueueingRequestId] =
+    useState(null);
+
+  const [queuedRequestIds, setQueuedRequestIds] =
+    useState([]);
 
   useEffect(() => {
     loadRequests();
@@ -105,6 +114,30 @@ function CommissionRequestsPage() {
         requestError.response?.data?.detail ||
           "Unable to decline the request."
       );
+    }
+  }
+
+  async function handleAddToQueue(requestId) {
+    try {
+      setQueueingRequestId(requestId);
+      setError("");
+      setMessage("");
+
+      await addRequestToQueue(requestId);
+
+      setQueuedRequestIds((currentIds) => [
+        ...currentIds,
+        requestId,
+      ]);
+
+      setMessage("Request added to the print queue.");
+    } catch (requestError) {
+      setError(
+        requestError.response?.data?.detail ||
+          "Unable to add request to the print queue."
+      );
+    } finally {
+      setQueueingRequestId(null);
     }
   }
 
@@ -246,6 +279,24 @@ function CommissionRequestsPage() {
                         Vendor Quote: ${request.quoted_price}
                       </strong>
                     </div>
+                  )}
+
+                {isVendor &&
+                  request.status === "accepted" &&
+                  !queuedRequestIds.includes(request.id) && (
+                    <Button
+                      type="button"
+                      onClick={() =>
+                        handleAddToQueue(request.id)
+                      }
+                      disabled={
+                        queueingRequestId === request.id
+                      }
+                    >
+                      {queueingRequestId === request.id
+                        ? "Adding..."
+                        : "Add to Print Queue"}
+                    </Button>
                   )}
 
                 {canSubmitQuote && (

@@ -1,5 +1,11 @@
+from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
+from app.models.commissionrequest import (
+    CommissionRequest,
+    CommissionRequestStatus,
+)
+from app.models.job import Job
 from app.models.printqueueitem import PrintQueueItem
 from app.schemas.printqueueitem import (
     PrintQueueItemCreate,
@@ -32,6 +38,53 @@ def create_print_queue_item(
     return db_queue_item
 
 
+def add_commission_request_to_queue(
+    db: Session,
+    request_id: int,
+    vendor_id: int,
+) -> PrintQueueItem:
+    request = (
+        db.query(CommissionRequest)
+        .filter(
+            CommissionRequest.id == request_id,
+            CommissionRequest.vendor_id == vendor_id,
+            CommissionRequest.status
+            == CommissionRequestStatus.ACCEPTED,
+        )
+        .first()
+    )
+
+    if request is None:
+        raise LookupError(
+            "Accepted commission request not found"
+        )
+
+    existing_item = (
+        db.query(PrintQueueItem)
+        .filter(
+            PrintQueueItem.commission_request_id
+            == request_id
+        )
+        .first()
+    )
+
+    if existing_item is not None:
+        raise ValueError(
+            "This request is already in the print queue"
+        )
+
+    queue_item = PrintQueueItem(
+        commission_request_id=request_id,
+        vendor_id=vendor_id,
+    )
+
+    db.add(queue_item)
+    db.commit()
+    db.refresh(queue_item)
+
+    return queue_item
+
+
 def get_print_queue_item(
     db: Session,
     queue_item_id: int,
@@ -49,19 +102,38 @@ def get_print_queue_item(
 
 def get_print_queue_items(
     db: Session,
-    vendor_id: int,
+    user_id: int,
+    role: str,
 ) -> list[PrintQueueItem]:
-    return (
+    query = (
         db.query(PrintQueueItem)
-        .filter(
-            PrintQueueItem.vendor_id == vendor_id,
+        .outerjoin(
+            Job,
+            PrintQueueItem.job_id == Job.id,
         )
-        .order_by(
-            PrintQueueItem.created_at.asc(),
-            PrintQueueItem.id.asc(),
+        .outerjoin(
+            CommissionRequest,
+            PrintQueueItem.commission_request_id
+            == CommissionRequest.id,
         )
-        .all()
     )
+
+    if role == "vendor":
+        query = query.filter(
+            PrintQueueItem.vendor_id == user_id
+        )
+    else:
+        query = query.filter(
+            or_(
+                Job.client_id == user_id,
+                CommissionRequest.client_id == user_id,
+            )
+        )
+
+    return query.order_by(
+        PrintQueueItem.created_at.asc(),
+        PrintQueueItem.id.asc(),
+    ).all()
 
 
 def update_print_queue_item(

@@ -1,7 +1,13 @@
 from datetime import datetime
 from typing import Optional
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import (
+	BaseModel,
+	ConfigDict,
+	Field,
+	field_validator,
+	model_validator,
+)
 
 from app.models import QueueStatus
 
@@ -11,13 +17,23 @@ class ORMBaseItemSchema(BaseModel):
 
 
 class PrintQueueItemBase(BaseModel):
-	job_id: int = Field(gt=0)
+	job_id: Optional[int] = Field(default=None, gt=0)
+	commission_request_id: Optional[int] = Field(default=None, gt=0)
 	queue_status: QueueStatus = QueueStatus.QUEUED
 	progress_percentage: int = Field(default=0, ge=0, le=100)
 	time_remaining: Optional[float] = Field(default=None, ge=0)
 	priority: int = Field(default=0, ge=0)
 	started_at: Optional[datetime] = None
 	completed_at: Optional[datetime] = None
+
+	@model_validator(mode="after")
+	def require_job_or_request(self):
+		if not self.job_id and not self.commission_request_id:
+			raise ValueError(
+				"A job ID or commission request ID is required"
+			)
+
+		return self
 
 
 class PrintQueueItemCreate(PrintQueueItemBase):
