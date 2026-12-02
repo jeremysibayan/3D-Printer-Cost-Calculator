@@ -14,7 +14,7 @@ function ProductCard({
         seller = item?.account_name || "PrintStudio",
         distance,
         price = item?.base_price || "Best Offer",
-        material = item?.material || "Request",
+        material = item?.material_type || "Request",
         isFeatured = true,
         image_url,
     } = item || {};
