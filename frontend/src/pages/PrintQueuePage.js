@@ -6,6 +6,7 @@ import {
 } from "../api/printQueueApi";
 import "./PrintQueuePage.css";
 import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
 import { useAuth } from "../context/AuthContext";
 
@@ -24,7 +25,6 @@ function PrintQueuePage() {
     const loadQueueItems = async () => {
       try {
         const queueData = await getPrintQueue();
-
         setQueueItems(queueData);
 
         const startingValues = {};
@@ -130,16 +130,6 @@ function PrintQueuePage() {
         currentItems.filter((item) => item.id !== itemId)
       );
 
-      setEditValues((currentValues) => {
-        const updatedValues = {
-          ...currentValues,
-        };
-
-        delete updatedValues[itemId];
-
-        return updatedValues;
-      });
-
       setSuccessMessage("Item removed from the queue.");
     } catch (err) {
       setError(
@@ -234,16 +224,30 @@ function PrintQueuePage() {
                   <div className="queue-item-main">
                     <div>
                       <p className="queue-item-label">
-                        {item.commission_request_id
-                          ? "Request ID"
-                          : "Job ID"}
+                        Request ID
                       </p>
 
                       <h2>
-                        #
-                        {item.commission_request_id ||
-                          item.job_id}
+                        #{item.commission_request_id}
                       </h2>
+
+                      <p>
+                        Listing:{" "}
+                        {item.listing_name ||
+                          "Not available"}
+                      </p>
+
+                      <p>
+                        Shop:{" "}
+                        {item.shop_name ||
+                          "Not available"}
+                      </p>
+
+                      <p>
+                        Client:{" "}
+                        {item.client_name ||
+                          "Not available"}
+                      </p>
                     </div>
                   </div>
 
@@ -279,11 +283,7 @@ function PrintQueuePage() {
                       aria-valuenow={progress}
                       aria-valuemin="0"
                       aria-valuemax="100"
-                      aria-label={`Progress for ${
-                        item.commission_request_id
-                          ? `request ${item.commission_request_id}`
-                          : `job ${item.job_id}`
-                      }`}
+                      aria-label={`Progress for request ${item.commission_request_id}`}
                     >
                       <span
                         className="queue-progress-fill"
@@ -298,38 +298,44 @@ function PrintQueuePage() {
                     <Label>Status</Label>
 
                     {isVendor ? (
+                      <select
+                        value={values.queue_status}
+                        disabled={saving === item.id}
+                        onChange={(event) =>
+                          handleEditChange(
+                            item.id,
+                            "queue_status",
+                            event.target.value
+                          )
+                        }
+                      >
+                        <option value="Queued">
+                          Queued
+                        </option>
+
+                        <option value="Printing">
+                          Printing
+                        </option>
+
+                        <option value="Done">
+                          Done
+                        </option>
+
+                        <option value="Failed">
+                          Failed
+                        </option>
+                      </select>
+                    ) : (
+                      <strong>{item.queue_status}</strong>
+                    )}
+
+                    {isVendor && (
                       <>
-                        <select
-                          value={values.queue_status}
-                          disabled={saving === item.id}
-                          onChange={(event) =>
-                            handleEditChange(
-                              item.id,
-                              "queue_status",
-                              event.target.value
-                            )
-                          }
-                        >
-                          <option value="Queued">
-                            Queued
-                          </option>
+                        <Label>
+                          Progress Percentage
+                        </Label>
 
-                          <option value="Printing">
-                            Printing
-                          </option>
-
-                          <option value="Done">
-                            Done
-                          </option>
-
-                          <option value="Failed">
-                            Failed
-                          </option>
-                        </select>
-
-                        <Label>Progress Percentage</Label>
-
-                        <input
+                        <Input
                           type="number"
                           min="0"
                           max="100"
@@ -346,14 +352,17 @@ function PrintQueuePage() {
                           }
                         />
 
-                        <Label>Time Remaining</Label>
+                        <Label>
+                          Time Remaining (hours)
+                        </Label>
 
-                        <input
+                        <Input
                           type="number"
                           min="0"
                           step="0.1"
                           value={values.time_remaining}
                           disabled={saving === item.id}
+                          placeholder="Hours"
                           onChange={(event) =>
                             handleEditChange(
                               item.id,
@@ -361,12 +370,11 @@ function PrintQueuePage() {
                               event.target.value
                             )
                           }
-                          placeholder="Hours"
                         />
 
                         <Label>Priority</Label>
 
-                        <input
+                        <Input
                           type="number"
                           min="0"
                           value={values.priority}
@@ -405,8 +413,6 @@ function PrintQueuePage() {
                             : "Remove"}
                         </Button>
                       </>
-                    ) : (
-                      <strong>{item.queue_status}</strong>
                     )}
                   </div>
                 </article>

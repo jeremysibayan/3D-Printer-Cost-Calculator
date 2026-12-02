@@ -31,6 +31,9 @@ function CommissionRequestsPage() {
   const [queuedRequestIds, setQueuedRequestIds] =
     useState([]);
 
+  const [showQueueSuccess, setShowQueueSuccess] =
+    useState(false);
+
   useEffect(() => {
     loadRequests();
   }, []);
@@ -52,7 +55,11 @@ function CommissionRequestsPage() {
     }
   }
 
-  function updateQuoteInput(requestId, field, value) {
+  function updateQuoteInput(
+    requestId,
+    field,
+    value
+  ) {
     setQuoteInputs((current) => ({
       ...current,
       [requestId]: {
@@ -62,7 +69,10 @@ function CommissionRequestsPage() {
     }));
   }
 
-  async function handleSubmitQuote(event, requestId) {
+  async function handleSubmitQuote(
+    event,
+    requestId
+  ) {
     event.preventDefault();
 
     const input = quoteInputs[requestId] || {};
@@ -131,6 +141,7 @@ function CommissionRequestsPage() {
       ]);
 
       setMessage("Request added to the print queue.");
+      setShowQueueSuccess(true);
     } catch (requestError) {
       setError(
         requestError.response?.data?.detail ||
@@ -150,16 +161,20 @@ function CommissionRequestsPage() {
       setError("");
       setMessage("");
 
-      const updatedRequest = await decideCommissionRequest(
-        requestId,
-        action,
-        clientMessage
-      );
+      const updatedRequest =
+        await decideCommissionRequest(
+          requestId,
+          action,
+          clientMessage
+        );
 
       if (action === "accepted") {
         navigate(`/payment/${requestId}`, {
-          state: { request: updatedRequest },
+          state: {
+            request: updatedRequest,
+          },
         });
+
         return;
       }
 
@@ -182,6 +197,38 @@ function CommissionRequestsPage() {
     return (
       <main className="commission-requests-page">
         <p>Loading requests...</p>
+      </main>
+    );
+  }
+
+  if (showQueueSuccess) {
+    return (
+      <main className="commission-requests-page">
+        <section className="request-card">
+          <h1>Request Added Successfully</h1>
+
+          <p>
+            The accepted request was added to the
+            print queue.
+          </p>
+
+          <Button
+            type="button"
+            onClick={() => navigate("/print-queue")}
+          >
+            View Print Queue
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() =>
+              setShowQueueSuccess(false)
+            }
+          >
+            Back to Requests
+          </Button>
+        </section>
       </main>
     );
   }
@@ -219,12 +266,14 @@ function CommissionRequestsPage() {
       ) : (
         <section className="request-list">
           {requests.map((request) => {
-            const quoteInput = quoteInputs[request.id] || {};
+            const quoteInput =
+              quoteInputs[request.id] || {};
 
             const canSubmitQuote =
               isVendor &&
               (request.status === "submitted" ||
-                request.status === "negotiation_requested");
+                request.status ===
+                  "negotiation_requested");
 
             const canClientRespond =
               !isVendor &&
@@ -250,7 +299,8 @@ function CommissionRequestsPage() {
                   </span>
 
                   <span>
-                    Delivery: {request.delivery_days} days
+                    Delivery:{" "}
+                    {request.delivery_days} days
                   </span>
 
                   <span>
@@ -260,40 +310,58 @@ function CommissionRequestsPage() {
 
                 {request.vendor_message && (
                   <div className="vendor-message">
-                    <strong>Vendor Message:</strong>
-                    <p>{request.vendor_message}</p>
+                    <strong>
+                      Vendor Message:
+                    </strong>
+
+                    <p>
+                      {request.vendor_message}
+                    </p>
                   </div>
                 )}
 
                 {request.client_message && (
                   <div className="client-message">
-                    <strong>Client Message:</strong>
-                    <p>{request.client_message}</p>
+                    <strong>
+                      Client Message:
+                    </strong>
+
+                    <p>
+                      {request.client_message}
+                    </p>
                   </div>
                 )}
 
                 {request.quoted_price !== null &&
-                  request.quoted_price !== undefined && (
+                  request.quoted_price !==
+                    undefined && (
                     <div className="submitted-quote">
                       <strong>
-                        Vendor Quote: ${request.quoted_price}
+                        Vendor Quote: $
+                        {request.quoted_price}
                       </strong>
                     </div>
                   )}
 
                 {isVendor &&
                   request.status === "accepted" &&
-                  !queuedRequestIds.includes(request.id) && (
+                  !queuedRequestIds.includes(
+                    request.id
+                  ) && (
                     <Button
                       type="button"
                       onClick={() =>
-                        handleAddToQueue(request.id)
+                        handleAddToQueue(
+                          request.id
+                        )
                       }
                       disabled={
-                        queueingRequestId === request.id
+                        queueingRequestId ===
+                        request.id
                       }
                     >
-                      {queueingRequestId === request.id
+                      {queueingRequestId ===
+                      request.id
                         ? "Adding..."
                         : "Add to Print Queue"}
                     </Button>
@@ -311,13 +379,15 @@ function CommissionRequestsPage() {
                   >
                     <label>
                       Quote Amount
+
                       <input
                         type="number"
                         min="0.01"
                         step="0.01"
                         required
                         value={
-                          quoteInput.quotedPrice || ""
+                          quoteInput.quotedPrice ||
+                          ""
                         }
                         onChange={(event) =>
                           updateQuoteInput(
@@ -331,10 +401,12 @@ function CommissionRequestsPage() {
 
                     <label>
                       Message to Client
+
                       <textarea
                         rows="3"
                         value={
-                          quoteInput.vendorMessage || ""
+                          quoteInput.vendorMessage ||
+                          ""
                         }
                         onChange={(event) =>
                           updateQuoteInput(
@@ -350,7 +422,8 @@ function CommissionRequestsPage() {
                       Submit Quote
                     </button>
 
-                    {request.status === "submitted" && (
+                    {request.status ===
+                      "submitted" && (
                       <button
                         type="button"
                         onClick={() =>
