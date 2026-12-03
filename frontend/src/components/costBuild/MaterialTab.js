@@ -32,7 +32,7 @@ function MaterialTab({ data, onChange }) {
       </Label>
       <Label>
          <span>
-          Cost per Unit <span className="unit-label">$/kg</span>
+          Cost per kg <span className="unit-label">$/kg</span>
         </span>
         <Input
           type="number"
