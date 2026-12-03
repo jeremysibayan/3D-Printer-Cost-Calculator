@@ -212,6 +212,22 @@ function SavedBuildForm({
         }
     }
 
+    const handleStrengthChange = (strength, infill) => {
+        handleConfigurationChange("job_details", {
+            target: {
+                name: "desired_strength",
+                value: strength,
+            },
+        });
+
+        handleConfigurationChange("job_details", {
+            target: {
+                name: "infill_percentage",
+                value: infill,
+            },
+        });
+    };
+
     return (
         <form className="saved-build-form" onSubmit={handleSubmit}>
             <h2>{isEditing? "Edit Saved Build" : "Save New Build"}</h2>
@@ -310,17 +326,28 @@ function SavedBuildForm({
 
             <Label>
                 Material type
-                <Input
-                    type="text"
-                    name="material_type"
-                    value={
-                        form.configuration.material.material_type
-                    }
-                    onChange={(event) =>
-                        handleConfigurationChange("material", event)
-                    }
-                    required
-                />
+                <div className="option-buttons">
+                    {["PLA", "PETG", "ABS", "TPU", "Resin"].map((material) => (
+                        <Button
+                            type="button"
+                            key={material}
+                            className={
+                                form.configuration.material.material_type === material ? "selected" : ""
+                            }
+                            onClick={() =>
+                                handleConfigurationChange("material", {
+                                    target: {
+                                        name: "material_type",
+                                        value: material,
+                                    },
+                                })
+                            }
+                        >
+                            {material}
+                        </Button>
+                    ))}
+                </div>
+
             </Label>
 
             <Label>
@@ -365,17 +392,47 @@ function SavedBuildForm({
 
             <Label>
                 Desired Strength
-                <Input
-                    type="text"
-                    name="desired_strength"
-                    value={
-                        form.configuration.job_details.desired_strength
-                    }
-                    onChange={(event) =>
-                        handleConfigurationChange("job_details", event)
-                    }
-                    required
-                />
+                <div className="strength-options">
+                    <Button
+                        type="button"
+                        className={
+                            form.configuration.job_details.desired_strength === "draft" ? "selected" : ""
+                        }
+                        onClick={() => handleStrengthChange("draft", 10)}
+                    >
+                        Draft
+                    </Button>
+
+                    <Button
+                        type="button"
+                        className={
+                            form.configuration.job_details.desired_strength === "draft" ? "standard" : ""
+                        }
+                        onClick={() => handleStrengthChange("standard", 20)}
+                    >
+                        Standard
+                    </Button>
+
+                    <Button
+                        type="button"
+                        className={
+                            form.configuration.job_details.desired_strength === "strong" ? "selected" : ""
+                        }
+                        onClick={() => handleStrengthChange("strong", 40)}
+                    >
+                        Strong
+                    </Button>
+
+                    <Button
+                        type="button"
+                        className={
+                            form.configuration.job_details.desired_strength === "draft" ? "structural" : ""
+                        }
+                        onClick={() => handleStrengthChange("structural", 60)}
+                    >
+                        Structural
+                    </Button>
+                </div>
             </Label>
 
             <Label>
