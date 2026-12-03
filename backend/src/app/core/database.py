@@ -1,21 +1,18 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy.orm import sessionmaker, declarative_base
+import os
 
-DATABASE_URL = "sqlite:///./printcost.db"
+SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL") # "postgresql+psycopg://postgres:" + "password" + "@localhost:5432/printcost_db" #  
 
-engine = create_engine(
-    DATABASE_URL, 
-    connect_args={"check_same_thread": False},
-)
+engine = create_engine(SQLALCHEMY_DATABASE_URL)
 
 SessionLocal = sessionmaker(
-    bind = engine,
-    autoflush = False,
-    autocommit = False,
-)
+    autocommit=False, 
+    autoflush=False, 
+    bind=engine)
 
-class Base(DeclarativeBase):
-    pass
+Base = declarative_base()
+
 
 def get_db():
     db = SessionLocal()
