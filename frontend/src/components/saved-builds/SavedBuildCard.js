@@ -166,8 +166,8 @@ function SavedBuildCard({ build, onLoad, onEdit, onDelete}) {
                     {config.business.target_profit_margin}%
                 </p>
 
-                <p>                    
-                    Calculated cost:{" "}
+                <p className="calculated-cost">    
+                    <span className="calculated-cost-label"> Calculated cost:</span>{" "}                                    
                     {build.build_cost === null
                         ? "Not calculated | Load this build, fill any required fields, then calculate the total cost."
                         : `$${Number(build.build_cost).toFixed(2)}`}
