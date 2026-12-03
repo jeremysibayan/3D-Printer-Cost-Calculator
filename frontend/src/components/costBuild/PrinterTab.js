@@ -41,11 +41,14 @@ function PrinterTab({ data, onChange }) {
       </Label>
       <Label>
         <span>
-          Overhead Rate <span className="unit-label">$/hr</span>
+          Overhead Rate <span className="unit-label">%</span>
         </span>
         <Input
           type="number"
           name="overhead_rate"
+          min={0}
+          max={100}
+          step="0.01"
           value={data.overhead_rate}
           onChange={onChange}
         />
