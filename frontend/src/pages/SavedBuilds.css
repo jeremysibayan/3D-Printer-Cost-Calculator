@@ -202,6 +202,20 @@ body,
     border-radius: 8px;
 }
 
+/* Calculated Cost Saved-Build Card formatting*/
+.calculated-cost {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #3b5f63;
+    color: #d8f3f0;
+    font-size: 0.95rem;
+}
+
+.calculated-cost-label {
+    color: #7de2d1;
+    font-weight: 700;
+}
+
 /* Mobile layout */
 @media (max-width: 768px) {
     .saved-build-card {
