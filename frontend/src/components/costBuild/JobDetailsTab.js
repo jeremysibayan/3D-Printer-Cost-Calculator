@@ -69,7 +69,7 @@ function JobDetailsTab({ data, onChange }) {
       </Label>
       <Label>
          <span>
-          Estimated Print Time <span className="unit-label">Hrs</span>
+          Estimated Print Time <span className="unit-label">hrs</span>
         </span>
         <Input
           type="number"
