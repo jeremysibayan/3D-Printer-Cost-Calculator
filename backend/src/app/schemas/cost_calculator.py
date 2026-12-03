@@ -9,7 +9,7 @@ class PrinterCalculation(BaseModel):
     model_name: str
     power_consumption_watts: float = Field(gt=0)
     number_of_printers: int = Field(default=1, gt=0)
-    overhead_rate: float = Field(default=0, ge=0)
+    overhead_rate: float = Field(default=0, ge=0, le=100)
 
 class MaterialCalculation(BaseModel):
     material_type: MaterialType
