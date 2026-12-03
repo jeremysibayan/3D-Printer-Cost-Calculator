@@ -116,54 +116,60 @@ function SavedBuildCard({ build, onLoad, onEdit, onDelete}) {
                 <h4>Printer</h4>
                 <p>Model: {config.model_name}</p>
                 <p>
-                    Power: {config.printer.power_consumption_watts} W
+                    Power Consumption: {config.printer.power_consumption_watts}W
                 </p>
                 <p>
-                    Printers: {config.printer.number_of_printers}
+                    Number of Printers: {config.printer.number_of_printers}
                 </p>
-                <p>Overhead: {config.printer.overhead_rate}%</p>
+                <p>Overhead Rate: {config.printer.overhead_rate}%</p>
                 
                 <h4>Material</h4>
-                <p>Type: {config.material.material_type}</p>
+                <p>Material Type: {config.material.material_type}</p>
                 <p>
-                    Cost: ${config.material.cost_per_gram_or_ml}
+                    Cost per kg: ${config.material.cost_per_gram_or_ml}/kg
                 </p>
                 <p>
-                    Weight: {config.material.estimated_weight_grams} g
+                    Estimated Weight: {config.material.estimated_weight_grams}g
                 </p>
 
                 <h4>Job Details</h4>
                 <p>
-                    Strength: {config.job_details.desired_strength}
+                    Desired Strength: {config.job_details.desired_strength}
                 </p>
                 <p>
-                    Infill: {config.job_details.infill_percentage}%
+                    Infill Percentage: {config.job_details.infill_percentage}%
                 </p>
                 <p>
-                    Print time:{" "}
-                    {config.job_details.estimated_print_time_hours} hours
+                    Estimated Print time:{" "}
+                    {config.job_details.estimated_print_time_hours}hrs
                 </p>
                 <p>
-                    Copies: {config.job_details.copy_quantity}
+                    Weight of Supports: {config.job_details.support_material_grams}g
+                </p>
+                <p>
+                    Number of Copies: {config.job_details.copy_quantity}
                 </p>
 
                 <h4>Business</h4>
                 <p>
-                    Electricity rate: $
-                    {config.business.electricity_rate}
+                    Rate of Electricity: $
+                    {config.business.electricity_rate}/kWh
                 </p>
                 <p>
-                    Labor rate: ${config.business.labor_rate}
+                    Hours of Labor Required: ${config.business.labor_hours}
                 </p>
                 <p>
-                    Profit margin:{" "}
+                    Labor Rate: ${config.business.labor_rate}
+                </p>
+                <p>
+                    Target Profit Margin:{" "}
                     {config.business.target_profit_margin}%
                 </p>
 
-                <p>
+                <p>                    
                     Calculated cost:{" "}
                     {build.build_cost === null
-                        ? "Not calculated"
+                        ? "Not calculated | Load this build, fill any required fields, then calculate the total cost."
                         : `$${Number(build.build_cost).toFixed(2)}`}
                 </p>
             </details>
