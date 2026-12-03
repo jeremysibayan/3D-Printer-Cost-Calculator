@@ -2,7 +2,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 import os
 
-SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL") # "postgresql+psycopg://postgres:" + "password" + "@localhost:5432/printcost_db" #  
+SQLALCHEMY_DATABASE_URL = "postgresql+psycopg://postgres:" + "printcost" + "@localhost:5432/printcost_db" # os.getenv("DATABASE_URL") 
 
 engine = create_engine(SQLALCHEMY_DATABASE_URL)
 
