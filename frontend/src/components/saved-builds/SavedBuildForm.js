@@ -252,7 +252,9 @@ function SavedBuildForm({
             </Label>
 
             <Label>
-                Power consumption watts
+                <span>
+                    Power Consumption <span className="unit-label">Watts</span>
+                </span>
                 <Input
                     type="number"
                     name="power_consumption_watts"
@@ -285,7 +287,9 @@ function SavedBuildForm({
             </Label>
 
             <Label>
-                Overhead rate
+                <span>
+                    Overhead Rate <span className="unit-label">%</span>
+                </span>
                 <Input
                     type="number"
                     name="overhead_rate"
@@ -320,7 +324,9 @@ function SavedBuildForm({
             </Label>
 
             <Label>
-                Cost per Kg
+                <span>
+                    Cost per kg <span className="unit-label">$/kg</span>
+                </span>
                 <Input
                     type="number"
                     name="cost_per_gram_or_ml"
@@ -337,7 +343,9 @@ function SavedBuildForm({
             </Label>
             
             <Label>
-                Estimated weight
+                <span>
+                    Estimated Weight <span className="unit-label">Grams</span>
+                </span>
                 <Input
                     type="number"
                     name="estimated_weight_grams"
@@ -371,7 +379,9 @@ function SavedBuildForm({
             </Label>
 
             <Label>
-                Infill percentage
+                <span>
+                    Infill Percentage <span className="unit-label">%</span>
+                </span>
                 <Input
                     type="number"
                     name="infill_percentage"
@@ -388,7 +398,9 @@ function SavedBuildForm({
             </Label>
 
             <Label>
-                Estimated print time
+                <span>
+                    Estimated Print Time <span className="unit-label">hrs</span>
+                </span>
                 <Input
                     type="number"
                     name="estimated_print_time_hours"
@@ -405,7 +417,9 @@ function SavedBuildForm({
             </Label>
 
             <Label>
-                Support material grams
+                <span>
+                    Weight of Supports <span className="unit-label">Grams</span>
+                </span>
                 <Input
                     type="number"
                     name="support_material_grams"
@@ -422,7 +436,7 @@ function SavedBuildForm({
             </Label>
 
             <Label>
-                Copy quantity
+                Number of Copies
                 <Input
                     type="number"
                     name="copy_quantity"
@@ -440,7 +454,9 @@ function SavedBuildForm({
             <h3>Business</h3>
 
             <Label>
-                Electricity rate
+                <span>
+                    Rate of Electricity <span className="unit-label">$/kWh</span>
+                </span>
                 <Input
                     type="number"
                     name="electricity_rate"
@@ -457,7 +473,9 @@ function SavedBuildForm({
             </Label>
 
             <Label>
-                Labor hours
+                <span>
+                    Hours of Labor Required <span className="unit-label">hrs</span>
+                </span>
                 <Input
                 type="number"
                 name="labor_hours"
@@ -474,7 +492,9 @@ function SavedBuildForm({
             </Label>
 
             <Label>
-                Labor rate
+                <span>
+                    Labor Rate <span className="unit-label">$/hr</span>
+                </span>
                 <Input
                     type="number"
                     name="labor_rate"
@@ -491,7 +511,9 @@ function SavedBuildForm({
             </Label>
 
             <Label>
-                Target profit margin
+                <span>
+                    Target Profit Margin <span className="unit-label">%</span>
+                </span>
                 <Input
                     type="number"
                     name="target_profit_margin"
