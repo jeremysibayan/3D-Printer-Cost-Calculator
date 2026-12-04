@@ -1,16 +1,20 @@
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import "./LoginPage.css";
-import logo from "../assets/loginLogo.png";
-import { Button } from "../components/ui/button";
-import { Input } from "../components/ui/input";
-import { Label } from "../components/ui/label";
+"use client";
 
-import { useAuth } from "../context/AuthContext";
+import React, { useState } from "react";
+// import { Link, useNavigate } from "";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import "./LoginPage.css";
+import logo from "../../assets/loginLogo.png";
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
+
+import { useAuth } from "../../context/AuthContext";
 
 function Login() {
   const { login } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const [formData, setFormData] = useState({
     username_or_email: "",
@@ -36,7 +40,7 @@ function Login() {
 
     try {
       await login(formData);
-      navigate("/build-cost");
+      router.push("/build-cost");
     } catch (error) {
       setError(
         error.response?.data?.detail ||
@@ -91,7 +95,7 @@ function Login() {
 
       <p>
         Do not have an account?{" "}
-        <Link to="/register">Register here</Link>
+        <Link href="/register">Register here</Link>
       </p>
     </main>
   );

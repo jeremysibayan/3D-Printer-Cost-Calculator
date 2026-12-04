@@ -1,11 +1,14 @@
+"use client";
+
 import React, { useEffect, useState } from "react";
-import { getCurrentUserInfo, updateCurrentUserInfo, } from "../api/userApi";
+import { getCurrentUserInfo, updateCurrentUserInfo, } from "../../api/userApi";
 import "./Profile.css";
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
-import { Button } from "../components/ui/button";
-import { Input } from "../components/ui/input";
-import { Label } from "../components/ui/label";
+// import { useNavigate } from "";
+import { useRouter } from "next/navigation";
+import { useAuth } from "../../context/AuthContext";
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
 
 function Profile() {
   const [profile, setProfile] = useState(null);
@@ -14,7 +17,7 @@ function Profile() {
     email: "",
   });
   const { logout } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -51,7 +54,7 @@ function Profile() {
 
   const handleLogout = () => {
     logout();
-    navigate("/login", { replace: true });
+    router.replace("/login");
   };
 
   const handleSubmit = async (event) => {

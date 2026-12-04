@@ -1,10 +1,9 @@
 //Responsible for connecting frontend to backend for the shop
 import api from "./api";
+import { getAuthHeaders } from "./authHeaders";
 
 const authConfig = () => ({
-  headers: {
-    Authorization: `Bearer ${localStorage.getItem("token")}`,
-  },
+  headers: getAuthHeaders(),
 });
 
 //Grab the list of products and commissions 

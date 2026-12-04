@@ -1,6 +1,10 @@
-import React from "react";
+"use client";
+
+// import React from "react";
 import { Button } from "./ui/button";
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "";
+import { useRouter } from "next/navigation";
+
 
 function ProductCard({
     item,
@@ -19,7 +23,7 @@ function ProductCard({
         image_url,
     } = item || {};
 
-    const navigate = useNavigate();
+    const router = useRouter();
 
     return (
         <article className="product-card">
@@ -84,7 +88,7 @@ function ProductCard({
                         variant="outline"
                         className="flex-1"
                         onClick={() =>
-                            navigate(`/shop/${item.id}`)
+                            router.push(`/shop/${item.id}`)
                         }
                     >
                         View More

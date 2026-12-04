@@ -1,5 +1,6 @@
-import React from "react";
-import { Link, NavLink, } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 
 import "./TopNavDock.css";
 import logo from "../assets/loginLogo.png";
@@ -7,7 +8,6 @@ import { useAuth } from "../context/AuthContext";
 
 function NavigationDock() {
   const { user } = useAuth();
-
   const isVendor = user?.role === "vendor";
 
   return (
@@ -18,32 +18,32 @@ function NavigationDock() {
 
       <div className="dock-links">
         {isVendor && (
-          <NavLink to="/build-cost">
+          <Link href="/build-cost">
             Calculate
-          </NavLink>
+          </Link>
         )}
 
-        <NavLink to="/commission-requests">
+        <Link href="/commission-requests">
           Requests
-        </NavLink>
+        </Link>
 
-        <NavLink to="/shop">
+        <Link href="/shop">
           Shop
-        </NavLink>
+        </Link>
 
-        <NavLink to="/print-queue">
+        <Link href="/print-queue">
           Print Queue
-        </NavLink>
+        </Link>
 
         {isVendor && (
-          <NavLink to="/saved-builds">
+          <Link href="/saved-builds">
             Saved Builds
-          </NavLink>
+          </Link>
         )}
       </div>
 
       <Link
-        to="/profile"
+        href="/profile"
         className="account-button"
       >
         Account

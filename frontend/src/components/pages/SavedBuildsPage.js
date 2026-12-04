@@ -1,5 +1,9 @@
+"use client";
+
 import React, { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+// import { useLocation, useNavigate } from "react-router-dom";
+
+import { useRouter } from "next/navigation";
 
 import {
     createSavedBuild,
@@ -8,20 +12,16 @@ import {
     getSavedBuilds,
     loadSavedBuild,
     updateSavedBuild,
-} from "../api/savedBuildsApi";
+} from "../../api/savedBuildsApi";
 
-import SavedBuildForm from "../components/saved-builds/SavedBuildForm";
-import SavedBuildList from "../components/saved-builds/SavedBuildList";
+import SavedBuildForm from "../saved-builds/SavedBuildForm";
+import SavedBuildList from "../saved-builds/SavedBuildList";
 
 import "./SavedBuilds.css";
 
 function SavedBuildsPage() {
 
-    const location = useLocation();
-
     const [currentBuild, setCurrentBuild] = useState(null);
-    const [showSaveForm, setShowSaveForm] = useState(false);
-
 
     // Stores all builds returned by backend
     const [builds, setBuilds] = useState([]);
@@ -39,7 +39,7 @@ function SavedBuildsPage() {
     const [submitting, setSubmitting] = useState(false);
 
     // Create navigation object
-    const navigate = useNavigate();
+    const router = useRouter();
 
     // Load saved builds when the page opens
     useEffect(() => {
@@ -47,11 +47,23 @@ function SavedBuildsPage() {
     }, []);
 
     useEffect(() => {
-        if (location.state?.currentBuild) {
-            setCurrentBuild(location.state.currentBuild);
-            setShowSaveForm(location.state.openSaveForm);
+        const currentBuildData = sessionStorage.getItem("currentBuildToSave");
+
+        if (!currentBuildData) {
+            return;
         }
-    }, [location.state]);
+
+        try {
+            const savedCurrentBuild = JSON.parse(currentBuildData);
+            setCurrentBuild(savedCurrentBuild);
+        } catch (error) {
+            console.error(
+                "Unable to load current build:", error
+            );
+        }
+
+        sessionStorage.removeItem("currentBuildToSave");
+    }, [])
     
     // Retrieve saved builds from backend
     async function loadBuilds() {
@@ -94,23 +106,16 @@ function SavedBuildsPage() {
                 await loadBuilds();
 
                 setCurrentBuild(null);
-                setShowSaveForm(false);
             }
         } catch (error) {
             console.error(
                 "Save build failed:",
                 error.response?.data || error
             );
-            // setError(
-            //     error.response?.data?.detail ||
-            //     "Unable to save build."
-            // );
             setError(
-                getApiErrorMessage(
-                    error,
-                    "Unable to save build."
-                )
-            );
+                error.response?.data?.detail ||
+                "Unable to save build."
+            );     
         } finally {
             setSubmitting(false);
         }
@@ -122,11 +127,12 @@ function SavedBuildsPage() {
 
             const loadedBuild = await loadSavedBuild(id);
 
-            navigate("/build-cost", {
-                state: {
-                    savedBuild: loadedBuild,
-                },
-            });
+            sessionStorage.setItem(
+                "savedBuildToLoad",
+                JSON.stringify(loadedBuild)
+            );
+
+            router.push("/build-cost");
         } catch (requestError) {
             setError(
                 requestError.response?.data?.detail ||
@@ -198,7 +204,6 @@ function SavedBuildsPage() {
                     onCancel={() => {
                         setEditingBuild(null);
                         setCurrentBuild(null);
-                        setShowSaveForm(false);
                     }}
                     submitting={submitting}
                 />

@@ -1,16 +1,18 @@
+"use client";
+
 import React, { useEffect, useState } from "react";
 import {
     deleteQueuedPrint,
     getPrintQueue,
     updateQueuedPrint,
-} from "../api/printQueueApi";
+} from "../../api/printQueueApi";
 
 import "./PrintQueuePage.css";
 
-import { Button } from "../components/ui/button";
-import { Input } from "../components/ui/input";
-import { Label } from "../components/ui/label";
-import { useAuth } from "../context/AuthContext";
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
+import { useAuth } from "../../context/AuthContext";
 
 function PrintQueuePage() {
     const { user } = useAuth();

@@ -1,36 +1,26 @@
-import React from "react";
-import {
-  Link,
-  Outlet,
-  useNavigate,
-} from "react-router-dom";
+"use client";
+
+import { useRouter } from "next/navigation";
 
 import { useAuth } from "../context/AuthContext";
 import NavigationDock from "./TopNavDock";
 
-function AppLayout() {
-  const {
-    user,
-    logout,
-  } = useAuth();
-
-  const navigate = useNavigate();
+function AppLayout({ children }) {
+  const { logout } = useAuth();
+  const router = useRouter();
 
   const handleLogout = () => {
     logout();
-    navigate("/login", { replace: true });
+    router.replace("/login");
   };
 
   return (
     <div>
-      {/* Use the universal top nav dock */}
       <header>
         <NavigationDock />
       </header>
 
-      <main>
-        <Outlet />
-      </main>
+      <main>{children}</main>
     </div>
   );
 }

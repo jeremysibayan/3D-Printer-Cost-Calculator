@@ -1,23 +1,26 @@
+"use client";
+
 import React, { useState } from "react";
 import "./CostBuildPage.css";
 
-import { useLocation, useNavigate } from "react-router-dom";
+// import { useLocation, useNavigate } from "";
+import { useRouter } from "next/navigation";
 
 /* Import this function which sends data to the backend */
-import { calculateTotalCost } from "../api/costCalculatorApi";
+import { calculateTotalCost } from "../../api/costCalculatorApi";
 
 /* Import these tabs from components/costBuild/... */
-import PrinterTab from "../components/costBuild/PrinterTab.js";
-import MaterialTab from "../components/costBuild/MaterialTab";
-import JobDetailsTab from "../components/costBuild/JobDetailsTab";
-import BusinessTab from "../components/costBuild/BusinessTab";
+import PrinterTab from "../costBuild/PrinterTab.js";
+import MaterialTab from "../costBuild/MaterialTab";
+import JobDetailsTab from "../costBuild/JobDetailsTab";
+import BusinessTab from "../costBuild/BusinessTab";
 
 function CostBuildPage() {
   /* Determine which tab is currently selected and open */
-  // OLD: const [activeTab, setActiveTab] = useState("printer");
-  // NEW:
-  const navigate = useNavigate();
-  const location = useLocation();
+  const router = useRouter();
+
+  const [loadedBuildName, setLoadedBuildName] = useState("");
+
   const [activeTab, setActiveTab] = useState("printer");
   /* Stores all values entered into all four tabs */
   const [formData, setFormData] = useState({
@@ -52,14 +55,23 @@ function CostBuildPage() {
 
   // NEW EFFECT:
   React.useEffect(() => {
-    const savedBuild = location.state?.savedBuild;
+    const savedBuildData = sessionStorage.getItem("savedBuildToLoad");
 
-    if (!savedBuild) {
+    if (!savedBuildData) {
       return;
     }
 
-    setFormData(savedBuild.configuration);
-  }, [location.state]);
+    try {
+      const savedBuild = JSON.parse(savedBuildData);
+
+      setFormData(savedBuild.configuration);
+      setLoadedBuildName(savedBuild.config_name || "");
+    } catch (error) {
+      console.error("Unable to load saved build:", error);
+    }
+
+    sessionStorage.removeItem("savedBuildToLoad");
+  }, []);
 
   /* Stores an error message if the backend request fails */
   const [error, setError] = useState("");
@@ -174,16 +186,18 @@ function CostBuildPage() {
         return;
       }
 
-        navigate("/saved-builds", {
-        state: {
-          openSaveForm: true,
-          currentBuild: {
-            config_name: "",
-            configuration: formData,
-            build_cost: results.summary_breakdown.total_cost,
-          },
-        },
-      });
+      const currentBuild = {
+        config_name: "",
+        configuration: formData,
+        build_cost: results.summary_breakdown.total_cost,
+      };
+
+      sessionStorage.setItem(
+        "currentBuildToSave",
+        JSON.stringify(currentBuild)
+      );
+
+      router.push("/saved-builds");
     }
 
   /* Cost values used to create the breakdown bars */
@@ -215,10 +229,9 @@ function CostBuildPage() {
   /* Everything under return will be displayed */
   return (
     <main className="cost-build-page">
-      {location.state?.savedBuild && (
+      {loadedBuildName && (
         <p className="loaded-build-message">
-          Loaded saved build:{" "}
-          {location.state.savedBuild.config_name}
+          Loaded saved build: {loadedBuildName}
         </p>
       )}
       <h1>Build / Calculate Page</h1>
