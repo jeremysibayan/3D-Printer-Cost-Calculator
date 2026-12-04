@@ -248,38 +248,6 @@ main.cost-build-page {
   border-color: #61c4c5;
 }
 
-/* Customize buttont to calculate cost */
-.calculate-button {
-  padding: 10px 20px;
-  margin-bottom: 20px;
-  background-color: #0E9594;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-/* Save the current calculator configuration */
-.save-current-button {
-  padding: 10px 16px;
-  margin-left: 10px;
-  margin-bottom: 20px;
-  background: #c97552;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.save-current-button:hover {
-  background-color: #b76545;
-}
-
-.save-current-button:disabled {
-  background-color: #555;
-  cursor: not-allowed;
-}
-
 /* Loaded build message notification */
 .loaded-build-message {
   margin: 0;
@@ -341,6 +309,14 @@ main.cost-build-page {
   font-size: 14px;
 }
 
+/* Calculate and save button format */
+.analysis-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 768px) {
   .cost-build-layout {
     flex-direction: column;
@@ -367,15 +343,16 @@ main.cost-build-page {
     min-width: 100px;
   }
 
-  .calculate-button,
-  .save-current-button {
-    width: 100%;
-    margin-left: 0;
-    margin-bottom: 10px;
-  }
-
   .loaded-build-message {
     padding: 12px 16px;
     font-size: 14px;
+  }
+
+    .analysis-actions {
+    flex-direction: column;
+  }
+
+  .analysis-actions button {
+    width: 100%;
   }
 }

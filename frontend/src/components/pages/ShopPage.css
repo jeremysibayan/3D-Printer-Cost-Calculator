@@ -37,20 +37,6 @@ body,
     color: #f5dfbb;
 }
 
-.shop-heading button,
-.shop-create-form button,
-.commission-modal-actions button {
-    padding: 9px 18px;
-    border: none;
-    border-radius: 6px;
-    background-color: #0e9594;
-    color: white;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 500;
-    transition: background-color 0.15s ease;
-}
-
 .shop-heading button:hover,
 .shop-create-form button:hover,
 .commission-modal-actions button:hover {

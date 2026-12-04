@@ -132,7 +132,7 @@ function CommissionModal({ isOpen, onClose, selectedItem }) {
                     </h2>
                     <Button
                         type="button"
-                        className="commission-modal-close"
+                        variant="outline"
                         onClick={onClose}
                         aria-label="Close modal"
                     >
@@ -237,7 +237,7 @@ function CommissionModal({ isOpen, onClose, selectedItem }) {
                         <div className="commission-modal-actions">
                             <Button
                                 type="button"
-                                className="secondary-button"
+                                variant="outline"                              
                                 onClick={onClose}
                             >
                                 Cancel

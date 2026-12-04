@@ -8,13 +8,16 @@ export function Button({
   ...props
 }) {
   const styles = {
-    default: "bg-teal-600 text-white hover:bg-teal-700",
+    default: "bg-teal-600 text-white hover:bg-teal-700", //teal regular
 
     outline:
-      "border border-teal-400 text-teal-300 hover:bg-teal-600 hover:text-white",
+      "border border-teal-400 bg-transparent text-teal-300 hover:bg-teal-600 hover:text-white", //transprent background with outline
 
     delete_button:
-      "bg-red-600 text-white hover:bg-red-700",
+      "bg-red-600 text-white hover:bg-red-700", //red delete button
+
+    orange_button: "bg-[#F2542D] text-white hover:bg-[#C14324]", //orange variant of the default button
+
   };
 
   return (

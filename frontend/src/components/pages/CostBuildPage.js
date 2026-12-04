@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import "./CostBuildPage.css";
 import { useRouter } from "next/navigation";
+import { Button } from "../ui/button";
 
 /* Import this function which sends data to the backend */
 import { calculateTotalCost } from "../../api/costCalculatorApi";
@@ -311,25 +312,27 @@ function CostBuildPage() {
         <section className="analysis-area">
           <h2>Cost Analysis</h2>
 
+          <div className="analysis-actions">
           {/* Calculate using all information entered into the tabs */}
-            <button
-              className="calculate-button"
+            <Button
               type="button"
+              variant="orange_button"
               onClick={handleCalculate}
               disabled={isCalculating}
             >
               {isCalculating ? "Calculating..." : "Calculate Cost"}
-            </button>
+            </Button>
           
           {/* Save build after the calculation */}
-          <button
-            className="save-current-button"
+          <Button
             type="button"
+            variant="default"
             onClick={handleSaveCurrent}
             disabled={!results}
           >
             Save Current
-          </button>
+          </Button>
+          </div>
 
           {/* Summary */}
           <div className="analysis-box">
