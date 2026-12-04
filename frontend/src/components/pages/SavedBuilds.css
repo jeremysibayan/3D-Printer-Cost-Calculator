@@ -158,7 +158,6 @@ body,
 }
 
 /* Edit and Delete buttons */
-/* Buttons */
 .form-actions,
 .saved-build-actions {
     display: flex;
@@ -166,31 +165,14 @@ body,
     margin-top: 20px;
 }
 
+/*
+  Button colors, padding, borders, and hover styles
+  are controlled by components/ui/button.jsx.
+*/
 .saved-build-form button,
 .saved-build-actions button {
-    padding: 9px 18px;
-    border: none;
-    border-radius: 6px;
-    background-color: #0e9594;
-    color: white;
     cursor: pointer;
     font-size: 14px;
-}
-
-.saved-build-form button:hover,
-.saved-build-actions button:hover {
-    background-color: #127475;
-}
-
-.saved-build-form .danger-button,
-.saved-build-actions .danger-button {
-    background-color: #a94442;
-}
-
-
-.saved-build-form .danger-button:hover,
-.saved-build-actions .danger-button:hover {
-    background-color: #c62828;
 }
 
 /* Empty build message */
@@ -202,7 +184,7 @@ body,
     border-radius: 8px;
 }
 
-/* Calculated Cost Saved-Build Card formatting*/
+/* Calculated Cost Saved-Build Card formatting */
 .calculated-cost {
     margin-top: 1rem;
     padding-top: 0.75rem;

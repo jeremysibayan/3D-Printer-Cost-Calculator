@@ -151,7 +151,7 @@ function SavedBuildCard({
           Edit
         </Button>
 
-        <Button onClick={() => onDelete(build.id)}>
+        <Button  variant="destructive" onClick={() => onDelete(build.id)}>
           Delete
         </Button>
       </div>
