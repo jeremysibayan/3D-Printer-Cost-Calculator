@@ -1,8 +1,6 @@
 "use client";
 
-// import React from "react";
 import { Button } from "./ui/button";
-// import { useNavigate } from "";
 import { useRouter } from "next/navigation";
 
 
