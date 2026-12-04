@@ -50,14 +50,8 @@
     color: #d1d5db;
 }
 
-.listing-details-content button {
+.listing-request-button {
     margin-top: 20px;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 6px;
-    background-color: #0e9594;
-    color: white;
-    cursor: pointer;
 }
 
 @media (max-width: 700px) {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { getCertainShoplist } from "../../api/shopApi";
 import "./ShopListingPage.css";
+import { Button } from "../ui/button";
 
 function ShopListingPage() {
     const { listingId } = useParams();
@@ -87,9 +88,12 @@ function ShopListingPage() {
                         ${listing.base_price}
                     </p>
 
-                    <button type="button">
+                    <Button
+                        type="button"
+                        variant="default"
+                    >
                         Request Quote
-                    </button>
+                    </Button>
                 </div>
             </section>
         </main>
