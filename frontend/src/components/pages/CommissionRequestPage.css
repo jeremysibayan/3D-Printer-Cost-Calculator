@@ -63,17 +63,6 @@
   min-width: 160px;
 }
 
-.queue-success-primary {
-  background-color: #0e9594 !important;
-  color: #ffffff !important;
-}
-
-.queue-success-secondary {
-  background-color: #20282e !important;
-  border-color: #61c4c5 !important;
-  color: #61c4c5 !important;
-}
-
 .request-card h2 {
   margin-top: 0;
   color: #61c4c5;
@@ -121,33 +110,9 @@
   font-weight: bold;
 }
 
-.quote-form input,
-.quote-form textarea {
-  padding: 10px;
-  border: 1px solid #3b474f;
-  border-radius: 5px;
-  background-color: #20282e;
-  color: #ffffff;
-  font: inherit;
-}
-
-.quote-form button,
-.request-actions button {
-  padding: 10px 14px;
-  border: none;
-  border-radius: 5px;
-  background-color: #0e9594;
-  color: #ffffff;
-  cursor: pointer;
-}
-
 .request-actions {
   display: flex;
   gap: 12px;
-}
-
-.request-actions button:last-child {
-  background-color: #a94442;
 }
 
 @media (max-width: 600px) {

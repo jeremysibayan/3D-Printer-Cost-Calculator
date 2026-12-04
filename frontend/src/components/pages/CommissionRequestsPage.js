@@ -392,13 +392,17 @@ function CommissionRequestsPage() {
                       />
                     </label>
 
-                    <button type="submit">
+                    <Button 
+                      type="submit"
+                      variant="default"
+                      >
                       Submit Quote
-                    </button>
+                    </Button>
 
                     {request.status === "submitted" && (
-                      <button
+                      <Button
                         type="button"
+                        variant="orange_button"
                         onClick={() =>
                           handleVendorDecline(
                             request.id
@@ -406,7 +410,7 @@ function CommissionRequestsPage() {
                         }
                       >
                         Decline Request
-                      </button>
+                      </Button>
                     )}
                   </form>
                 )}
@@ -415,8 +419,9 @@ function CommissionRequestsPage() {
                   <div className="request-actions">
                     {request.status === "quoted" && (
                       <>
-                        <button
+                        <Button
                           type="button"
+                          variant="default"
                           onClick={() =>
                             handleDecision(
                               request.id,
@@ -425,10 +430,11 @@ function CommissionRequestsPage() {
                           }
                         >
                           Accept Quote
-                        </button>
+                        </Button>
 
-                        <button
+                        <Button
                           type="button"
+                          variant="delete_button"
                           onClick={() => {
                             const confirmed =
                               window.confirm(
@@ -444,12 +450,13 @@ function CommissionRequestsPage() {
                           }}
                         >
                           Reject Quote
-                        </button>
+                        </Button>
                       </>
                     )}
 
-                    <button
+                    <Button
                       type="button"
+                      variant="default"
                       onClick={() => {
                         const negotiationMessage =
                           window.prompt(
@@ -468,7 +475,7 @@ function CommissionRequestsPage() {
                       }}
                     >
                       Request Negotiation
-                    </button>
+                    </Button>
                   </div>
                 )}
               </article>
