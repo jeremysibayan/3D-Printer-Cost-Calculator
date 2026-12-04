@@ -1,8 +1,6 @@
 "use client";
-
 import { Button } from "./ui/button";
 import { useRouter } from "next/navigation";
-
 
 function ProductCard({
     item,
@@ -107,14 +105,14 @@ function ProductCard({
                         typeof onDelete === "function" && (
                             <Button
                                 type="button"
-                                variant="outline"
-                                className="flex-1 delete-button"
+                                variant="delete_button" 
+                                className="flex-1"
                                 onClick={() =>
                                     onDelete(item.id)
                                 }
-                            >
+                                >
                                 Delete
-                            </Button>
+                                </Button>
                         )}
                 </div>
             </div>

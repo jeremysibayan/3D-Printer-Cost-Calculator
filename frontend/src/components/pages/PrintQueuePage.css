@@ -278,14 +278,6 @@ body,
   min-width: 120px;
 }
 
-.queue-delete-button {
-  background-color: #a94442 !important;
-}
-
-.queue-delete-button:hover {
-  background-color: #c62828 !important;
-}
-
 .empty-queue {
   width: 100%;
   padding: 34px 24px;

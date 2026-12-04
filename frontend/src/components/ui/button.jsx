@@ -13,7 +13,7 @@ export function Button({
     outline:
       "border border-teal-400 text-teal-300 hover:bg-teal-600 hover:text-white",
 
-    destructive:
+    delete_button:
       "bg-red-600 text-white hover:bg-red-700",
   };
 

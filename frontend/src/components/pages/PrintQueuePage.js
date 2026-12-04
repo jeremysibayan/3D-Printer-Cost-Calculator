@@ -494,9 +494,9 @@ function PrintQueuePage() {
                                                         : "Save Changes"}
                                                 </Button>
 
-                                                <Button
+                                               <Button
                                                     type="button"
-                                                    className="queue-delete-button"
+                                                    variant="delete_button"
                                                     disabled={
                                                         saving ===
                                                         item.id
