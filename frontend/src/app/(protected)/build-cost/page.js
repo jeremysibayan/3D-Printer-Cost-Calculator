@@ -6,7 +6,7 @@ import CostBuildPage from "../../../components/pages/CostBuildPage";
 export default function Page() {
     return (
         <ProtectedRoute allowedRoles={["vendor"]}>
-            <CostBuildPage />;
+            <CostBuildPage />
         </ProtectedRoute>
     );
 }

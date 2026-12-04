@@ -53,7 +53,7 @@ function Login() {
 
   return (
     <main className="login-page">
-      <img src={logo} alt="Login logo" />
+      <img src={logo.src} alt="Login logo" />
         
       <h1>Log In</h1>
 

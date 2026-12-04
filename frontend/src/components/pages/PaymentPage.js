@@ -1,37 +1,37 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 // import { useLocation, useNavigate } from "";
 import { useParams, useRouter } from "next/navigation";
 // CREATE getCommissionRequest FUNCTION IN src/api/shopApi.js
-// import { getCommissionRequest } from "../api/shopApi";
+import { getCommissionRequest } from "../../api/shopApi";
 
 function PaymentPage() {
   const router = useRouter();
-  // const { requestId } = useParams();
+  const { requestId } = useParams();
 
   const [request, setRequest] = useState(null);
   const [error, setError] = useState("");
 
-  // useEffect(() => {
-  //   if (!requestId) {
-  //     return;
-  //   }
+   useEffect(() => {
+     if (!requestId) {
+       return;
+     }
 
-  //   async function loadRequest() {
-  //     try {
-  //       const data = await getCommissionRequest(requestId);
-  //       setRequest(data);
-  //     } catch (requestError) {
-  //       setError(
-  //         requestError.response?.data?.detail ||
-  //           "Unable to load payment request."
-  //       );
-  //     }
-  //   }
+     async function loadRequest() {
+       try {
+         const data = await getCommissionRequest(requestId);
+         setRequest(data);
+       } catch (requestError) {
+         setError(
+           requestError.response?.data?.detail ||
+             "Unable to load payment request."
+         );
+       }
+     }
 
-  //   loadRequest();
-  // }, [requestId]);
+     loadRequest();
+  }, [requestId]);
 
   return (
     <main className="payment-page">

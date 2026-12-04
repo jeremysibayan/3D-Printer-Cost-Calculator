@@ -41,8 +41,8 @@ export const customerRequestProduct = async (listingId, requestData) => {
   return response.data;
 };
 
-export const getCommissionRequests = async () => {
-  const response = await api.get("/api/commission-requests", authConfig());
+export const getCommissionRequest = async (requestId) => {
+  const response = await api.get(`/api/commission-requests/${requestId}`, authConfig());
   return response.data;
 };
 

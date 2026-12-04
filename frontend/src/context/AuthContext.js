@@ -20,11 +20,10 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-  const storedToken =
-    window.localStorage.getItem("token");
-
+useEffect(() => {
+  const storedToken = window.localStorage.getItem("token");
   setToken(storedToken);
+  if (!storedToken) setLoading(false);
 }, []);
 
   // Restore the user's session when the application starts

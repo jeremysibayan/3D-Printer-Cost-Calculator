@@ -13,7 +13,7 @@ function NavigationDock() {
   return (
     <nav className="navigation-dock">
       <div className="dock-logo">
-        <img src={logo} alt="PrintCost logo" />
+        <img src={logo.src} alt="PrintCost logo" />
       </div>
 
       <div className="dock-links">
