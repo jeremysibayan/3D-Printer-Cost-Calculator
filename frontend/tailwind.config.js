@@ -15,4 +15,5 @@ module.exports = {
     },
   },
   plugins: [],
+  //plugins: [require("tailwindcss-animate")] if ui components use animate classes
 };

@@ -6,7 +6,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 
-import ShopPage from "./ShopPage";
+import ShopPage from "../pages/ShopPage";
 import { useAuth } from "../context/AuthContext";
 import {
   getAllShopList,

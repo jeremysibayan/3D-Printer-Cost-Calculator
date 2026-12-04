@@ -1,22 +1,23 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+"use client";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 import {
   decideCommissionRequest,
   declineCommissionRequest,
   getCommissionRequests,
   submitCommissionQuote,
-} from "../api/shopApi";
+} from "../../api/shopApi";
 
-import { addRequestToQueue } from "../api/printQueueApi";
+import { addRequestToQueue } from "../../api/printQueueApi";
 
-import { Button } from "../components/ui/button";
-import { useAuth } from "../context/AuthContext";
-import "./CommissionRequestPage.css";
+import { Button } from "../ui/button";
+import { useAuth } from "../../context/AuthContext";
+// import "/CommissionRequestPage.css";
 
 function CommissionRequestsPage() {
   const { user } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
   const isVendor = user?.role === "vendor";
 
   const [requests, setRequests] = useState([]);
@@ -154,15 +155,21 @@ function CommissionRequestsPage() {
       setError("");
       setMessage("");
 
-      const updatedRequest = await decideCommissionRequest(
+      // const updatedRequest = await decideCommissionRequest(
+      //   requestId,
+      //   action,
+      //   clientMessage
+      // );
+
+      await decideCommissionRequest(
         requestId,
         action,
         clientMessage
       );
 
       if (action === "accepted") {
-        navigate(`/payment/${requestId}`, {
-          state: { request: updatedRequest },
+        router.push(`/payment/${requestId}`, {
+          // state: { request: updatedRequest },
         });
         return;
       }
@@ -204,7 +211,7 @@ function CommissionRequestsPage() {
             <Button
               type="button"
               className="queue-success-primary"
-              onClick={() => navigate("/print-queue")}
+              onClick={() => router.push("/print-queue")}
             >
               View Print Queue
             </Button>

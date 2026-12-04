@@ -1,10 +1,9 @@
 //Responsible for connecting frontend to backend for the shop
 import api from "./api";
+import { getAuthHeaders } from "./authHeaders";
 
 const authConfig = () => ({
-  headers: {
-    Authorization: `Bearer ${localStorage.getItem("token")}`,
-  },
+  headers: getAuthHeaders(),
 });
 
 //Grab the list of products and commissions 
@@ -39,6 +38,11 @@ export const deleteCertainShoplist = async (productId) => {
 
 export const customerRequestProduct = async (listingId, requestData) => {
   const response = await api.post("/api/commission-requests", {listing_id: listingId, ...requestData,}, authConfig());
+  return response.data;
+};
+
+export const getCommissionRequest = async (requestId) => {
+  const response = await api.get(`/api/commission-requests/${requestId}`, authConfig());
   return response.data;
 };
 

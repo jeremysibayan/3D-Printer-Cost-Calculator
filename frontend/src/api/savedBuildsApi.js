@@ -1,10 +1,9 @@
 //Responsilble for connecting frontend to backend for saved builds
 import api from "./api";
+import { getAuthHeaders } from "./authHeaders";
 
 const authConfig = () => ({
-  headers: {
-    Authorization: `Bearer ${localStorage.getItem("token")}`,
-  },
+  headers: getAuthHeaders(),
 });
 
 //Grab the list of saved builds from the backend

@@ -1,16 +1,18 @@
+"use client";
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import "./LoginPage.css";
-import logo from "../assets/loginLogo.png";
-import { Button } from "../components/ui/button";
-import { Input } from "../components/ui/input";
-import { Label } from "../components/ui/label";
+import logo from "../../assets/loginLogo.png";
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
 
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../../context/AuthContext";
 
 function Login() {
   const { login } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const [formData, setFormData] = useState({
     username_or_email: "",
@@ -36,7 +38,7 @@ function Login() {
 
     try {
       await login(formData);
-      navigate("/build-cost");
+      router.push("/build-cost");
     } catch (error) {
       setError(
         error.response?.data?.detail ||
@@ -49,7 +51,7 @@ function Login() {
 
   return (
     <main className="login-page">
-      <img src={logo} alt="Login logo" />
+      <img src={logo.src} alt="Login logo" />
         
       <h1>Log In</h1>
 
@@ -91,7 +93,7 @@ function Login() {
 
       <p>
         Do not have an account?{" "}
-        <Link to="/register">Register here</Link>
+        <Link href="/register">Register here</Link>
       </p>
     </main>
   );

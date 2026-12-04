@@ -1,3 +1,5 @@
+"use client";
+
 import React, {
   createContext,
   useContext,
@@ -14,17 +16,20 @@ import {
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(
-    localStorage.getItem("token")
-  );
+  const [token, setToken] = useState(null);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+
+useEffect(() => {
+  const storedToken = window.localStorage.getItem("token");
+  setToken(storedToken);
+  if (!storedToken) setLoading(false);
+}, []);
 
   // Restore the user's session when the application starts
   useEffect(() => {
     const loadCurrentUser = async () => {
       if (!token) {
-        setLoading(false);
         return;
       }
 
@@ -32,7 +37,7 @@ export function AuthProvider({ children }) {
         const userData = await getCurrentUserInfo();
         setUser(userData);
       } catch (error) {
-        localStorage.removeItem("token");
+        window.localStorage.removeItem("token");
         setToken(null);
         setUser(null);
       } finally {
@@ -47,7 +52,7 @@ export function AuthProvider({ children }) {
   const login = async (loginData) => {
     const responseData = await loginUser(loginData);
 
-    localStorage.setItem(
+    window.localStorage.setItem(
       "token",
       responseData.access_token
     );
@@ -64,7 +69,7 @@ export function AuthProvider({ children }) {
 
   // Remove the saved token and current user
   const logout = () => {
-    localStorage.removeItem("token");
+    window.localStorage.removeItem("token");
     setToken(null);
     setUser(null);
   };

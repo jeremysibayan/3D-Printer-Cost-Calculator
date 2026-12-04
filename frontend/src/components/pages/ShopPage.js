@@ -1,18 +1,20 @@
+"use client";
+
 import React, { useEffect, useState } from "react";
 import {
     customerRequestProduct,
     getAllShopList,
     vendorCreateProduct,
     deleteCertainShoplist,
-} from "../api/shopApi";
+} from "../../api/shopApi";
 
-import ShopFilters from "../components/ShopFilters";
-import ProductCard from "../components/ProductCard";
-import CommissionModal from "../components/CommissionModal";
-import { useAuth } from "../context/AuthContext";
-import { Button } from "../components/ui/button";
-import { Input } from "../components/ui/input";
-import { Label } from "../components/ui/label";
+import ShopFilters from "../ShopFilters";
+import ProductCard from "../ProductCard";
+import CommissionModal from "../CommissionModal";
+import { useAuth } from "../../context/AuthContext";
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
 
 import "./ShopPage.css";
 

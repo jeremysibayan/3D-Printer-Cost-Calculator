@@ -1,3 +1,4 @@
+"use client";
 //responsible for requesting user data and displaying it
 import React, { useEffect, useState } from 'react';
 import api from '../api/api';
@@ -10,7 +11,7 @@ const UserProfile = () => {
     useEffect(() => {
         const fetchUser = async () => {
             //Retrieve saved login token from browser
-            const token = localStorage.getItem('token');
+            const token = window.localStorage.getItem('token');
             //Send get response to the backend
             const response = await api.get('/users/me', {
                 headers: { Authorization: `Bearer ${token}` },

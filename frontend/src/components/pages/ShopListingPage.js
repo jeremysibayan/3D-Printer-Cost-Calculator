@@ -1,6 +1,8 @@
+"use client";
 import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { getCertainShoplist } from "../api/shopApi";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { getCertainShoplist } from "../../api/shopApi";
 import "./ShopListingPage.css";
 
 function ShopListingPage() {
@@ -41,7 +43,7 @@ function ShopListingPage() {
         return (
             <main className="listing-page">
                 <p>{error || "Listing not found."}</p>
-                <Link to="/shop">Back to Shop</Link>
+                <Link href="/shop">Back to Shop</Link>
             </main>
         );
     }
@@ -49,7 +51,7 @@ function ShopListingPage() {
     return (
         <main className="listing-page">
             <Link
-                to="/shop"
+                href="/shop"
                 className="back-to-shop"
             >
                 ← Back to Shop
