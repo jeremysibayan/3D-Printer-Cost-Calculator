@@ -1,9 +1,6 @@
 "use client";
-
 import React, { useEffect, useState } from "react";
-// import { useLocation, useNavigate } from "";
 import { useParams, useRouter } from "next/navigation";
-// CREATE getCommissionRequest FUNCTION IN src/api/shopApi.js
 import { getCommissionRequest } from "../../api/shopApi";
 
 function PaymentPage() {

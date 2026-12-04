@@ -1,9 +1,7 @@
 "use client";
-
 import React, { useEffect, useState } from "react";
 import { getCurrentUserInfo, updateCurrentUserInfo, } from "../../api/userApi";
 import "./Profile.css";
-// import { useNavigate } from "";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../../context/AuthContext";
 import { Button } from "../ui/button";

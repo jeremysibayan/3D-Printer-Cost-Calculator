@@ -1,9 +1,6 @@
 "use client";
-
 import React, { useState } from "react";
 import "./CostBuildPage.css";
-
-// import { useLocation, useNavigate } from "";
 import { useRouter } from "next/navigation";
 
 /* Import this function which sends data to the backend */
