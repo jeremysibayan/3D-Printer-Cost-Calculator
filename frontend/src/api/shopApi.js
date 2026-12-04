@@ -46,6 +46,11 @@ export const getCommissionRequest = async (requestId) => {
   return response.data;
 };
 
+export const getCommissionRequests = async () => {
+  const response = await api.get("/api/commission-requests", authConfig());
+  return response.data;
+};
+
 export const submitCommissionQuote = async (requestId, quoteData) => {
   const response = await api.put(`/api/commission-requests/${requestId}/quote`, quoteData, authConfig());
   return response.data;
