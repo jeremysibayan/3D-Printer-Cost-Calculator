@@ -30,7 +30,6 @@ useEffect(() => {
   useEffect(() => {
     const loadCurrentUser = async () => {
       if (!token) {
-        setLoading(false);
         return;
       }
 

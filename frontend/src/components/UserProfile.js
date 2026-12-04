@@ -1,3 +1,4 @@
+"use client";
 //responsible for requesting user data and displaying it
 import React, { useEffect, useState } from 'react';
 import api from '../api/api';

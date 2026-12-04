@@ -11,3 +11,5 @@ backend/.pytest_cache
 .gitignore
 **/*.db
 **/*.sqlite3
+node_modules
+.next
