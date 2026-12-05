@@ -67,6 +67,11 @@
   font-size: 17px;
 }
 
+.dock-links a.active {
+  color: #f5dfbb;
+  font-weight: 700;
+}
+
 .account-button {
   display: flex;
   align-items: center;
