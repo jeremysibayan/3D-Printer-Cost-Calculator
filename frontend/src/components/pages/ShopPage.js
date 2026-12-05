@@ -98,6 +98,8 @@ function ShopPage() {
         myOwnListings: false,
     });
 
+    const [searchTerm, setSearchTerm] = useState("");
+
     useEffect(() => {
         loadListings();
     }, []);
@@ -225,36 +227,55 @@ function ShopPage() {
     }
 
     const filteredListings = listings.filter((item) => {
-        const itemPrice = Number(
-            item.base_price ?? item.price ?? 0
-        );
+    const normalizedSearch = searchTerm.trim().toLowerCase();
 
-        const itemMaterial =
-            item.material_type ?? item.material;
+    const searchableText = [
+        item.title,
+        item.description,
+        item.material_type,
+        item.material,
+        item.category,
+        item.vendor_username,
+        item.vendor_name,
+    ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
 
-        const matchesBudget =
-            itemPrice <= filters.budget;
+    const matchesSearch =
+        !normalizedSearch ||
+        searchableText.includes(normalizedSearch);
 
-        const matchesMaterial =
-            filters.materials.length === 0 ||
-            filters.materials.includes(itemMaterial);
+    const itemPrice = Number(
+        item.base_price ?? item.price ?? 0
+    );
 
-        const matchesCategory =
-            !filters.category ||
-            item.category === filters.category;
+    const itemMaterial =
+        item.material_type ?? item.material;
 
-        const matchesOwner =
-            !filters.showOnlyMine ||
-            String(item.vendor_id) ===
-                String(user?.id);
+    const matchesBudget =
+        itemPrice <= filters.budget;
 
-        return (
-            matchesBudget &&
-            matchesMaterial &&
-            matchesCategory &&
-            matchesOwner
-        );
-    });
+    const matchesMaterial =
+        filters.materials.length === 0 ||
+        filters.materials.includes(itemMaterial);
+
+    const matchesCategory =
+        !filters.category ||
+        item.category === filters.category;
+
+    const matchesOwner =
+        !filters.myOwnListings ||
+        String(item.vendor_id) === String(user?.id);
+
+    return (
+        matchesSearch &&
+        matchesBudget &&
+        matchesMaterial &&
+        matchesCategory &&
+        matchesOwner
+    );
+});
 
     if (loading) {
         return (
@@ -520,6 +541,21 @@ function ShopPage() {
                 </aside>
 
                 <section className="shop-results">
+                    <div className="shop-search">
+                        <Label htmlFor="shop-search-input">
+                            Search Listings
+                        </Label>
+
+                        <Input
+                            id="shop-search-input"
+                            type="search"
+                            placeholder="Search by title, material, category, or seller..."
+                            value={searchTerm}
+                            onChange={(event) =>
+                                setSearchTerm(event.target.value)
+                            }
+                        />
+                    </div>
                     <h2>
                         Available Listings (
                         {filteredListings.length})

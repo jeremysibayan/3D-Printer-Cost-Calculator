@@ -511,3 +511,28 @@ body,
         grid-template-columns: 1fr;
     }
 }
+
+.shop-search {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 20px;
+}
+
+.shop-search label {
+  color: #61c4c5;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.shop-search input {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #41505d;
+  color: white;
+  border: 1px solid #3b474f;
+}
+
+.shop-search input::placeholder {
+  color: #b9c5c8;
+}
