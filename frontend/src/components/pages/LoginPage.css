@@ -1,3 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+* {
+  font-family: "Space Grotesk", sans-serif;
+}
+
 /* Make sure site fills entire screen */
 html,
 body,
@@ -14,7 +19,6 @@ body,
   justify-content: center;
   align-items: center;
   background-color: #127475;
-  font-family: Arial, sans-serif;
 }
 
 /* Logo picture */

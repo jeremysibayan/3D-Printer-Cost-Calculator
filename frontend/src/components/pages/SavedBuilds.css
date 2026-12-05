@@ -1,9 +1,13 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+* {
+  font-family: "Space Grotesk", sans-serif;
+}
+
 html,
 body,
 #root {
     margin: 0;
     min-height: 100%;
-    font-family: "Inter", Arial, sans-serif;
 }
 
 /* Entire saved-builds page */
