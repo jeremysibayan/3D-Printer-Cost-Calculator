@@ -1,12 +1,13 @@
 "use client";
 
+// Users must be logged in to view the listings
 import ProtectedRoute from "../../../components/ProtectedRoute";
-import ShopPage from "../../../components/pages/ShopPage";
+import ShopListingPage from "../../../components/pages/ShopListingPage";
 
 export default function Page() {
     return (
         <ProtectedRoute>
-            <ShopPage />
+            <ShopListingPage />
         </ProtectedRoute>
     );
 }
