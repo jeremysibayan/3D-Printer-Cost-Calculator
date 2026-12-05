@@ -169,7 +169,6 @@ function PrintQueuePage() {
                 <div className="print-queue-header">
                     <div>
                         <p className="print-queue-eyebrow">
-                            Print Management
                         </p>
 
                         <h1>Print Queue</h1>
