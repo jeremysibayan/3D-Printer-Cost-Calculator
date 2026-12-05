@@ -43,29 +43,29 @@
 /* Customize link buttons */
 .dock-links a,
 .account-button {
-  padding: 8px 4px;
-  /* border: 3px solid #0E9594; */
-  background-color: #075b5b;
+  padding: 8px 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   color: #ffffff;
   text-decoration: none;
   font-size: 16px;
+  font-weight: 400;
   width: 120px;
   height: 20px;
   text-align: center;
   align-items: center;
   border-radius: 8px;
+  transition: color 0.2s ease, font-weight 0.2s ease;
 }
 
 /* Customize link button when cursor is over it */
 .dock-links a:hover,
 .account-button:hover {
-  background-color: #F2542D;
+  color: #f5dfbb;
+  font-weight: 1000;
 }
 
-/* Highlight link for page currently selected */
-.dock-links a.active {
-  color: #ee7a5e;
-}
 
 .account-button {
   border-radius: 50%;
