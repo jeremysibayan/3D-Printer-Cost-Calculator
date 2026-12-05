@@ -9,9 +9,12 @@ import { useAuth } from "../context/AuthContext";
 function NavigationDock() {
   const { user } = useAuth();
   const isVendor = user?.role === "vendor";
+  const isClient = user?.role === "client";
+  const isLoggedIn = isVendor || isClient;
 
   return (
     <nav className="navigation-dock">
+      
       <div className="dock-logo">
         <img src={logo.src} alt="PrintCost logo" />
       </div>
@@ -23,17 +26,23 @@ function NavigationDock() {
           </Link>
         )}
 
-        <Link href="/commission-requests">
-          Requests
-        </Link>
+        {isLoggedIn && (
+          <Link href="/commission-requests">
+            Requests
+          </Link>
+        )}
 
-        <Link href="/shop">
-          Shop
-        </Link>
+        {isLoggedIn && (
+          <Link href="/shop">
+            Shop
+          </Link>
+        )}
 
-        <Link href="/print-queue">
-          Print Queue
-        </Link>
+        {isLoggedIn && (
+          <Link href="/print-queue">
+            Print Queue
+          </Link>
+        )}
 
         {isVendor && (
           <Link href="/saved-builds">
@@ -42,12 +51,23 @@ function NavigationDock() {
         )}
       </div>
 
-      <Link
-        href="/profile"
-        className="account-button"
-      >
-        Account
-      </Link>
+      {isLoggedIn && (
+        <Link
+          href="/profile"
+          className="account-button"
+        >
+          Account
+        </Link>
+      )}
+
+      {!isLoggedIn && (
+        <Link
+          href="/login"
+          className="account-button"
+        >
+          Login
+        </Link>
+      )}
     </nav>
   );
 }

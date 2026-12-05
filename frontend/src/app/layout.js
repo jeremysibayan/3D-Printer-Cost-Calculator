@@ -10,6 +10,7 @@ import "../components/pages/ShopListingPage.css"
 import "../components/pages/ShopPage.css"
 
 import Providers from "./providers";
+import NavShell from "../components/NavShell"; // adjust path if needed
 
 export const metadata = {
     title: "PrintCost",
@@ -17,13 +18,13 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-    return (
-        <html lang="en">
-            <body>
-                <Providers>
-                    {children}
-                </Providers>
-            </body>
-        </html>
-    );
+  return (
+    <html lang="en">
+      <body>
+        <Providers>
+          <NavShell>{children}</NavShell>
+        </Providers>
+      </body>
+    </html>
+  );
 }

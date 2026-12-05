@@ -16,10 +16,6 @@ function AppLayout({ children }) {
 
   return (
     <div>
-      <header>
-        <NavigationDock />
-      </header>
-
       <main>{children}</main>
     </div>
   );
