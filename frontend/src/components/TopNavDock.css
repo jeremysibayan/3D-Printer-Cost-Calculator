@@ -25,7 +25,17 @@
   height: 45px;
 }
 
+.dock-logo span {
+  font-family: "Inter", sans-serif;
+  font-weight: bold;
+  color: #FFFFFF;
+  font-size: 20px;
+}
+
 .dock-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   gap: 8px;
 }
