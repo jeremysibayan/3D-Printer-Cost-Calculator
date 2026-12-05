@@ -44,12 +44,14 @@ function NavigationDock() {
           </Link>
         )}
       </div>
-
+    {/*Account button*/}
       <Link
-        href="/profile"
+        href="/account"
         className="account-button"
+        aria-label="Open account page"
+        title={user?.username || "Account"}
       >
-        Account
+        {user?.username?.charAt(0).toUpperCase() || "?"}
       </Link>
     </nav>
   );

@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
 /* Customize the dock itself */
 .navigation-dock {
   display: flex;
@@ -26,8 +28,7 @@
 }
 
 .dock-logo span {
-  font-family: "Inter", sans-serif;
-  font-weight: bold;
+  font-family: "Space Grotesk", sans-serif;  font-weight: bold;
   color: #FFFFFF;
   font-size: 20px;
 }
@@ -41,8 +42,7 @@
 }
 
 /* Customize link buttons */
-.dock-links a,
-.account-button {
+.dock-links a {
   padding: 8px 0;
   background: transparent;
   border: none;
@@ -51,7 +51,7 @@
   text-decoration: none;
   font-size: 16px;
   font-weight: 400;
-  width: 120px;
+  font-family: "Space Grotesk", sans-serif;  width: 120px;
   height: 20px;
   text-align: center;
   align-items: center;
@@ -64,19 +64,30 @@
 .account-button:hover {
   color: #f5dfbb;
   font-weight: 1000;
+  font-size: 17px;
 }
 
-
 .account-button {
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 50px;
+  width: 40px;
+  height: 40px;
   padding: 0;
+  border: none;
   border-radius: 50%;
-  font-size: 10px;
+  background-color: #F2542D;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.account-button:hover {
+ background-color: #9f381f;
+ font-weight: 1000;
 }
 
 @media (max-width: 768px) {
