@@ -1,16 +1,25 @@
 .commission-requests-page {
+  width: 100%;
+  max-width: none;
   min-height: 100vh;
-  padding: 40px 24px;
+  margin: 0;
+  padding: 32px;
+  box-sizing: border-box;
   background-color: #1b2025;
   color: #ffffff;
 }
 
 .commission-requests-page h1 {
+  margin: 0 0 8px;
   color: #61c4c5;
+  font-size: 32px;
 }
 
 .commission-requests-page > p {
+  margin: 0 0 28px;
   color: #f5dfbb;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 .request-error {
@@ -26,41 +35,18 @@
 .request-list {
   display: grid;
   gap: 18px;
-  max-width: 900px;
+  width: 100%;
+  max-width: none;
 }
 
 .request-card,
 .request-empty {
+  width: 100%;
   padding: 24px;
+  box-sizing: border-box;
   background-color: #293139;
   border: 1px solid #343e46;
   border-radius: 10px;
-}
-
-.queue-success-card {
-  max-width: 700px;
-  margin: 40px auto 0;
-  text-align: center;
-}
-
-.queue-success-card h1 {
-  margin: 0 0 12px;
-  font-size: 32px;
-}
-
-.queue-success-card p {
-  margin: 0 0 26px;
-}
-
-.queue-success-actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.queue-success-actions button {
-  min-width: 160px;
 }
 
 .request-card h2 {
@@ -100,6 +86,7 @@
 .quote-form {
   display: grid;
   gap: 14px;
+  width: 100%;
   max-width: 500px;
 }
 
@@ -113,6 +100,35 @@
 .request-actions {
   display: flex;
   gap: 12px;
+  flex-wrap: wrap;
+}
+
+.queue-success-card {
+  width: 100%;
+  max-width: 700px;
+  margin: 40px auto 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.queue-success-card h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+}
+
+.queue-success-card p {
+  margin: 0 0 26px;
+}
+
+.queue-success-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.queue-success-actions button {
+  min-width: 160px;
 }
 
 @media (max-width: 600px) {
