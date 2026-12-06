@@ -14,6 +14,7 @@ import {
 
 import SavedBuildForm from "../saved-builds/SavedBuildForm";
 import SavedBuildList from "../saved-builds/SavedBuildList";
+import { toast } from "sonner";
 
 import "./SavedBuilds.css";
 
@@ -143,9 +144,11 @@ function SavedBuildsPage() {
             const loadedBuild = await loadSavedBuild(id);
 
             sessionStorage.setItem(
-                "savedBuildToLoad",
-                JSON.stringify(loadedBuild)
+            "savedBuildToLoad",
+            JSON.stringify(loadedBuild)
             );
+
+            toast.success("Build loaded successfully");
 
             router.push("/build-cost");
         } catch (requestError) {

@@ -8,6 +8,7 @@ import "../components/pages/RegisterPage.css"
 import "../components/pages/SavedBuilds.css"
 import "../components/pages/ShopListingPage.css"
 import "../components/pages/ShopPage.css"
+import { Toaster } from "../components/ui/sonner";  
 
 import Providers from "./providers";
 import NavShell from "../components/NavShell"; // adjust path if needed
@@ -20,10 +21,17 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>
+     <body>
         <Providers>
           <NavShell>{children}</NavShell>
-        </Providers>
+         <Toaster
+            toastOptions={{
+              classNames: {
+                success: "build-toast-success",
+              },
+            }}
+          />
+        </Providers>  
       </body>
     </html>
   );
