@@ -7,65 +7,86 @@ import logo from "../assets/loginLogo.png";
 import { useAuth } from "../context/AuthContext";
 
 function NavigationDock() {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const isVendor = user?.role === "vendor";
   const pathname = usePathname();
 
   return (
     <nav className="navigation-dock">
-      <div className="dock-logo">
+      <Link
+        href="/shop"
+        className="dock-logo"
+        aria-label="Go to shop"
+      >
         <img src={logo.src} alt="PrintCost logo" />
-        <span> 
-          PrintCost
-        </span>
-      </div>
+        <span>PrintCost</span>
+      </Link>
 
       <div className="dock-links">
-        {isVendor && (
-          <Link href="/build-cost"
-            className={pathname === "/build-cost" ? "active" : ""}
-            >
-            Calculate
-          </Link>
-        )}
-
-        <Link href="/commission-requests"
-          className={pathname === "/commission-requests" ? "active" : ""}
-          >
-          Requests
-        </Link>
-
-        <Link href="/shop"
+        <Link
+          href="/shop"
           className={pathname === "/shop" ? "active" : ""}
-          > 
+        >
           Shop
         </Link>
 
-        <Link href="/print-queue"
-          className={pathname === "/print-queue" ? "active" : ""}
-          >
-          Print Queue
-        </Link>
+        {user && isVendor && (
+          <>
+            <Link href="/build-cost"
+              className={pathname === "/build-cost" ? "active" : ""}
+              >
+              Calculate
+            </Link>
 
-        {isVendor && (
-          <Link href="/saved-builds"
-            className={pathname === "/saved-builds" ? "active" : ""}
+            <Link
+              href="/saved-builds"
+              className={pathname === "/saved-builds" ? "active" : ""}
             >
-            Saved Builds
-          </Link>
+              Saved Builds
+            </Link>
+          </>
+        )}
+
+        {user && (
+          <>
+            <Link href="/commission-requests"
+              className={pathname === "/commission-requests" ? "active" : ""}
+            >
+              Requests
+            </Link>
+
+            <Link
+              href="/print-queue"
+              className={pathname === "/print-queue" ? "active" : ""}
+            >
+              Print Queue
+            </Link>
+          </>
         )}
       </div>
-    {/*Account button*/}
-      <Link
-        href="/account"
-        className="account-button"
-        aria-label="Open account page"
-        title={user?.username || "Account"}
-      >
-        {user?.username?.charAt(0).toUpperCase() || "?"}
-      </Link>
+
+      {!loading && user && (
+        <Link
+          href="/account"
+          className="account-button"
+          aria-label="Open account page"
+          title={user?.username || "Account"}
+        >
+          {user?.username?.charAt(0).toUpperCase() || "?"}
+        </Link>
+      )}
+
+      {!loading && !user && (
+        <Link
+          href="/login"
+          className="login-button"
+        >
+          Login
+        </Link>
+      )}
     </nav>
   );
 }
+        
 
 export default NavigationDock;
