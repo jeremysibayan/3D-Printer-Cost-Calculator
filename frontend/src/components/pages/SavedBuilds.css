@@ -208,6 +208,17 @@ body,
     font-weight: 700;
 }
 
+.saved-build-success {
+  margin: 0;
+  padding: 14px 24px;
+  background-color: #ff5b32;
+  border-bottom: 1px solid #343e46;
+  border-left: 20px solid #ee390c;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
 /* Mobile layout */
 @media (max-width: 768px) {
     .saved-build-card {
