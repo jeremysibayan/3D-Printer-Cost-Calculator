@@ -30,6 +30,8 @@ class MaterialType(str, PyEnum):
 	ABS = "ABS"
 	TPU = "TPU"
 	RESIN = "Resin"
+	Nylon = "Nylon"
+	CarbonFiber = "Carbon Fiber"
 
 
 class Material(Base):
@@ -38,9 +40,7 @@ class Material(Base):
 	id = Column(Integer, primary_key=True, index=True, autoincrement=True)
 	vendor_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
 	material_type = Column(enum_column(MaterialType, "material_type"), nullable=False)
-	color = Column(String(50), nullable=False)
 	cost_per_gram_or_ml = Column(Float, nullable=False)
-	density = Column(Float, nullable=False)
 
 	vendor = relationship("User", back_populates="materials")
 	jobs = relationship("Job", back_populates="material")
