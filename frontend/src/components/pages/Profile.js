@@ -99,7 +99,6 @@ function Profile() {
         </div>
 
         <div>
-          <p className="profile-eyebrow">Account Settings</p>
           <h1>My Profile</h1>
           <p>Manage your account information.</p>
         </div>
@@ -147,17 +146,30 @@ function Profile() {
           />
         </div>
 
-        <Button className="profile-button" type="submit" disabled={saving}>
-          {saving ? "Saving..." : "Save Changes"}
-        </Button>
+                <div className="profile-actions">
+          <Button
+            variant="default"
+            type="submit"
+            disabled={saving}
+          >
+            <span className="button-icon" aria-hidden="true">
+              ✓
+            </span>
+            {saving ? "Saving..." : "Save Changes"}
+          </Button>
+
+          <Button
+            type="button"
+            variant="delete_button"
+            onClick={handleLogout}
+          >
+            <span className="button-icon" aria-hidden="true">
+              ⎋
+            </span>
+            Log Out
+          </Button>
+        </div>
       </form>
-      <Button
-        type="button"
-        className="profile-logout-button"
-        onClick={handleLogout}
-      >
-        Log Out
-      </Button>
     </div>
   </section>
   );
