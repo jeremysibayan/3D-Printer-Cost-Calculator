@@ -1,0 +1,65 @@
+.login-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.login-modal {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  padding: 32px;
+  border: 1px solid #3b474f;
+  border-radius: 12px;
+  background-color: #293139;
+  color: #ffffff;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.login-modal h2 {
+  margin: 0 0 8px;
+  color: #61c4c5;
+}
+
+.login-modal p {
+  color: #f5dfbb;
+}
+
+.login-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.login-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.login-modal-close:hover {
+  color: #61c4c5;
+}
+
+.login-modal-error {
+  color: #ff8a80 !important;
+  font-weight: bold;
+}
+
+.login-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}

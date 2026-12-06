@@ -5,12 +5,18 @@ import { useParams } from "next/navigation";
 import { getCertainShoplist } from "../../api/shopApi";
 import "./ShopListingPage.css";
 import { Button } from "../ui/button";
+import { useAuth } from "../../context/AuthContext";
+import CommissionModal from "../CommissionModal";
+import LoginModal from "../LoginModal";
 
 function ShopListingPage() {
     const { listingId } = useParams();
+    const { user } = useAuth();
 
     const [listing, setListing] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [isCommissionModalOpen, setIsCommissionModalOpen] = useState(false);
+    const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
     const [error, setError] = useState("");
 
     useEffect(() => {
@@ -31,6 +37,20 @@ function ShopListingPage() {
 
         loadListing();
     }, [listingId]);
+
+    function handleRequestQuote() {
+        if (!user) {
+            setIsLoginModalOpen(true);
+            return;
+        }
+
+        setIsCommissionModalOpen(true);
+    }
+
+    function handleLoginSuccess() {
+        setIsLoginModalOpen(false);
+        setIsCommissionModalOpen(true);
+    }
 
     if (loading) {
         return (
@@ -91,11 +111,23 @@ function ShopListingPage() {
                     <Button
                         type="button"
                         variant="default"
+                        onClick={handleRequestQuote}
                     >
                         Request Quote
                     </Button>
                 </div>
             </section>
+            
+            <LoginModal
+                isOpen={isLoginModalOpen}
+                onClose={() => setIsLoginModalOpen(false)}
+                onLoginSuccess={handleLoginSuccess}
+            />
+            <CommissionModal
+                isOpen={isCommissionModalOpen}
+                onClose={() => setIsCommissionModalOpen(false)}
+                selectedItem={listing}
+            />
         </main>
     );
 }

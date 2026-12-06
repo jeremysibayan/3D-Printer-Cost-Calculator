@@ -11,6 +11,7 @@ import {
 import ShopFilters from "../ShopFilters";
 import ProductCard from "../ProductCard";
 import CommissionModal from "../CommissionModal";
+import LoginModal from "../LoginModal";
 import { useAuth } from "../../context/AuthContext";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
@@ -79,6 +80,8 @@ function ShopPage() {
 
     const [isCommissionModalOpen, setIsCommissionModalOpen] =
         useState(false);
+
+    const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
 
     const [showCreateForm, setShowCreateForm] = useState(false);
 
@@ -208,6 +211,17 @@ function ShopPage() {
 
     function handleOpenQuoteModal(item) {
         setSelectedItemForQuote(item);
+
+        if (!user) {
+            setIsLoginModalOpen(true);
+            return;
+        }
+
+        setIsCommissionModalOpen(true);
+    }
+
+    function handleLoginSuccess() {
+        setIsLoginModalOpen(false);
         setIsCommissionModalOpen(true);
     }
 
@@ -514,6 +528,12 @@ function ShopPage() {
                     )}
                 </section>
             </div>
+
+            <LoginModal
+                isOpen={isLoginModalOpen}
+                onClose={() => setIsLoginModalOpen(false)}
+                onSuccess={handleLoginSuccess}
+            />
 
             <CommissionModal
                 isOpen={isCommissionModalOpen}
