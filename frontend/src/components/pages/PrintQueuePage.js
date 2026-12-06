@@ -13,6 +13,7 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import { useAuth } from "../../context/AuthContext";
+import { toast } from "sonner";
 
 function PrintQueuePage() {
     const { user } = useAuth();
@@ -105,9 +106,7 @@ function PrintQueuePage() {
                 )
             );
 
-            setSuccessMessage(
-                "Print queue updated successfully."
-            );
+            toast.success("Print queue updated successfully")
         } catch (err) {
             setError(
                 err.response?.data?.detail ||
@@ -140,9 +139,7 @@ function PrintQueuePage() {
                 )
             );
 
-            setSuccessMessage(
-                "Item removed from the queue."
-            );
+            toast.success("Item removed from the queue")
         } catch (err) {
             setError(
                 err.response?.data?.detail ||

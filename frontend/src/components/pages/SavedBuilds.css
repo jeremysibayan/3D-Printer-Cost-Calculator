@@ -219,12 +219,6 @@ body,
   font-weight: bold;
 }
 
-.build-toast-success {
-  background-color: #ff5b32 !important;
-  border: 1px solid #ff5b32 !important;
-  color: #ffffff !important;
-}
-
 /* Mobile layout */
 @media (max-width: 768px) {
     .saved-build-card {

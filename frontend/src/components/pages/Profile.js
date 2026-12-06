@@ -7,6 +7,7 @@ import { useAuth } from "../../context/AuthContext";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
+import { toast } from "sonner";
 
 const EMPTY_ADDRESS = {
   street: "",
@@ -122,7 +123,7 @@ function Profile() {
 
       setProfile(updatedUser);
       syncFormState(updatedUser);
-      setMessage("Profile updated successfully.");
+      toast.success("Profile updated successfully");
     } catch (err) {
       setError(
         err.response?.data?.detail || "Unable to update profile."

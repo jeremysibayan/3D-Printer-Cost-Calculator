@@ -24,13 +24,7 @@ export default function RootLayout({ children }) {
      <body>
         <Providers>
           <NavShell>{children}</NavShell>
-         <Toaster
-            toastOptions={{
-              classNames: {
-                success: "build-toast-success",
-              },
-            }}
-          />
+         <Toaster/>
         </Providers>  
       </body>
     </html>

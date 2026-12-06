@@ -151,6 +151,30 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+.toast-success {
+  background: #176b3a !important;
+  border: 1px solid #176b3a !important;
+  color: #ffffff !important;
+}
+
+.toast-error {
+  background: #b00020 !important;
+  border: 1px solid #b00020 !important;
+  color: #ffffff !important;
+}
+
+.toast-info {
+  background: #176b8a !important;
+  border: 1px solid #176b8a !important;
+  color: #ffffff !important;
+}
+
+.toast-warning {
+  background: #c76b00 !important;
+  border: 1px solid #c76b00 !important;
+  color: #ffffff !important;
+}
+
 @layer base {
   * {
     border-color: var(--border);

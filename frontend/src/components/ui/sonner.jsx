@@ -38,11 +38,15 @@ const Toaster = ({
           "--border-radius": "var(--radius)"
         }
       }
-      toastOptions={{
-        classNames: {
-          toast: "cn-toast",
-        },
-      }}
+        toastOptions={{
+          classNames: {
+            toast: "cn-toast",
+            success: "toast-success",
+            error: "toast-error",
+            info: "toast-info",
+            warning: "toast-warning",
+          },
+        }}
       {...props}
     />
   );
