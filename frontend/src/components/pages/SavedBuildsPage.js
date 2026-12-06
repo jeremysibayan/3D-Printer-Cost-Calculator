@@ -123,6 +123,7 @@ function SavedBuildsPage() {
             } else {
                 // Create new build
                 await createSavedBuild(buildData);
+                toast.success("New build saved successfully");
                 await loadBuilds();
 
                 setCurrentBuild(null);
