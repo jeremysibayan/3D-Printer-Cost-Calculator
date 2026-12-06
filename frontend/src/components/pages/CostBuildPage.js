@@ -12,6 +12,7 @@ import PrinterTab from "../costBuild/PrinterTab.js";
 import MaterialTab from "../costBuild/MaterialTab";
 import JobDetailsTab from "../costBuild/JobDetailsTab";
 import BusinessTab from "../costBuild/BusinessTab";
+import { toast } from "sonner";
 
 function CostBuildPage() {
   /* Determine which tab is currently selected and open */
@@ -97,10 +98,87 @@ function CostBuildPage() {
   };
 
   /* Action when the Calculate Cost button is clicked. */
-    const handleCalculate = async () => {
-      setError("");
-      setResults(null);
-      setIsCalculating(true);
+  const handleCalculate = async () => {
+    const requiredParameters = [
+      {
+        value: formData.printer.model_name,
+        name: "Printer Model",
+      },
+      {
+        value: formData.printer.power_consumption_watts,
+        name: "Power Consumption",
+      },
+      {
+        value: formData.printer.number_of_printers,
+        name: "Number of Printers",
+      },
+      {
+        value: formData.printer.overhead_rate,
+        name: "Overhead Rate",
+      },
+      {
+        value: formData.material.material_type,
+        name: "Material Type",
+      },
+      {
+        value: formData.material.cost_per_gram_or_ml,
+        name: "Material Cost",
+      },
+      {
+        value: formData.material.estimated_weight_grams,
+        name: "Estimated Weight",
+      },
+      {
+        value: formData.job_details.desired_strength,
+        name: "Desired Strength",
+      },
+      {
+        value: formData.job_details.infill_percentage,
+        name: "Infill Percentage",
+      },
+      {
+        value: formData.job_details.estimated_print_time_hours,
+        name: "Estimated Print Time",
+      },
+      {
+        value: formData.job_details.support_material_grams,
+        name: "Support Material",
+      },
+      {
+        value: formData.job_details.copy_quantity,
+        name: "Number of Copies",
+      },
+      {
+        value: formData.business.electricity_rate,
+        name: "Electricity Rate",
+      },
+      {
+        value: formData.business.labor_hours,
+        name: "Labor Hours",
+      },
+      {
+        value: formData.business.labor_rate,
+        name: "Labor Rate",
+      },
+    ];
+
+    const missingParameter = requiredParameters.find(
+      (parameter) =>
+        parameter.value === "" ||
+        parameter.value === null ||
+        parameter.value === undefined
+    );
+
+    if (missingParameter) {
+      toast.warning(
+        `Please enter ${missingParameter.name} before calculating.`
+      );
+      return;
+    }
+
+    setError("");
+    setResults(null);
+    setIsCalculating(true);
 
     /* Since backend expects numbers for many fields, convert before sending to backend */
     const requestData = {
