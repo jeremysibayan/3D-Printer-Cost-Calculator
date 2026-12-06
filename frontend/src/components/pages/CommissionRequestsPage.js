@@ -245,7 +245,11 @@ function CommissionRequestsPage() {
       </p>
 
       {error && (
-        <p className="request-error" role="alert">
+        <p
+          className="request-error"
+          role="alert"
+          style={{ color: "#ff0000" }}
+        >
           {error}
         </p>
       )}
