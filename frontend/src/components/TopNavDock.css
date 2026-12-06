@@ -95,6 +95,29 @@
  font-weight: 1000;
 }
 
+.login-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 70px;
+    height: 35px;
+    padding: 0 8px;
+    border-radius: 8px;
+    background-color: #F2542D;
+    color: #ffffff;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .login-button:hover {
+    background-color: #9f381f;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
 @media (max-width: 768px) {
   .navigation-dock {
     height: auto;
@@ -115,31 +138,10 @@
     font-size: 13px;
   }
 
-  .account-button {
+  .account-button,
+  .login-button {
     position: absolute;
     top: 8px;
     right: 8px;
-  }
-
-  .login-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 76px;
-    height: 38px;
-    padding: 0 16px;
-    border-radius: 8px;
-    background-color: #F2542D;
-    color: #ffffff;
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  .login-button:hover {
-    background-color: #9f381f;
-    color: #ffffff;
   }
 }
