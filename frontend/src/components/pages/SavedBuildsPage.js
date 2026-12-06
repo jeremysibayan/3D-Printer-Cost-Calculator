@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -17,7 +18,6 @@ import SavedBuildList from "../saved-builds/SavedBuildList";
 import "./SavedBuilds.css";
 
 function SavedBuildsPage() {
-
     const [currentBuild, setCurrentBuild] = useState(null);
 
     // Stores all builds returned by backend
@@ -29,10 +29,13 @@ function SavedBuildsPage() {
     // Stores page-level errors
     const [error, setError] = useState("");
 
+    // Stores the notification after Save Current is pressed
+    const [saveBuildMessage, setSaveBuildMessage] = useState("");
+
     // Stores build currently being edited
     const [editingBuild, setEditingBuild] = useState(null);
 
-    // Tracks form submission status.
+    // Tracks form submission status
     const [submitting, setSubmitting] = useState(false);
 
     // Create navigation object
@@ -44,24 +47,32 @@ function SavedBuildsPage() {
     }, []);
 
     useEffect(() => {
-        const currentBuildData = sessionStorage.getItem("currentBuildToSave");
+        const currentBuildData =
+            sessionStorage.getItem("currentBuildToSave");
 
         if (!currentBuildData) {
             return;
         }
 
         try {
-            const savedCurrentBuild = JSON.parse(currentBuildData);
+            const savedCurrentBuild =
+                JSON.parse(currentBuildData);
+
             setCurrentBuild(savedCurrentBuild);
+
+            setSaveBuildMessage(
+                "Current build loaded. Give it a name and save it."
+            );
         } catch (error) {
             console.error(
-                "Unable to load current build:", error
+                "Unable to load current build:",
+                error
             );
         }
 
         sessionStorage.removeItem("currentBuildToSave");
-    }, [])
-    
+    }, []);
+
     // Retrieve saved builds from backend
     async function loadBuilds() {
         try {
@@ -72,7 +83,8 @@ function SavedBuildsPage() {
             setBuilds(data);
         } catch (requestError) {
             setError(
-                requestError.response?.data?.detail || "Unable to load saved builds."
+                requestError.response?.data?.detail ||
+                    "Unable to load saved builds."
             );
         } finally {
             setLoading(false);
@@ -86,12 +98,17 @@ function SavedBuildsPage() {
         try {
             if (editingBuild) {
                 // Update an existing build
-                const updatedBuild = await updateSavedBuild(editingBuild.id, buildData);
+                const updatedBuild = await updateSavedBuild(
+                    editingBuild.id,
+                    buildData
+                );
 
                 // Replace old build in local state
                 setBuilds((currentBuilds) =>
                     currentBuilds.map((build) =>
-                        build.id === updatedBuild.id ? updatedBuild : build
+                        build.id === updatedBuild.id
+                            ? updatedBuild
+                            : build
                     )
                 );
 
@@ -109,10 +126,11 @@ function SavedBuildsPage() {
                 "Save build failed:",
                 error.response?.data || error
             );
+
             setError(
-                error.response?.data?.detail ||
-                "Unable to save build."
-            );     
+                error.response?.data ||
+                    "Unable to save build."
+            );
         } finally {
             setSubmitting(false);
         }
@@ -133,11 +151,11 @@ function SavedBuildsPage() {
         } catch (requestError) {
             setError(
                 requestError.response?.data?.detail ||
-                "Unable to load saved build."
+                    "Unable to load saved build."
             );
         }
     }
-   
+
     async function handleDelete(id) {
         const confirmed = window.confirm(
             "Are you sure you want to delete this saved build?"
@@ -152,7 +170,7 @@ function SavedBuildsPage() {
 
             await deleteSavedBuild(id);
 
-            // Remove deleted build from loca list
+            // Remove deleted build from local list
             setBuilds((currentBuilds) =>
                 currentBuilds.filter(
                     (build) => build.id !== id
@@ -164,7 +182,8 @@ function SavedBuildsPage() {
             }
         } catch (requestError) {
             setError(
-                requestError.response?.data?.detail || "Unable to delete saved build."
+                requestError.response?.data?.detail ||
+                    "Unable to delete saved build."
             );
         }
     }
@@ -179,15 +198,24 @@ function SavedBuildsPage() {
 
     return (
         <main className="saved-builds-page">
+            {saveBuildMessage && (
+                <p
+                    className="saved-build-success"
+                    role="status"
+                >
+                    {saveBuildMessage}
+                </p>
+            )}
+
             <div className="saved-builds-heading">
                 <h1>Saved Builds</h1>
 
-
                 <p>
-                    Create, view, update, and delete your saved printer configurations.
+                    Create, view, update, and delete your
+                    saved printer configurations.
                 </p>
             </div>
-
+            
             {error && (
                 <p className="page-error" role="alert">
                     {error}
@@ -196,7 +224,9 @@ function SavedBuildsPage() {
 
             <div className="saved-builds-layout">
                 <SavedBuildForm
-                    initialBuild={editingBuild || currentBuild}
+                    initialBuild={
+                        editingBuild || currentBuild
+                    }
                     onSubmit={handleSubmit}
                     onCancel={() => {
                         setEditingBuild(null);
