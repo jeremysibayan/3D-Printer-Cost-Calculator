@@ -61,14 +61,13 @@ function SavedBuildsPage() {
 
             setCurrentBuild(savedCurrentBuild);
 
-            setSaveBuildMessage(
-                "Current build loaded. Give it a name and save it."
-            );
+            toast.info("Current build loaded.  Give it a name and save it below.");
         } catch (error) {
             console.error(
                 "Unable to load current build:",
                 error
             );
+            toast.error("Unable to load current build");
         }
 
         sessionStorage.removeItem("currentBuildToSave");
@@ -92,6 +91,11 @@ function SavedBuildsPage() {
         }
     }
 
+    function handleEdit(build) {
+        setEditingBuild(build);
+        toast.info("You are now editing this saved build.");
+    }
+
     // Creates new build or updates selected build
     async function handleSubmit(buildData) {
         setSubmitting(true);
@@ -104,6 +108,7 @@ function SavedBuildsPage() {
                     buildData
                 );
 
+                toast.success("Existing build updates successfully");
                 // Replace old build in local state
                 setBuilds((currentBuilds) =>
                     currentBuilds.map((build) =>
@@ -243,7 +248,7 @@ function SavedBuildsPage() {
 
                     <SavedBuildList
                         builds={builds}
-                        onEdit={setEditingBuild}
+                        onEdit={handleEdit}
                         onDelete={handleDelete}
                         onLoad={handleLoad}
                     />
