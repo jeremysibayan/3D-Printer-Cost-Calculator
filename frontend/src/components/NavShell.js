@@ -1,3 +1,4 @@
+// This component is responsible for rendering the navigation dock (top navigation bar) on all pages except for the login and register pages.
 "use client";
 
 import { usePathname } from "next/navigation";

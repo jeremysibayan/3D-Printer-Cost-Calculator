@@ -27,17 +27,11 @@ def enum_column(enum_class, name):
     )
 
 
-class PostType(str, PyEnum):
-    PRODUCT = "product"
-    COMMISSION = "commission"
-
-
 class Post(Base):
     __tablename__ = "posts"
 
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     vendor_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
-    post_type = Column(enum_column(PostType, "post_type"), nullable=False)
     title = Column(String(150), nullable=False)
     description = Column(Text, nullable=False)
     material_type = Column(
@@ -46,8 +40,6 @@ class Post(Base):
     )
     base_price = Column(Float, nullable=False)
     category = Column(String(100), nullable=False)
-    estimated_delivery_days = Column(Integer, nullable=False)
-    distance = Column(Float, nullable=False, default=0)
     image_url = Column(String(255), nullable=True)
 
     vendor = relationship("User", back_populates="posts")

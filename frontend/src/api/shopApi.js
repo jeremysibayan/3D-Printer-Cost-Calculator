@@ -2,13 +2,16 @@
 import api from "./api";
 import { getAuthHeaders } from "./authHeaders";
 
-const authConfig = () => ({
-  headers: getAuthHeaders(),
-});
+const authConfig = () => {
+  const headers = getAuthHeaders();
+  return headers ? { headers } : {};
+};
 
 //Grab the list of products and commissions 
 export const getAllShopList = async () => {
-  const response = await api.get("/api/shop");
+  const headers = getAuthHeaders?.() || {};
+  const config = headers.Authorization ? { headers } : {};
+  const response = await api.get("/api/shop", config);
   return response.data;
 };
 

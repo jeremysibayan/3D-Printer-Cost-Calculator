@@ -7,9 +7,11 @@ from app.core.auth import (
     verify_password,
 )
 
-from app.models.user import User
+from app.models.user import Address, User
 from app.schemas.token import Token
 from app.schemas.user import UserCreate, UserUpdate, LoginRequest
+
+from app.services.geocoding import geocode_address
 
 def create_user(db: Session, user_in: UserCreate) -> User:
     existing_user = (
@@ -76,6 +78,25 @@ def issue_access_token(user: User) -> Token:
         role = user.role,
     )
 
+
+def _geocode_address(address_data: dict) -> tuple[float | None, float | None]:
+    if address_data.get("latitude") is not None and address_data.get("longitude") is not None:
+        return float(address_data["latitude"]), float(address_data["longitude"])
+    
+    # Attempt to geocode the address if latitude and longitude are not provided
+    lat, lon = geocode_address(
+        street=address_data.get("street", ""),
+        city=address_data.get("city", ""),
+        state=address_data.get("state", ""),
+        zip_code=address_data.get("zip_code", ""),
+        country=address_data.get("country", "US"),
+    )
+    return lat, lon
+
+
+
+ADDRESS_FIELDS = ("street", "city", "state", "zip_code", "country")
+
 def update_user(
     db: Session,
     user_id: int,
@@ -86,10 +107,82 @@ def update_user(
     if user is None:
         raise LookupError("User not found")
 
-    update_data = user_in.model_dump(exclude_unset = True)
+    update_data = user_in.model_dump(exclude_unset=True)
+    address_data = update_data.pop("address", ...)
 
     for field, value in update_data.items():
         setattr(user, field, value)
+
+    if address_data is not ...:
+        if address_data is None:
+            user.address = None
+        else:
+            existing = user.address
+
+            # Merge incoming fields with existing address so partial updates geocode properly
+            merged_address = {
+                "street": address_data.get(
+                    "street", existing.street if existing else ""
+                ),
+                "city": address_data.get(
+                    "city", existing.city if existing else ""
+                ),
+                "state": address_data.get(
+                    "state", existing.state if existing else ""
+                ),
+                "zip_code": address_data.get(
+                    "zip_code", existing.zip_code if existing else ""
+                ),
+                "country": address_data.get(
+                    "country",
+                    existing.country if existing and existing.country else "US",
+                ),
+            }
+
+            address_changed = (
+                existing is None
+                or any(
+                    merged_address[k] != getattr(existing, k, None)
+                    for k in ADDRESS_FIELDS
+                )
+            )
+            missing_coords = (
+                existing is None
+                or existing.latitude is None
+                or existing.longitude is None
+            )
+
+            # Explicit coordinates in payload win; otherwise geocode when needed
+            has_explicit_coords = (
+                address_data.get("latitude") is not None
+                and address_data.get("longitude") is not None
+            )
+
+            if has_explicit_coords:
+                lat = float(address_data["latitude"])
+                lon = float(address_data["longitude"])
+            elif address_changed or missing_coords:
+                lat, lon = geocode_address(
+                    street=merged_address["street"],
+                    city=merged_address["city"],
+                    state=merged_address["state"],
+                    zip_code=merged_address["zip_code"],
+                    country=merged_address["country"],
+                )
+            else:
+                lat, lon = existing.latitude, existing.longitude
+
+            final_address_values = {
+                **merged_address,
+                "latitude": lat,
+                "longitude": lon,
+            }
+
+            if existing is None:
+                user.address = Address(**final_address_values)
+            else:
+                for addr_field, addr_value in final_address_values.items():
+                    setattr(existing, addr_field, addr_value)
 
     db.commit()
     db.refresh(user)

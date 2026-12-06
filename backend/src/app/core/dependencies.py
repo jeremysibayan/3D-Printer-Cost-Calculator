@@ -53,6 +53,31 @@ def get_current_user(
     return user
 
 
+optional_bearer_scheme = HTTPBearer(auto_error=False)
+
+def get_optional_current_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(
+        optional_bearer_scheme
+    ),
+    db: Session = Depends(get_db),
+) -> User | None:
+    if credentials is None or not credentials.credentials:
+        return None
+
+    token_data = decode_access_token(credentials.credentials)
+    if token_data is None:
+        return None
+
+    user_id = token_data.get("sub")
+    if user_id is None:
+        return None
+
+    try:
+        return db.get(User, int(user_id))
+    except (TypeError, ValueError):
+        return None
+
+
 def require_vendor(
     current_user: User = Depends(get_current_user),
 ) -> User:

@@ -4,6 +4,8 @@ from sqlalchemy import (
 	Column,
 	DateTime,
 	Enum as SAEnum,
+	Float,
+	ForeignKey,
 	Integer,
 	String,
 	Text,
@@ -30,6 +32,17 @@ class UserRole(str, PyEnum):
 	CLIENT = "client"
 	VENDOR = "vendor"
 
+class Address(Base):
+	__tablename__ = "addresses"
+
+	id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+	street = Column(String(255), nullable=False)
+	city = Column(String(100), nullable=False)
+	state = Column(String(100), nullable=False)
+	zip_code = Column(String(20), nullable=False)
+	country = Column(String(100), nullable=False, default="US")
+	latitude = Column(Float, nullable=True)
+	longitude = Column(Float, nullable=True)
 
 class User(Base):
 	__tablename__ = "users"
@@ -70,3 +83,6 @@ class User(Base):
 		back_populates="vendor",
 	)
 	queue_items = relationship("PrintQueueItem", back_populates="vendor")
+	
+	address_id = Column(Integer, ForeignKey("addresses.id"), nullable=True)
+	address = relationship("Address", backref="user", uselist=False)

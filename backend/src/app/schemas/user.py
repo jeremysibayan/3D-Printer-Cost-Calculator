@@ -10,6 +10,24 @@ class ORMBaseSchema(BaseModel):
 	model_config = ConfigDict(from_attributes=True)
 
 
+class AddressBase(BaseModel):
+	street: str = Field(min_length=1, max_length=255)
+	city: str = Field(min_length=1, max_length=100)
+	state: str = Field(min_length=1, max_length=100)
+	zip_code: str = Field(min_length=1, max_length=20)
+	country: str = Field(default="US", min_length=1, max_length=100)
+	latitude: Optional[float] = Field(default=None, ge=-90, le=90)
+	longitude: Optional[float] = Field(default=None, ge=-180, le=180)
+
+class AddressCreate(AddressBase):
+	pass
+
+class AddressRead(ORMBaseSchema, AddressBase):
+	id: int
+	latitude: Optional[float] = None
+	longitude: Optional[float] = None
+
+
 class UserBase(BaseModel):
 	username: str = Field(min_length=1, max_length=50)
 	email: str = Field(min_length=3, max_length=255)
@@ -28,6 +46,7 @@ class UserUpdate(BaseModel):
 	role: Optional[UserRole] = None
 	business_name: Optional[str] = Field(default=None, max_length=150)
 	biography: Optional[str] = None
+	address: Optional[AddressCreate] = None
 
 
 class UserRead(ORMBaseSchema):
@@ -37,8 +56,8 @@ class UserRead(ORMBaseSchema):
 	role: UserRole
 	business_name: Optional[str] = None
 	biography: Optional[str] = None
+	address: Optional[AddressRead] = None
 	created_at: datetime
-
 
 class LoginRequest(BaseModel):
 	username_or_email: str = Field(min_length=1)

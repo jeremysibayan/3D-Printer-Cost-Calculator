@@ -58,12 +58,8 @@ const DEFAULT_NEW_LISTING = {
     title: "",
     description: "",
     image_url: "",
-    post_type: "product",
     material: "PLA",
     price: "",
-    estimated_delivery_days: "3",
-    distance: "",
-    shippingTime: "3d ship",
     category: "Figurines & Miniatures",
 };
 
@@ -152,16 +148,10 @@ function ShopPage() {
                 description: newListing.description,
                 image_url:
                     newListing.image_url.trim() || null,
-                post_type: newListing.post_type,
                 material_type: newListing.material,
-                material: newListing.material,
                 base_price: numericPrice,
                 price: numericPrice,
-                estimated_delivery_days:
-                    numericDeliveryDays,
-                distance: numericDistance,
                 category: newListing.category,
-                shippingTime: `${numericDeliveryDays}d ship`,
             });
 
             await loadListings();
@@ -381,29 +371,6 @@ function ShopPage() {
                     </Label>
 
                     <Label>
-                        Post Type
-
-                        <select
-                            value={newListing.post_type}
-                            onChange={(event) =>
-                                setNewListing({
-                                    ...newListing,
-                                    post_type:
-                                        event.target.value,
-                                })
-                            }
-                        >
-                            <option value="product">
-                                Product
-                            </option>
-
-                            <option value="commission">
-                                Commission
-                            </option>
-                        </select>
-                    </Label>
-
-                    <Label>
                         Material
 
                         <select
@@ -472,48 +439,6 @@ function ShopPage() {
                                 setNewListing({
                                     ...newListing,
                                     price: event.target.value,
-                                })
-                            }
-                            required
-                        />
-                    </Label>
-
-                    <Label>
-                        Estimated Delivery (Days)
-
-                        <Input
-                            type="number"
-                            placeholder="e.g. 3"
-                            min="1"
-                            step="1"
-                            value={
-                                newListing.estimated_delivery_days
-                            }
-                            onChange={(event) =>
-                                setNewListing({
-                                    ...newListing,
-                                    estimated_delivery_days:
-                                        event.target.value,
-                                })
-                            }
-                            required
-                        />
-                    </Label>
-
-                    <Label>
-                        Distance (Miles)
-
-                        <Input
-                            type="number"
-                            placeholder="e.g. 10"
-                            min="0"
-                            step="0.1"
-                            value={newListing.distance}
-                            onChange={(event) =>
-                                setNewListing({
-                                    ...newListing,
-                                    distance:
-                                        event.target.value,
                                 })
                             }
                             required

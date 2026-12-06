@@ -1,13 +1,15 @@
-from fastapi import APIRouter, Depends, HTTPException
+from typing import Optional
+
+from fastapi import APIRouter, Depends, Header, HTTPException
 from sqlalchemy.orm import Session
 
+from app.core.auth import decode_access_token
 from app.core.database import get_db
 from app.core.dependencies import (
     get_current_user,
     require_client,
     require_vendor,
 )
-
 from app.crud.commissionrequest import (
     create_commission_request,
     decide_commission_request,
@@ -16,7 +18,6 @@ from app.crud.commissionrequest import (
     get_commission_requests_for_user,
     submit_commission_quote,
 )
-
 from app.crud.post import (
     create_post,
     delete_post,
@@ -24,26 +25,70 @@ from app.crud.post import (
     get_posts,
     update_post,
 )
-
 from app.models.commissionrequest import CommissionRequest
-
 from app.models.material import MaterialType
-
+from app.models.user import User
 from app.schemas.commissionrequest import (
     CommissionDecision,
     CommissionQuote,
     CommissionRequestCreate,
     CommissionRequestRead,
 )
-
 from app.schemas.post import (
     PostCreate,
     PostRead,
     PostUpdate,
 )
+from app.services.distance import haversine_miles
 
 
 router = APIRouter()
+
+
+def get_optional_current_user(
+    authorization: Optional[str] = Header(default=None),
+    db: Session = Depends(get_db),
+) -> Optional[User]:
+    if not authorization or not authorization.startswith("Bearer "):
+        return None
+
+    token = authorization.removeprefix("Bearer ").strip()
+    if not token:
+        return None
+
+    try:
+        payload = decode_access_token(token)
+        user_id = payload.get("sub") or payload.get("user_id")
+        if user_id is None:
+            return None
+        return db.get(User, int(user_id))
+    except Exception:
+        return None
+
+
+def serialize_listing(post, current_user: Optional[User] = None) -> dict:
+    viewer_addr = getattr(current_user, "address", None) if current_user else None
+    viewer_lat = getattr(viewer_addr, "latitude", None)
+    viewer_lon = getattr(viewer_addr, "longitude", None)
+
+    vendor = getattr(post, "vendor", None)
+    vendor_addr = getattr(vendor, "address", None) if vendor else None
+
+    vendor_city = getattr(vendor_addr, "city", None)
+    vendor_lat = getattr(vendor_addr, "latitude", None)
+    vendor_lon = getattr(vendor_addr, "longitude", None)
+
+    distance_miles = haversine_miles(
+        viewer_lat,
+        viewer_lon,
+        vendor_lat,
+        vendor_lon,
+    )
+
+    data = PostRead.model_validate(post).model_dump()
+    data["vendor_city"] = vendor_city
+    data["distance_miles"] = distance_miles
+    return data
 
 
 # Retrieve all shop listings
@@ -56,6 +101,7 @@ def get_listings(
     material_type: str | None = None,
     category: str | None = None,
     db: Session = Depends(get_db),
+    current_user: Optional[User] = Depends(get_optional_current_user),
 ):
     listings = get_posts(db)
 
@@ -97,7 +143,7 @@ def get_listings(
             if item.category == category
         ]
 
-    return listings
+    return [serialize_listing(item, current_user) for item in listings]
 
 
 # Retrieve one listing
@@ -108,6 +154,7 @@ def get_listings(
 def get_listing(
     listing_id: int,
     db: Session = Depends(get_db),
+    current_user: Optional[User] = Depends(get_optional_current_user),
 ):
     listing = get_post(
         db=db,
@@ -120,7 +167,7 @@ def get_listing(
             detail="Shop listing not found",
         )
 
-    return listing
+    return serialize_listing(listing, current_user)
 
 
 # Vendor creates a listing
@@ -181,6 +228,7 @@ def update_listing(
         listing_id,
         listing_in,
     )
+
 
 # Vendor deletes their own listing
 @router.delete("/shop/{listing_id}")
@@ -320,6 +368,7 @@ def submit_quote(
             detail=str(error),
         ) from error
 
+
 @router.put(
     "/commission-requests/{request_id}/vendor-decline",
     response_model=CommissionRequestRead,
@@ -348,6 +397,7 @@ def decline_request(
             detail=str(error),
         ) from error
 
+
 @router.post(
     "/commission-requests/{request_id}/vendor_decline",
     response_model=CommissionRequestRead,
@@ -375,6 +425,7 @@ def decline_request(
             status_code=400,
             detail=str(error),
         ) from error
+
 
 # Client accepts or rejects a quote
 @router.put(

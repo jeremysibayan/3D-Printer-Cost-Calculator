@@ -4,22 +4,41 @@ import { useRouter } from "next/navigation";
 
 function ProductCard({
     item,
+    distance,
+    vendorCity,
     onRequestQuote,
     onDelete,
     canDelete,
-    canRequestQuoteQuote = true,
+    canRequestQuote = true,
 }) {
     const {
         title = "3D Printed Custom Model",
         seller = item?.account_name || "PrintStudio",
-        distance,
         price = item?.base_price || "Best Offer",
         material = item?.material_type || "Request",
         isFeatured = true,
         image_url,
     } = item || {};
 
+    const resolvedDistance =
+        distance !== undefined ? distance : item?.distance_miles;
+    const resolvedCity =
+        vendorCity || item?.vendor?.address?.city || item?.vendor_city;
+    
+    const hasValidDistance =
+        resolvedDistance !== undefined &&
+        resolvedDistance !== null &&
+        resolvedDistance !== "" &&
+        !Number.isNaN(Number(resolvedDistance));
+
     const router = useRouter();
+
+    let locationLabel = "Location unavailable";
+    if (hasValidDistance) {
+        locationLabel = `${resolvedDistance} mi away`;
+    } else if (resolvedCity) {
+        locationLabel = `From ${resolvedCity}`;
+    }
 
     return (
         <article className="product-card">
@@ -56,13 +75,7 @@ function ProductCard({
                     </p>
 
                     <div className="product-card-meta">
-                        <span>
-                            {distance !== undefined &&
-                            distance !== null &&
-                            distance !== ""
-                                ? `${distance} mi`
-                                : "Distance not provided"}
-                        </span>
+                        <span>{locationLabel}</span>
                     </div>
                 </div>
             </div>
