@@ -18,7 +18,7 @@
   max-width: 650px;
   height: fit-content;
   padding: 36px;
-  background-color: #293139;
+  background-color: #0e9594;
   border-radius: 12px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
 }
@@ -45,7 +45,7 @@
 
 .profile-header h1 {
   margin: 0 0 6px;
-  color: #61c4c5;
+  color: #ffffff;
 }
 
 .profile-header p {
@@ -55,10 +55,10 @@
 
 .profile-account-type {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   margin-bottom: 24px;
   padding: 14px 16px;
-  border-radius: 6px;
+  border-radius: 4px;
   background-color: #ff5b32;
   color: #ffffff;
 }
@@ -73,15 +73,6 @@
   margin-bottom: 6px;
   color: #ffffff;
   font-weight: bold;
-}
-
-.profile-form input {
-  padding: 12px;
-  border: 1px solid #bbbbbb;
-  border-radius: 5px;
-  font-size: 16px;
-  box-sizing: border-box;
-  background: #3b4651;
 }
 
 .profile-button:disabled {

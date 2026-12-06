@@ -117,8 +117,9 @@ function Profile() {
       )}
 
       <div className="profile-account-type">
-        <span>Account Type</span>
-        <strong>{profile.role}</strong>
+        <span>
+          Account Type | <strong>{profile.role}</strong>
+        </span>
       </div>
 
       <form className="profile-form" onSubmit={handleSubmit}>
