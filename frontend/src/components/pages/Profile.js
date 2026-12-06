@@ -35,6 +35,7 @@ function Profile() {
       username: userData.username || "",
       email: userData.email || "",
     });
+
     setAddressData({
       street: userData.address?.street || "",
       city: userData.address?.city || "",
@@ -53,7 +54,8 @@ function Profile() {
         syncFormState(userData);
       } catch (err) {
         setError(
-          err.response?.data?.detail || "Unable to load profile information."
+          err.response?.data?.detail ||
+            "Unable to load profile information."
         );
       } finally {
         setLoading(false);
@@ -72,6 +74,7 @@ function Profile() {
 
   const handleAddressChange = (event) => {
     const { name, value } = event.target;
+
     setAddressData((prev) => ({
       ...prev,
       [name]: value,
@@ -163,36 +166,38 @@ function Profile() {
           </p>
         )}
 
-        <div className="profile-account-type">
-          <span>
-            Account Type | <strong>{profile.role}</strong>
-          </span>
-        </div>
-
         <form className="profile-form" onSubmit={handleSubmit}>
-          <div>
-            <Label htmlFor="username">Username</Label>
-            <Input
-              id="username"
-              name="username"
-              type="text"
-              value={formData.username}
-              onChange={handleChange}
-              required
-            />
-          </div>
+          <fieldset className="profile-address-section profile-account-section">
+            <legend>Account Information</legend>
 
-          <div>
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              name="email"
-              type="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
+            <div className="profile-role-box">
+              <span>Account Type | {profile.role}</span>
+            </div>
+
+            <div>
+              <Label htmlFor="username">Username</Label>
+              <Input
+                id="username"
+                name="username"
+                type="text"
+                value={formData.username}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div>
+              <Label htmlFor="email">Email</Label>
+              <Input
+                id="email"
+                name="email"
+                type="email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+            </div>
+          </fieldset>
 
           <fieldset className="profile-address-section">
             <legend>Address</legend>
