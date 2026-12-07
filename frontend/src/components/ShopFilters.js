@@ -156,8 +156,13 @@ function ShopFilters({ filters, setFilters, isVendor }) {
                         >
                             <Input
                                 type="checkbox"
-                                checked={filters.materials.includes(mat.name)}
-                                onChange={() => handleMaterialToggle(mat.name)}
+                                checked={filters.showOnlyMine ?? false}
+                                onChange={(event) => 
+                                    setFilters({
+                                        ...filters,
+                                        showOnlyMine: event.target.checked,
+                                    })
+                                }
                             />
                             <span
                                 className="material-dot"

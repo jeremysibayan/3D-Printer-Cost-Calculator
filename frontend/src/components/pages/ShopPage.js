@@ -58,7 +58,6 @@ function formatApiError(requestError, fallbackMessage) {
 const DEFAULT_NEW_LISTING = {
     title: "",
     description: "",
-    image_url: "",
     material: "PLA",
     price: "",
     category: "Figurines & Miniatures",
@@ -88,13 +87,15 @@ function ShopPage() {
     const [newListing, setNewListing] =
         useState(DEFAULT_NEW_LISTING);
 
+    const [imageFile, setImageFile] = useState(null);
+
     const [filters, setFilters] = useState({
         budget: 200,
         shippingDistance: 500,
         deliveryTime: 14,
         materials: [],
         category: "",
-        myOwnListings: false,
+        showOnlyMine: false,
     });
 
     const [searchTerm, setSearchTerm] = useState("");
@@ -149,17 +150,16 @@ function ShopPage() {
             await vendorCreateProduct({
                 title: newListing.title,
                 description: newListing.description,
-                image_url:
-                    newListing.image_url.trim() || null,
                 material_type: newListing.material,
                 base_price: numericPrice,
-                price: numericPrice,
                 category: newListing.category,
+                imageFile,
             });
 
             await loadListings();
 
             setNewListing(DEFAULT_NEW_LISTING);
+            setImageFile(null);
             setShowCreateForm(false);
         } catch (requestError) {
             setError(
@@ -269,7 +269,7 @@ function ShopPage() {
         item.category === filters.category;
 
     const matchesOwner =
-        !filters.myOwnListings ||
+        !filters.showOnlyMine ||
         String(item.vendor_id) === String(user?.id);
 
     return (
@@ -368,20 +368,21 @@ function ShopPage() {
                     </Label>
 
                     <Label>
-                        Image URL (optional)
+                        Listing Image
 
                         <Input
-                            type="url"
-                            placeholder="https://example.com/my-print.jpg"
-                            value={newListing.image_url}
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
                             onChange={(event) =>
-                                setNewListing({
-                                    ...newListing,
-                                    image_url:
-                                        event.target.value,
-                                })
+                                setImageFile(event.target.files[0] || null)
                             }
                         />
+
+                        {imageFile && (
+                            <small>
+                                Selected: {imageFile.name}
+                            </small>
+                        )}
                     </Label>
 
                     <Label>
