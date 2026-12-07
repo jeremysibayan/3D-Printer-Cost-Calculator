@@ -98,6 +98,8 @@ function ShopPage() {
         showOnlyMine: false,
     });
 
+    const [sortBy, setSortBy] = useState("featured");
+
     const [searchTerm, setSearchTerm] = useState("");
 
     useEffect(() => {
@@ -138,14 +140,6 @@ function ShopPage() {
             setError("");
 
             const numericPrice = Number(newListing.price);
-
-            const numericDeliveryDays = Number(
-                newListing.estimated_delivery_days
-            );
-
-            const numericDistance = Number(
-                newListing.distance
-            );
 
             await vendorCreateProduct({
                 title: newListing.title,
@@ -231,55 +225,104 @@ function ShopPage() {
     }
 
     const filteredListings = listings.filter((item) => {
-    const normalizedSearch = searchTerm.trim().toLowerCase();
+        const normalizedSearch = searchTerm.trim().toLowerCase();
 
-    const searchableText = [
-        item.title,
-        item.description,
-        item.material_type,
-        item.material,
-        item.category,
-        item.vendor_username,
-        item.vendor_name,
-    ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
+        const searchableText = [
+            item.title,
+            item.description,
+            item.material_type,
+            item.material,
+            item.category,
+            item.vendor_username,
+            item.vendor_name,
+        ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
 
-    const matchesSearch =
-        !normalizedSearch ||
-        searchableText.includes(normalizedSearch);
+        const matchesSearch =
+            !normalizedSearch ||
+            searchableText.includes(normalizedSearch);
 
-    const itemPrice = Number(
-        item.base_price ?? item.price ?? 0
-    );
+        const itemPrice = Number(
+            item.base_price ?? item.price ?? 0
+        );
 
-    const itemMaterial =
-        item.material_type ?? item.material;
+        const itemMaterial =
+            item.material_type ?? item.material;
 
-    const matchesBudget =
-        itemPrice <= filters.budget;
+        const matchesBudget =
+            itemPrice <= filters.budget;
 
-    const matchesMaterial =
-        filters.materials.length === 0 ||
-        filters.materials.includes(itemMaterial);
+        const numericDistance =
+            item.distance_miles !== undefined &&
+            item.distance_miles !== null &&
+            item.distance_miles !== "" &&
+            !Number.isNaN(Number(item.distance_miles))
+                ? Number(item.distance_miles)
+                : null;
 
-    const matchesCategory =
-        !filters.category ||
-        item.category === filters.category;
+        // Keep items without a computed distance visible
+        const matchesDistance =
+            filters.shippingDistance == null ||
+            numericDistance === null ||
+            numericDistance <= Number(filters.shippingDistance);
 
-    const matchesOwner =
-        !filters.showOnlyMine ||
-        String(item.vendor_id) === String(user?.id);
+        const matchesMaterial =
+            filters.materials.length === 0 ||
+            filters.materials.includes(itemMaterial);
 
-    return (
-        matchesSearch &&
-        matchesBudget &&
-        matchesMaterial &&
-        matchesCategory &&
-        matchesOwner
-    );
-});
+        const matchesCategory =
+            !filters.category ||
+            item.category === filters.category;
+
+        const matchesOwner =
+            !filters.showOnlyMine ||
+            String(item.vendor_id) === String(user?.id);
+
+        return (
+            matchesSearch &&
+            matchesBudget &&
+            matchesDistance &&
+            matchesMaterial &&
+            matchesCategory &&
+            matchesOwner
+        );
+    });
+
+    const sortedListings = [...filteredListings].sort((a, b) => {
+        const priceA = Number(a.base_price ?? a.price ?? 0);
+        const priceB = Number(b.base_price ?? b.price ?? 0);
+
+        const distA =
+            a.distance_miles !== undefined &&
+            a.distance_miles !== null &&
+            a.distance_miles !== "" &&
+            !Number.isNaN(Number(a.distance_miles))
+                ? Number(a.distance_miles)
+                : Number.POSITIVE_INFINITY;
+
+        const distB =
+            b.distance_miles !== undefined &&
+            b.distance_miles !== null &&
+            b.distance_miles !== "" &&
+            !Number.isNaN(Number(b.distance_miles))
+                ? Number(b.distance_miles)
+                : Number.POSITIVE_INFINITY;
+
+        switch (sortBy) {
+            case "distance_asc":
+                return distA - distB;
+            case "price_asc":
+                return priceA - priceB;
+            case "price_desc":
+                return priceB - priceA;
+            case "newest":
+                return Number(b.id ?? 0) - Number(a.id ?? 0);
+            default:
+                return 0;
+        }
+    });
 
     if (loading) {
         return (
@@ -477,6 +520,8 @@ function ShopPage() {
                         filters={filters}
                         setFilters={setFilters}
                         isVendor={isVendor}
+                        sortBy={sortBy}
+                        setSortBy={setSortBy}
                     />
                 </aside>
 
@@ -498,17 +543,17 @@ function ShopPage() {
                     </div>
                     <h2>
                         Available Listings (
-                        {filteredListings.length})
+                        {sortedListings.length})
                     </h2>
 
-                    {filteredListings.length === 0 ? (
+                    {sortedListings.length === 0 ? (
                         <p className="empty-message">
                             No listings match your current
                             filters.
                         </p>
                     ) : (
                         <div className="shop-grid">
-                            {filteredListings.map((item) => (
+                            {sortedListings.map((item) => (
                                 <ProductCard
                                     key={item.id || item._id}
                                     item={item}
@@ -518,7 +563,7 @@ function ShopPage() {
                                     canDelete={
                                         isVendor &&
                                         String(item.vendor_id) ===
-                                            String(user.id)
+                                            String(user?.id)
                                     }
                                     onDelete={
                                         handleDeleteListing

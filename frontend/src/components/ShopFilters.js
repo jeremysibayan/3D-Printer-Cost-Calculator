@@ -4,7 +4,7 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 
-function ShopFilters({ filters, setFilters, isVendor }) {
+function ShopFilters({ filters, setFilters, isVendor, sortBy, setSortBy }) {
     const materialsList = [
         { name: "PLA", color: "#10b981" },
         { name: "ABS", color: "#f59e0b" },
@@ -57,6 +57,9 @@ function ShopFilters({ filters, setFilters, isVendor }) {
             category: "",
             showOnlyMine: false,
         });
+        if (typeof setSortBy === "function") {
+            setSortBy("featured");
+        }
     }
 
     return (
@@ -72,7 +75,22 @@ function ShopFilters({ filters, setFilters, isVendor }) {
                 </Button>
             </div>
 
-            {/* Vendor-specific filter: Show only my listings */ }
+            {/* Sort By */}
+            <div className="shop-filter-group">
+                <Label htmlFor="shop-sort-by">Sort By</Label>
+                <select
+                    id="shop-sort-by"
+                    value={sortBy}
+                    onChange={(event) => setSortBy(event.target.value)}
+                >
+                    <option value="featured">Default</option>
+                    <option value="distance_asc">Distance: Nearest First</option>
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_desc">Price: High to Low</option>
+                    <option value="newest">Newest</option>
+                </select>
+            </div>
+
             {isVendor && (
                 <div className="shop-filter-group">
                     <Label className="shop-filter-checkbox">
@@ -86,7 +104,6 @@ function ShopFilters({ filters, setFilters, isVendor }) {
                                 })
                             }
                         />
-
                         <span>Only show my listings</span>
                     </Label>
                 </div>
@@ -145,7 +162,7 @@ function ShopFilters({ filters, setFilters, isVendor }) {
 
             <hr className="shop-filter-divider" />
 
-            {/* Material Checkboxes - Each on its own line */}
+            {/* Material Checkboxes */}
             <div className="shop-filter-group">
                 <h3>Material</h3>
                 <div className="shop-filter-checkboxes">
@@ -156,13 +173,8 @@ function ShopFilters({ filters, setFilters, isVendor }) {
                         >
                             <Input
                                 type="checkbox"
-                                checked={filters.showOnlyMine ?? false}
-                                onChange={(event) => 
-                                    setFilters({
-                                        ...filters,
-                                        showOnlyMine: event.target.checked,
-                                    })
-                                }
+                                checked={filters.materials.includes(mat.name)}
+                                onChange={() => handleMaterialToggle(mat.name)}
                             />
                             <span
                                 className="material-dot"
@@ -176,7 +188,7 @@ function ShopFilters({ filters, setFilters, isVendor }) {
 
             <hr className="shop-filter-divider" />
 
-            {/* Category Buttons - Each on its own line */}
+            {/* Category Buttons */}
             <div className="shop-filter-group">
                 <h3>Category</h3>
                 <div className="shop-category-list">
