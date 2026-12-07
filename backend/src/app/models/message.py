@@ -73,3 +73,19 @@ class Message(Base):
     @property
     def recipient_username(self) -> str | None:
         return self.recipient.username if self.recipient else None
+
+    @property
+    def sender_profile_image_url(self) -> str | None:
+        return (
+            self.sender.profile_image_url
+            if self.sender
+            else None
+        )
+
+    @property
+    def recipient_profile_image_url(self) -> str | None:
+        return (
+            self.recipient.profile_image_url
+            if self.recipient
+            else None
+        )
