@@ -192,6 +192,16 @@
   background-color: #303a42;
 }
 
+.message-system-event {
+  align-self: center;
+  margin: 8px 0;
+  color: #91b8bd;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Message input area */
+
 .message-composer {
   display: flex;
   gap: 12px;
@@ -217,6 +227,7 @@
 
 .message-composer button {
   align-self: flex-end;
+  width: auto;
   padding: 12px 22px;
   border: 0;
   border-radius: 8px;
@@ -236,6 +247,8 @@
   cursor: not-allowed;
 }
 
+/* Empty conversation state */
+
 .no-conversation-selected {
   margin: auto;
   color: #91b8bd;
@@ -246,11 +259,13 @@
   color: #f5dfbb;
 }
 
+/* Commission request product card */
+
 .commission-request-card {
   display: flex;
   gap: 18px;
-  margin: 4px auto 12px;
   width: min(92%, 680px);
+  margin: 4px auto 12px;
   overflow: hidden;
   border: 1px solid #4b626b;
   border-radius: 12px;
@@ -267,7 +282,7 @@
 
 .commission-request-card-content {
   flex: 1;
-  padding: 18px 18px 18px 0;
+  padding: 18px;
 }
 
 .commission-request-label {
@@ -309,35 +324,20 @@
   color: #f5dfbb;
 }
 
-.commission-request-quote {
-  margin: 16px 0 0;
-  color: #61c4c5;
-  font-size: 17px;
-}
-
-.commission-request-quote strong {
-  color: #f5dfbb;
-}
-
-.request-extra-message {
-  margin-top: 16px;
-  padding: 12px;
-  border-left: 3px solid #61c4c5;
-  background-color: #20282e;
-  color: #f5dfbb;
-}
-
-.request-extra-message p {
-  margin: 6px 0 0;
-  color: #ffffff;
-}
+/* Compact vendor quote controls */
 
 .quote-action-form,
 .client-decision-actions {
   display: flex;
+  width: min(100%, 650px);
+  box-sizing: border-box;
   flex-direction: column;
   gap: 10px;
-  margin-top: 18px;
+  margin: 18px auto;
+  padding: 20px;
+  border: 1px solid #3b474f;
+  border-radius: 10px;
+  background-color: #293139;
 }
 
 .quote-action-form label {
@@ -351,6 +351,9 @@
 .quote-action-form input,
 .quote-action-form textarea,
 .client-decision-actions textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 10px;
   border: 1px solid #3b474f;
   border-radius: 6px;
@@ -359,9 +362,29 @@
   font: inherit;
 }
 
+.quote-action-form input {
+  height: 44px;
+}
+
+.quote-action-form textarea,
+.client-decision-actions textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.quote-action-form input:focus,
+.quote-action-form textarea:focus,
+.client-decision-actions textarea:focus {
+  outline: none;
+  border-color: #61c4c5;
+}
+
 .quote-action-form button,
 .client-decision-actions button {
-  padding: 10px 14px;
+  align-self: flex-start;
+  width: auto !important;
+  min-width: 170px;
+  padding: 10px 16px;
   border: 0;
   border-radius: 6px;
   background-color: #61c4c5;
@@ -370,8 +393,21 @@
   cursor: pointer;
 }
 
+.quote-action-form button:hover,
+.client-decision-actions button:hover {
+  background-color: #80d4d5;
+}
+
+.quote-action-form button:disabled,
+.client-decision-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .request-danger-button {
-  margin-top: 14px;
+  align-self: flex-start;
+  width: auto !important;
+  margin: 0 auto 18px;
   padding: 10px 14px;
   border: 0;
   border-radius: 6px;
@@ -385,12 +421,7 @@
   color: #ffffff !important;
 }
 
-.quote-action-form button:disabled,
-.client-decision-actions button:disabled,
-.request-danger-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
+/* Quote event card */
 
 .quote-event-card {
   width: min(90%, 520px);
@@ -420,22 +451,7 @@
   color: #5b5870;
 }
 
-@media (max-width: 650px) {
-  .commission-request-card {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .commission-request-image {
-    width: 100%;
-    height: 190px;
-    min-height: 0;
-  }
-
-  .commission-request-card-content {
-    padding: 0 16px 18px;
-  }
-}
+/* Responsive layout */
 
 @media (max-width: 768px) {
   .messages-page {
@@ -463,5 +479,124 @@
 
   .message-composer button {
     align-self: stretch;
+  }
+
+  .commission-request-card {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .commission-request-image {
+    width: 100%;
+    height: 190px;
+    min-height: 0;
+  }
+
+  .commission-request-card-content {
+    padding: 0 16px 18px;
+  }
+
+  .quote-action-form,
+  .client-decision-actions {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .quote-action-form button,
+  .client-decision-actions button,
+  .request-danger-button {
+    width: 100% !important;
+  }
+
+  .message-bubble {
+    max-width: 85%;
+  }
+}
+
+.quote-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.quote-action-buttons button {
+  width: auto !important;
+  min-width: 170px;
+  margin: 0;
+}
+
+.quote-action-buttons .request-danger-button {
+  background-color: #a94442 !important;
+  color: #ffffff !important;
+}
+
+.quote-action-buttons .request-danger-button:hover {
+  background-color: #c62828 !important;
+}
+
+@media (max-width: 700px) {
+  .quote-action-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .quote-action-buttons button {
+    width: 100% !important;
+  }
+}
+
+/* Client quote decision panel */
+.client-decision-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: min(100%, 650px) !important;
+  max-width: 650px !important;
+  margin: 18px auto !important;
+  padding: 20px;
+  box-sizing: border-box;
+  border: 1px solid #3b474f;
+  border-radius: 10px;
+  background-color: #293139;
+}
+
+/* Accept and reject buttons */
+.client-decision-actions button {
+  width: 100% !important;
+  min-width: 0;
+  margin: 0 !important;
+}
+
+/* Negotiation message box spans the full panel */
+.client-decision-actions textarea {
+  grid-column: 1 / -1;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Negotiation button */
+.client-decision-actions button:last-child {
+  grid-column: 1;
+  width: auto !important;
+}
+
+/* Keep the reject button from inheriting centering */
+.client-decision-actions .request-danger-button {
+  margin: 0 !important;
+}
+
+@media (max-width: 700px) {
+  .client-decision-actions {
+    grid-template-columns: 1fr;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .client-decision-actions textarea,
+  .client-decision-actions button:last-child {
+    grid-column: 1;
   }
 }

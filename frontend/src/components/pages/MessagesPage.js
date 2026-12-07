@@ -165,8 +165,8 @@ function QuoteActions({
 
       await sendEventMessage(
         vendorMessage
-          ? `Vendor submitted a quote of $${quotedPrice}: ${vendorMessage}`
-          : `Vendor submitted a quote of $${quotedPrice}.`,
+          ? `Your quote: $${quotedPrice} - ${vendorMessage}`
+          : `Your quote: $${quotedPrice}.`,
         request.client_id
       );
 
@@ -191,7 +191,7 @@ function QuoteActions({
         await declineCommissionRequest(request.id);
 
       await sendEventMessage(
-        "Vendor declined the commission request.",
+        "Vendor declined your request.",
         request.client_id
       );
 
@@ -223,12 +223,12 @@ function QuoteActions({
       let eventMessage;
 
       if (action === "accepted") {
-        eventMessage = "Client accepted the vendor quote.";
+        eventMessage = "You accepted the quote.";
       } else if (action === "rejected") {
-        eventMessage = "Client rejected the vendor quote.";
+        eventMessage = "You rejected the quote.";
       } else {
         eventMessage =
-          `Client requested negotiation: ${clientMessage}`;
+          `Your negotiation: ${clientMessage}`;
       }
 
       await sendEventMessage(
@@ -292,21 +292,24 @@ function QuoteActions({
             rows="2"
           />
 
-          <button type="submit" disabled={busy}>
-            {busy ? "Submitting..." : "Submit Quote"}
-          </button>
-        </form>
-      )}
+          <div className="quote-action-buttons">
+            <button type="submit" disabled={busy}>
+              {busy ? "Submitting..." : "Submit Quote"}
+            </button>
 
-      {canVendorDecline && (
-        <button
-          type="button"
-          className="request-danger-button"
-          onClick={handleVendorDecline}
-          disabled={busy}
-        >
-          {busy ? "Declining..." : "Decline Request"}
-        </button>
+            {canVendorDecline && (
+              <button
+                type="button"
+                className="request-danger-button"
+                onClick={handleVendorDecline}
+                disabled={busy}
+              >
+                {busy ? "Declining..." : "Decline Request"}
+              </button>
+            )}
+          </div>
+
+        </form>
       )}
 
       {canClientDecide && (
