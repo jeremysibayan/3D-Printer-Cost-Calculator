@@ -536,3 +536,39 @@ body,
 .shop-search input::placeholder {
   color: #b9c5c8;
 }
+
+.shop-filter-group select#shop-sort-by {
+    width: 100%;
+    margin-top: 0.4rem;
+    padding: 0.6rem 2.25rem 0.6rem 0.75rem;
+    background-color: #182228;
+    color: #e6edf3;
+    border: 1px solid #2a3942;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    line-height: 1.3;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239fb3be' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    background-size: 16px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.shop-filter-group select#shop-sort-by:hover {
+    border-color: #3d525e;
+    background-color: #1d2930;
+}
+
+.shop-filter-group select#shop-sort-by:focus {
+    outline: none;
+    border-color: #14b8a6;
+    box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.25);
+}
+
+.shop-filter-group select#shop-sort-by option {
+    background-color: #182228;
+    color: #e6edf3;
+}
