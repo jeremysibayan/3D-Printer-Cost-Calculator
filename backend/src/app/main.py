@@ -15,6 +15,9 @@ from app.routers import (
     messages,
 )
 
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("printcost.api")
@@ -22,11 +25,19 @@ logger = logging.getLogger("printcost.api")
 
 Base.metadata.create_all(bind=engine)
 
+UPLOAD_DIR = Path(__file__).resolve().parents[2] / "uploads"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
 app = FastAPI(
     title="PrintCost API",
     version="1.0.0",
 )
 
+app.mount(
+    "/uploads",
+    StaticFiles(directory=UPLOAD_DIR),
+    name="uploads",
+)
 
 app.add_middleware(
     CORSMiddleware,

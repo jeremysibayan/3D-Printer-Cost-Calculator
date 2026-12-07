@@ -1,6 +1,16 @@
 from typing import Optional
 
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import (
+    APIRouter, 
+    Depends,
+    File,
+    Form, 
+    Header, 
+    HTTPException,
+    Request,
+    UploadFile,
+)
+
 from sqlalchemy.orm import Session
 
 from app.core.auth import decode_access_token
@@ -42,9 +52,21 @@ from app.schemas.post import (
 from app.services.distance import haversine_miles
 from app.models.message import Message
 
+from pathlib import Path
+from uuid import uuid4
 
 router = APIRouter()
 
+UPLOAD_DIR = Path(__file__).resolve().parents[3] / "uploads"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
+ALLOWED_IMAGE_TYPES = {
+    "image/jpeg": ".jpg",
+    "image/png": ".png",
+    "image/webp": ".webp",
+}
+
+MAX_IMAGE_SIZE = 5 * 1024 * 1024
 
 def get_optional_current_user(
     authorization: Optional[str] = Header(default=None),
@@ -177,24 +199,64 @@ def get_listing(
     response_model=PostRead,
     status_code=201,
 )
-def create_listing(
-    listing_in: PostCreate,
+async def create_listing(
+    request: Request,
+    title: str = Form(...),
+    description: str = Form(...),
+    material_type: MaterialType = Form(...),
+    base_price: float = Form(...),
+    category: str = Form(...),
+    image: UploadFile | None = File(default=None),
     db: Session = Depends(get_db),
     current_user=Depends(require_vendor),
 ):
+    image_url = None
+    saved_image_path = None
+
+    if image is not None:
+        extension = ALLOWED_IMAGE_TYPES.get(image.content_type)
+
+        if extension is None:
+            raise HTTPException(
+                status_code=400,
+                detail="Only JPG, PNG, and WEBP images are allowed.",
+            )
+
+        image_data = await image.read(MAX_IMAGE_SIZE + 1)
+
+        if len(image_data) > MAX_IMAGE_SIZE:
+            raise HTTPException(
+                status_code=400,
+                detail="Image must be 5 MB or smaller.",
+            )
+
+        filename = f"{uuid4().hex}{extension}"
+        saved_image_path = UPLOAD_DIR / filename
+        saved_image_path.write_bytes(image_data)
+
+        image_url = str(request.base_url) + f"uploads/{filename}"
+
     try:
+        listing_in = PostCreate(
+            title=title,
+            description=description,
+            material_type=material_type,
+            base_price=base_price,
+            category=category,
+            image_url=image_url,
+        )
+
         return create_post(
             db,
             current_user.id,
             listing_in,
         )
 
-    except ValueError as error:
-        raise HTTPException(
-            status_code=400,
-            detail="Invalid listing data",
-        ) from error
+    except Exception:
+        if saved_image_path and saved_image_path.exists():
+            saved_image_path.unlink()
 
+        raise
 
 # Vendor updates their own listing
 @router.put(

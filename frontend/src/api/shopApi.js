@@ -23,7 +23,24 @@ export const getCertainShoplist = async (productId) => {
 
 //Allow vendor to create a listing of their own
 export const vendorCreateProduct = async (productData) => {
-  const response = await api.post("/api/shop", productData, authConfig());
+  const formData = new FormData();
+
+  formData.append("title", productData.title);
+  formData.append("description", productData.description);
+  formData.append("material_type", productData.material_type);
+  formData.append("base_price", productData.base_price);
+  formData.append("category", productData.category);
+
+  if (productData.imageFile) {
+    formData.append("image", productData.imageFile);
+  }
+
+  const response = await api.post(
+    "/api/shop",
+    formData,
+    authConfig()
+  );
+
   return response.data;
 };
 
