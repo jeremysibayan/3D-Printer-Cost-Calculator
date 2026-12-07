@@ -630,7 +630,7 @@ function Message() {
     <main className="messages-page">
       <div className="messages-header">
         <div>
-          <p className="messages-eyebrow">Communication</p>
+          {/* <p className="messages-eyebrow">Communication</p> */}
           <h1>Messages</h1>
           <p>Communicate with clients and vendors.</p>
         </div>

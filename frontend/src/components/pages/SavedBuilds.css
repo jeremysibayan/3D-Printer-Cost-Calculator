@@ -219,27 +219,68 @@ body,
   font-weight: bold;
 }
 
-/* Mobile layout */
+/*
+  Tablet and mobile saved-builds layout
+*/
 @media (max-width: 768px) {
-    .saved-build-card {
-        padding: 18px;
-    }
+  .saved-builds-page {
+    padding: 24px 18px;
+  }
 
-    .saved-build-card-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
+  .saved-builds-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
 
-    .saved-build-card-header button {
-        width: 100%;
-    }
+  .saved-build-form {
+    width: 100%;
+    padding: 20px;
+  }
 
-    .saved-build-actions {
-        flex-direction: column;
-    }
+  .saved-build-card {
+    width: 100%;
+    padding: 18px;
+  }
 
-    .saved-build-form,
-    .saved-build-actions button {
-        width: 100%;
-    }
+  .saved-build-card-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .saved-build-card-header button {
+    width: 100%;
+  }
+
+  .saved-build-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .saved-build-actions button {
+    width: 100%;
+  }
+}
+
+/* Smaller phone saved-builds layout */
+@media (max-width: 480px) {
+  .saved-builds-page {
+    padding: 18px 12px;
+  }
+
+  .saved-build-form {
+    padding: 16px;
+  }
+
+  .saved-build-card {
+    padding: 16px;
+  }
+
+  .saved-build-heading h1 {
+    font-size: 26px;
+  }
+
+  .saved-build-card details p {
+    overflow-wrap: anywhere;
+  }
 }
