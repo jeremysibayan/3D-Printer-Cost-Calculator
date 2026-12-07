@@ -56,6 +56,7 @@ class UserRead(ORMBaseSchema):
 	role: UserRole
 	business_name: Optional[str] = None
 	biography: Optional[str] = None
+	profile_image_url: Optional[str] = None
 	address: Optional[AddressRead] = None
 	created_at: datetime
 

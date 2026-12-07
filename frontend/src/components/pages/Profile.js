@@ -1,6 +1,16 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import { getCurrentUserInfo, updateCurrentUserInfo } from "../../api/userApi";
+
+import React, { 
+  useEffect, 
+  useState,
+} from "react";
+
+import { 
+  getCurrentUserInfo, 
+  updateCurrentUserInfo,
+  uploadProfilePicture, 
+} from "../../api/userApi";
+
 import "./Profile.css";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../../context/AuthContext";
@@ -19,15 +29,18 @@ const EMPTY_ADDRESS = {
 
 function Profile() {
   const [profile, setProfile] = useState(null);
+
   const [formData, setFormData] = useState({
     username: "",
     email: "",
   });
+
   const [addressData, setAddressData] = useState(EMPTY_ADDRESS);
   const { logout } = useAuth();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingPicture, setUploadingPicture] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
@@ -85,6 +98,33 @@ function Profile() {
   const handleLogout = () => {
     logout();
     router.replace("/login");
+  };
+
+  const handleProfilePictureChange = async (event) => {
+    const selectedFile = event.target.files?.[0];
+
+    if (!selectedFile) {
+      return;
+    }
+
+    setUploadingPicture(true);
+    setError("");
+
+    try {
+      const updatedUser =
+        await uploadProfilePicture(selectedFile);
+
+      setProfile(updatedUser);
+      toast.success("Profile picture updated");
+    } catch (err) {
+      setError(
+        err.response?.data?.detail ||
+          "Unable to upload profile picture."
+      );
+    } finally {
+      setUploadingPicture(false);
+      event.target.value = "";
+    }
   };
 
   const handleSubmit = async (event) => {
@@ -145,9 +185,31 @@ function Profile() {
     <section className="profile-page">
       <div className="profile-card">
         <div className="profile-header">
-          <div className="profile-avatar">
-            {profile.username?.charAt(0).toUpperCase()}
-          </div>
+
+          <label className="profile-avatar-upload">
+            {profile.profile_image_url ? (
+              <img
+                src={profile.profile_image_url}
+                alt={`${profile.username}'s profile`}
+                className="profile-avatar-image"
+              />
+            ) : (
+              <span>
+                {profile.username?.charAt(0).toUpperCase()}
+              </span>
+            )}
+
+            <span className="profile-avatar-overlay">
+              {uploadingPicture ? "Uploading..." : "Change"}
+            </span>
+
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={handleProfilePictureChange}
+              disabled={uploadingPicture}
+            />
+          </label>
 
           <div>
             <h1>My Profile</h1>

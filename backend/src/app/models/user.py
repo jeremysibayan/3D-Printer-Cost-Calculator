@@ -58,6 +58,7 @@ class User(Base):
 	role = Column(enum_column(UserRole, "user_role"), nullable=False)
 	business_name = Column(String(150), nullable=True)
 	biography = Column(Text, nullable=True)
+	profile_image_url = Column(String(500), nullable=True)
 	created_at = Column(
 		DateTime(timezone=True), nullable=False, server_default=func.now()
 	)

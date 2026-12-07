@@ -1,4 +1,15 @@
-from fastapi import APIRouter, Depends, status, HTTPException
+from fastapi import (
+    APIRouter, 
+    Depends,
+    File,
+    Header,  
+    HTTPException,
+    Request,
+    UploadFile,
+)
+
+from pathlib import Path
+from uuid import uuid4
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import get_current_user
@@ -10,6 +21,17 @@ from app.core.auth import decode_refresh_token
 from app.models.user import User
 
 router = APIRouter()
+
+UPLOAD_DIR = Path(__file__).resolve().parents[3] / "uploads"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
+ALLOWED_IMAGE_TYPES = {
+    "image/jpeg": ".jpg",
+    "image/png": ".png",
+    "image/webp": ".webp",
+}
+
+MAX_IMAGE_SIZE = 5 * 1024 * 1024
 
 #Have an existing user log in
 @router.post("/auth/login", response_model=Token)
@@ -115,3 +137,42 @@ def refresh_access_token(
         )
 
     return issue_access_token(user)
+
+@router.put(
+    "/users/me/profile-picture",
+    response_model=UserRead,
+)
+async def upload_profile_picture(
+    request: Request,
+    image: UploadFile = File(...),
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    extension = ALLOWED_IMAGE_TYPES.get(image.content_type)
+
+    if extension is None:
+        raise HTTPException(
+            status_code=400,
+            detail="Only JPG, PNG, and WEBP images are allowed.",
+        )
+
+    image_data = await image.read(MAX_IMAGE_SIZE + 1)
+
+    if len(image_data) > MAX_IMAGE_SIZE:
+        raise HTTPException(
+            status_code=400,
+            detail="Profile picture must be 5 MB or smaller.",
+        )
+
+    filename = f"{uuid4().hex}{extension}"
+    image_path = UPLOAD_DIR / filename
+    image_path.write_bytes(image_data)
+
+    current_user.profile_image_url = (
+        str(request.base_url) + f"uploads/{filename}"
+    )
+
+    db.commit()
+    db.refresh(current_user)
+
+    return current_user

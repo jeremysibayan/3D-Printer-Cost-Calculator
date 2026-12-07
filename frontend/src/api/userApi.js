@@ -41,3 +41,15 @@
 
         return response.data;
     };
+
+    export const uploadProfilePicture = async (imageFile) => {
+        const formData = new FormData();
+        formData.append("image", imageFile);
+
+        const response = await api.put(
+            "/api/users/me/profile-picture",
+            formData,
+            authConfig()
+        );
+        return response.data;
+    }
