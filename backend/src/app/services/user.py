@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.core.auth import (
     create_access_token,
+    create_refresh_token,
     hash_password,
     verify_password,
 )
@@ -67,17 +68,24 @@ def authenticate_user(
     return user
 
 def issue_access_token(user: User) -> Token:
-    token = create_access_token(
-        user_id = user.id,
-        role = user.role,
+    role = getattr(user.role, "value", user.role)
+
+    access_token = create_access_token(
+        user_id=user.id,
+        role=role,
+    )
+
+    refresh_token = create_refresh_token(
+        user_id=user.id,
+        role=role,
     )
 
     return Token(
-        access_token = token,
-        token_type = "bearer",
-        role = user.role,
+        access_token=access_token,
+        refresh_token=refresh_token,
+        token_type="bearer",
+        role=role,
     )
-
 
 def _geocode_address(address_data: dict) -> tuple[float | None, float | None]:
     if address_data.get("latitude") is not None and address_data.get("longitude") is not None:

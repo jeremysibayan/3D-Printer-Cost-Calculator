@@ -34,3 +34,10 @@
         const response = await api.post("/api/auth/login", loginData);
         return response.data;
     };
+
+    export const refreshAccessToken = async (refreshToken) => {
+        const response = await api.post("/api/auth/refresh", { 
+            refresh_token: refreshToken });
+
+        return response.data;
+    };

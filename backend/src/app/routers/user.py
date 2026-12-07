@@ -2,10 +2,12 @@ from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import get_current_user
-from  app.core.database import get_db
-from app.schemas.token import Token
+from app.core.database import get_db
+from app.schemas.token import Token, RefreshTokenRequest
 from app.schemas.user import UserCreate, LoginRequest, UserRead, UserUpdate
 from app.services.user import (authenticate_user, create_user, delete_user, issue_access_token, update_user)
+from app.core.auth import decode_refresh_token
+from app.models.user import User
 
 router = APIRouter()
 
@@ -83,3 +85,33 @@ def delete_user_profile(
             detail="User does not exist",
         )
     return None
+
+@router.post("/auth/refresh", response_model=Token)
+def refresh_access_token(
+    refresh_data: RefreshTokenRequest,
+    db: Session = Depends(get_db),
+):
+    token_data = decode_refresh_token(
+        refresh_data.refresh_token
+    )
+
+    if token_data is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid or expired refresh token",
+        )
+
+    user_id = token_data.get("sub")
+
+    try:
+        user = db.get(User, int(user_id))
+    except (TypeError, ValueError):
+        user = None
+
+    if user is None:
+        raise HTTPException(
+            status_code=401,
+            detail="User not found",
+        )
+
+    return issue_access_token(user)
