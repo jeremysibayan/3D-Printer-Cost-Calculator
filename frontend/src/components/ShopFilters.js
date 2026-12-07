@@ -135,7 +135,7 @@ function ShopFilters({ filters, setFilters, isVendor, sortBy, setSortBy }) {
                     <Label htmlFor="filter-distance">Shipping Distance</Label>
                     <span>
                         {Number(filters.shippingDistance) >= 1000
-                            ? "Any distance"
+                            ? "Any distance, beware the tariffs 😱"
                             : `Within ${filters.shippingDistance} mi`}
                     </span>
                 </div>
