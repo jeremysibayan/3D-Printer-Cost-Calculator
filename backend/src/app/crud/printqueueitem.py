@@ -84,6 +84,55 @@ def add_commission_request_to_queue(
 
     return queue_item
 
+def add_paid_commission_request_to_queue(
+    db: Session,
+    request_id: int,
+    client_id: int,
+) -> PrintQueueItem:
+    request = (
+        db.query(CommissionRequest)
+        .filter(
+            CommissionRequest.id == request_id,
+            CommissionRequest.client_id == client_id,
+            CommissionRequest.status
+            == CommissionRequestStatus.ACCEPTED,
+        )
+        .first()
+    )
+
+    if request is None:
+        raise LookupError(
+            "Accepted commission request not found."
+        )
+
+    existing_item = (
+        db.query(PrintQueueItem)
+        .filter(
+            PrintQueueItem.commission_request_id
+            == request_id
+        )
+        .first()
+    )
+
+    if existing_item is not None:
+        raise ValueError(
+            "This request is already in the print queue."
+        )
+
+    queue_item = PrintQueueItem(
+        commission_request_id=request_id,
+        vendor_id=request.vendor_id,
+        queue_status="Queued",
+        progress_percentage=0,
+        priority=0,
+    )
+
+    db.add(queue_item)
+    db.commit()
+    db.refresh(queue_item)
+
+    return queue_item
+
 
 def get_print_queue_item(
     db: Session,

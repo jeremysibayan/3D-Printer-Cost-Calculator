@@ -56,3 +56,15 @@ export const addRequestToQueue = async (requestId) => {
 
   return response.data;
 };
+
+export const completePaymentAndAddToQueue = async (
+  requestId
+) => {
+  const response = await api.post(
+    `/api/print-queue/from-request/${requestId}/payment`,
+    {},
+    authConfig()
+  );
+
+  return response.data;
+};

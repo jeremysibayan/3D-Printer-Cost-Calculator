@@ -9,6 +9,7 @@ from app.core.dependencies import (
 
 from app.crud.printqueueitem import (
     add_commission_request_to_queue,
+    add_paid_commission_request_to_queue,
     create_print_queue_item,
     delete_print_queue_item,
     get_print_queue_item,
@@ -88,6 +89,35 @@ def add_request_to_queue(
             db=db,
             request_id=request_id,
             vendor_id=current_user.id,
+        )
+
+    except LookupError as error:
+        raise HTTPException(
+            status_code=404,
+            detail=str(error),
+        ) from error
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error),
+        ) from error
+
+@router.post(
+    "/print-queue/from-request/{request_id}/payment",
+    response_model=PrintQueueItemRead,
+    status_code=201,
+)
+def complete_payment_and_add_to_queue(
+    request_id: int,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    try:
+        return add_paid_commission_request_to_queue(
+            db=db,
+            request_id=request_id,
+            client_id=current_user.id,
         )
 
     except LookupError as error:

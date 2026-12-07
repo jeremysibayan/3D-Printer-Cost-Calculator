@@ -16,6 +16,7 @@ import {
   declineCommissionRequest,
 } from "../../api/shopApi";
 
+import { useRouter } from "next/navigation";
 import { useAuth } from "../../context/AuthContext";
 import "./MessagesPage.css";
 
@@ -121,6 +122,9 @@ function QuoteActions({
   onUpdated,
   onMessageCreated,
 }) {
+
+  const router = useRouter();
+
   const [quotedPrice, setQuotedPrice] = useState(
     request.quoted_price || ""
   );
@@ -252,6 +256,11 @@ function QuoteActions({
 
       onUpdated(updatedRequest);
       setClientMessage("");
+
+      if (action === "accepted" || action === "accept") {
+        router.push(`/payment/${request.id}`);
+      }
+
     } catch (requestError) {
       setActionError(
         requestError.response?.data?.detail ||

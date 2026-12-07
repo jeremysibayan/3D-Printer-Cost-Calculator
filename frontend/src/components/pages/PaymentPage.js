@@ -1,57 +1,133 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
-import { getCommissionRequest } from "../../api/shopApi";
 
-function PaymentPage() {
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import { completePaymentAndAddToQueue } from "../../api/printQueueApi";
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
+import { toast } from "sonner";
+import "./PaymentPage.css";
+
+function PaymentPage({ requestId }) {
   const router = useRouter();
-  const { requestId } = useParams();
 
-  const [request, setRequest] = useState(null);
+  const [cardData, setCardData] = useState({
+    cardName: "",
+    cardNumber: "",
+    expiration: "",
+    cvv: "",
+  });
+
+  const [processing, setProcessing] = useState(false);
   const [error, setError] = useState("");
 
-   useEffect(() => {
-     if (!requestId) {
-       return;
-     }
+  const handleChange = (event) => {
+    setCardData({
+      ...cardData,
+      [event.target.name]: event.target.value,
+    });
+  };
 
-     async function loadRequest() {
-       try {
-         const data = await getCommissionRequest(requestId);
-         setRequest(data);
-       } catch (requestError) {
-         setError(
-           requestError.response?.data?.detail ||
-             "Unable to load payment request."
-         );
-       }
-     }
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setProcessing(true);
+    setError("");
 
-     loadRequest();
-  }, [requestId]);
+    try {
+      await completePaymentAndAddToQueue(requestId);
+
+      toast.success("Payment completed successfully.");
+      router.replace("/print-queue");
+    } catch (requestError) {
+      setError(
+        requestError.response?.data?.detail ||
+          "Unable to complete payment."
+      );
+    } finally {
+      setProcessing(false);
+    }
+  };
 
   return (
     <main className="payment-page">
-      <h1>Payment</h1>
+      <section className="payment-card">
+        <p className="payment-eyebrow">Checkout</p>
 
-      <p>
-        This is a simulated payment page for the class project.
-      </p>
+        <h1>Complete Payment</h1>
 
-      {/* {error && <p role="alert">{error}</p>} */}
-
-      {request && (
-        <p>
-          Amount due: ${request.quoted_price}
+        <p className="payment-description">
+          Enter payment information to place this commission
+          in the print queue.
         </p>
-      )}
 
-      <button
-        type="button"
-        onClick={() => router.push("/commission-requests")}
-      >
-        Confirm Demo Payment
-      </button>
+        <p className="payment-demo-note">
+          This is a simulated payment for demonstration purposes.
+          No card information is stored.
+        </p>
+
+        {error && (
+          <p className="payment-error" role="alert">
+            {error}
+          </p>
+        )}
+
+        <form onSubmit={handleSubmit}>
+          <Label>
+            Name on Card
+            <Input
+              name="cardName"
+              value={cardData.cardName}
+              onChange={handleChange}
+              required
+            />
+          </Label>
+
+          <Label>
+            Card Number
+            <Input
+              name="cardNumber"
+              inputMode="numeric"
+              maxLength="19"
+              placeholder="1234 5678 9012 3456"
+              value={cardData.cardNumber}
+              onChange={handleChange}
+              required
+            />
+          </Label>
+
+          <div className="payment-row">
+            <Label>
+              Expiration
+              <Input
+                name="expiration"
+                placeholder="MM/YY"
+                value={cardData.expiration}
+                onChange={handleChange}
+                required
+              />
+            </Label>
+
+            <Label>
+              CVV
+              <Input
+                name="cvv"
+                type="password"
+                maxLength="4"
+                value={cardData.cvv}
+                onChange={handleChange}
+                required
+              />
+            </Label>
+          </div>
+
+          <Button type="submit" disabled={processing}>
+            {processing
+              ? "Processing..."
+              : "Complete Payment"}
+          </Button>
+        </form>
+      </section>
     </main>
   );
 }
