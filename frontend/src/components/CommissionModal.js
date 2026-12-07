@@ -115,7 +115,15 @@ function CommissionModal({ isOpen, onClose, selectedItem }) {
 
         await sendMessage({
             recipient_id: vendorId,
-            message_text: formData.description,
+
+            message_text: [
+                `Commission request: ${formData.item_name}`,
+                `Description: ${formData.description}`,
+                `Material: ${formData.material_type}`,
+                `Target budget: ${formData.budget}`,
+                `Target delivery: ${formData.delivery_days}`,
+            ].join("\n"),
+
             listing_id: selectedItem.id,
             commission_request_id: createdRequest.id,
         }

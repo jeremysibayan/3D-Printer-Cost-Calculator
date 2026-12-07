@@ -1,11 +1,18 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+
 import {
   getMessages,
   markMessageAsRead,
   sendMessage,
 } from "../../api/messageApi";
+
+import {
+  getCertainShoplist,
+  getCommissionRequests,
+} from "../../api/shopApi";
+
 import { useAuth } from "../../context/AuthContext";
 import "./MessagesPage.css";
 
@@ -26,6 +33,59 @@ function formatMessageTime(dateValue) {
   return new Date(dateValue).toLocaleString();
 }
 
+function CommissionRequestCard({ request, listing}) {
+  return (
+    <article className="commission-request-card">
+      {listing?.image_url && (
+        <img
+          src={listing.image_url}
+          alt={listing.title || request.item_name}
+          className="commission-request-image"
+        />
+      )}
+
+      <div className="commission-request-card-content">
+        <p className="commission-request-label">
+          Commission Request
+        </p>
+
+        <h3>{request.item_name}</h3>
+
+        <p className="commission-request-description">
+          {request.description}
+        </p>
+
+        <div className="commission-request-details">
+          <span>
+            Material: <strong>{request.material_type}</strong>
+          </span>
+
+          <span>
+            Budget: <strong>${request.budget}</strong>
+          </span>
+
+          <span>
+            Delivery:{" "}
+            <strong>{request.delivery_days} days</strong>
+          </span>
+
+          <span>
+            Status: <strong>{request.status}</strong>
+          </span>
+        </div>
+
+        {request.quoted_price !== null &&
+          request.quoted_price !== undefined && (
+            <p className="commission-request-quote">
+              Vendor Quote:{" "}
+              <strong>${request.quoted_price}</strong>
+            </p>
+          )}
+      </div>
+    </article>
+  );
+}
+
 function Message() {
   const { user } = useAuth();
 
@@ -35,21 +95,63 @@ function Message() {
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [commissionRequests, setCommissionRequests] = useState([]);
+  const [listingDetails, setListingDetails] = useState({});
 
   const loadMessages = async () => {
-    try {
-      const messageData = await getMessages();
-      setMessages(messageData);
-      setError("");
-    } catch (requestError) {
-      setError(
-        requestError.response?.data?.detail ||
-          "Unable to load your messages."
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+  try {
+    const [messageData, requestData] =
+      await Promise.all([
+        getMessages(),
+        getCommissionRequests(),
+      ]);
+
+    setMessages(messageData);
+    setCommissionRequests(requestData);
+    setError("");
+
+    const listingIds = [
+      ...new Set(
+        requestData
+          .map((request) => request.listing_id)
+          .filter(Boolean)
+      ),
+    ];
+
+    const listingResults = await Promise.all(
+      listingIds.map(async (listingId) => {
+        try {
+          const listing = await getCertainShoplist(listingId);
+
+          return {
+            listingId,
+            listing,
+          };
+        } catch (listingError) {
+          return {
+            listingId,
+            listing: null,
+          };
+        }
+      })
+    );
+
+    const listingMap = {};
+
+    listingResults.forEach(({ listingId, listing }) => {
+      listingMap[listingId] = listing;
+    });
+
+    setListingDetails(listingMap);
+  } catch (requestError) {
+    setError(
+      requestError.response?.data?.detail ||
+        "Unable to load your messages."
+    );
+  } finally {
+    setLoading(false);
+  }
+};
 
   useEffect(() => {
     loadMessages();
@@ -70,14 +172,23 @@ function Message() {
       const key = getThreadKey(message);
 
       if (!groupedThreads.has(key)) {
-        const otherUserId =
-          message.sender_id === user?.id
-            ? message.recipient_id
-            : message.sender_id;
+        const viewingOwnMessage =
+          message.sender_id === user?.id;
+
+        const otherUserId = viewingOwnMessage
+          ? message.recipient_id
+          : message.sender_id;
+
+        const otherUserName = viewingOwnMessage
+          ? message.recipient_username ||
+            `User #${message.recipient_id}`
+          : message.sender_username ||
+            `User #${message.sender_id}`;
 
         groupedThreads.set(key, {
           key,
           otherUserId,
+          otherUserName,
           listingId: message.listing_id,
           commissionRequestId:
             message.commission_request_id,
@@ -237,7 +348,7 @@ function Message() {
                   onClick={() => handleSelectThread(thread)}
                 >
                   <strong>
-                    User #{thread.otherUserId}
+                    {thread.otherUserName}
                   </strong>
 
                   <span>
@@ -276,7 +387,7 @@ function Message() {
                   </p>
 
                   <h2>
-                    User #{selectedThread.otherUserId}
+                    {selectedThread.otherUserName}
                   </h2>
 
                   <span>
@@ -294,20 +405,51 @@ function Message() {
                   const isOwnMessage =
                     message.sender_id === user?.id;
 
+                  const request = message.commission_request_id
+                    ? commissionRequests.find(
+                      (item) =>
+                        item.id === message.commission_request_id
+                      )
+                    : null;
+
+                  const firstRequestMessage =
+                      selectedThread.messages.find(
+                        (item) =>
+                          item.commission_request_id ===
+                          message.commission_request_id
+                      );
+
+                  const shouldShowRequestCard =
+                      request &&
+                      firstRequestMessage?.id === message.id;
+
                   return (
-                    <div
-                      className={`message-bubble ${
-                        isOwnMessage
-                          ? "message-bubble-own"
-                          : "message-bubble-other"
-                      }`}
-                      key={message.id}
-                    >
-                      <p>{message.message_text}</p>
-                      <small>
-                        {formatMessageTime(message.created_at)}
-                      </small>
-                    </div>
+                    <React.Fragment key={message.id}>
+                      {shouldShowRequestCard && (
+                        <CommissionRequestCard
+                          request={request}
+                          listing={
+                            listingDetails[request.listing_id]
+                          }
+                        />
+                      )}
+
+                      {!shouldShowRequestCard && (
+                        <div
+                          className={`message-bubble ${
+                            isOwnMessage
+                              ? "message-bubble-own"
+                              : "message-bubble-other"
+                          }`}
+                        >
+                          <p>{message.message_text}</p>
+
+                          <small>
+                            {formatMessageTime(message.created_at)}
+                          </small>
+                        </div>
+                      )}
+                    </React.Fragment>
                   );
                 })}
               </div>

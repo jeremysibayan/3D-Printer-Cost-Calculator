@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import DateTime, ForeignKey, Integer, Text, func
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
 
@@ -55,3 +55,21 @@ class Message(Base):
         DateTime(timezone=True),
         nullable=True,
     )
+
+    sender = relationship(
+        "User",
+        foreign_keys=[sender_id],
+    )
+
+    recipient = relationship(
+        "User",
+        foreign_keys=[recipient_id],
+    )
+
+    @property
+    def sender_username(self) -> str | None:
+        return self.sender.username if self.sender else None
+
+    @property
+    def recipient_username(self) -> str | None:
+        return self.recipient.username if self.recipient else None

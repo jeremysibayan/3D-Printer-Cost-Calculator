@@ -19,5 +19,7 @@ class MessageRead(BaseModel):
     message_text: str
     created_at: datetime
     read_at: datetime | None = None
+    sender_username: str | None = None
+    recipient_username: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
