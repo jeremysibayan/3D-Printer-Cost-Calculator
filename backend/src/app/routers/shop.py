@@ -1,7 +1,8 @@
 from typing import Optional
 
 from fastapi import (
-    APIRouter, 
+    APIRouter,
+    BackgroundTasks, 
     Depends,
     File,
     Form, 
@@ -12,6 +13,7 @@ from fastapi import (
 )
 
 from sqlalchemy.orm import Session
+from app.services.email import send_email
 
 from app.core.auth import decode_access_token
 from app.core.database import get_db
@@ -429,16 +431,32 @@ def get_request(
 def submit_quote(
     request_id: int,
     quote_in: CommissionQuote,
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
     current_user=Depends(require_vendor),
 ):
     try:
-        return submit_commission_quote(
+        updated_request = submit_commission_quote(
             db=db,
             request_id=request_id,
             vendor_id=current_user.id,
             quote_in=quote_in,
         )
+
+        if updated_request.client and updated_request.client.email:
+            background_tasks.add_task(
+                send_email,
+                updated_request.client.email,
+                "New Quote Received - PrintCost",
+                (
+                    f"{current_user.username} submitted a quote for "
+                    f"'{updated_request.item_name}'.\n\n"
+                    f"Quote amount: ${updated_request.quoted_price}\n\n"
+                    f"Log in to PrintCost to review the quote."
+                ),
+            )
+
+        return updated_request
 
     except LookupError as error:
         raise HTTPException(
@@ -519,16 +537,37 @@ def decline_request(
 def decide_request(
     request_id: int,
     decision_in: CommissionDecision,
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
     current_user=Depends(require_client),
 ):
     try:
-        return decide_commission_request(
+        updated_request = decide_commission_request(
             db=db,
             request_id=request_id,
             client_id=current_user.id,
             decision_in=decision_in,
         )
+
+        if updated_request.vendor and updated_request.vendor.email:
+            decision_text = (
+                "accepted"
+                if updated_request.status.value == "accepted"
+                else "rejected"
+            )
+
+            background_tasks.add_task(
+                send_email,
+                updated_request.vendor.email,
+                "Quote Decision Updated - PrintCost",
+                (
+                    f"{current_user.username} {decision_text} your quote for "
+                    f"'{updated_request.item_name}'.\n\n"
+                    f"Log in to PrintCost to view the conversation."
+                ),
+            )
+
+        return updated_request
 
     except LookupError as error:
         raise HTTPException(

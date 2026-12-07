@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -10,6 +10,8 @@ from app.crud.message import (
 )
 from app.schemas.message import MessageCreate, MessageRead
 
+from app.models.user import User
+from app.services.email import send_email
 
 router = APIRouter()
 
@@ -35,20 +37,33 @@ def get_my_messages(
 )
 def send_message(
     message_in: MessageCreate,
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    if message_in.recipient_id == current_user.id:
-        raise HTTPException(
-            status_code=400,
-            detail="You cannot send a message to yourself.",
-        )
 
-    return create_message(
+    message = create_message(
         db=db,
         sender_id=current_user.id,
         message_in=message_in,
     )
+
+    recipient = db.get(User, message_in.recipient_id)
+
+    if recipient and recipient.email:
+        background_tasks.add_task(
+            send_email,
+            recipient.email,
+            f"New message from {current_user.username} - PrintCost",
+            (
+                f"You received a new message from "
+                f"{current_user.username}.\n\n"
+                f"{message_in.message_text}\n\n"
+                f"Log in to PrintCost to respond."
+            ),
+        )
+
+    return message
 
 
 @router.patch(
