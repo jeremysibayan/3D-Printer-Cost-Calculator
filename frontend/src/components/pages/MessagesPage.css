@@ -600,3 +600,38 @@
     grid-column: 1;
   }
 }
+
+.conversation-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.message-user-avatar {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: #ff5b32;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.message-user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.conversation-user-header {
+  margin-bottom: 6px;
+}
+
+.conversation-user-header h2 {
+  margin: 0;
+}

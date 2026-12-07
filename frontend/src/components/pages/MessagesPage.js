@@ -36,6 +36,20 @@ function formatMessageTime(dateValue) {
   return new Date(dateValue).toLocaleString();
 }
 
+function UserAvatar({ name, imageUrl, className = "" }) {
+  const initial = name?.charAt(0).toUpperCase() || "?";
+
+  return (
+    <span className={`message-user-avatar ${className}`}>
+      {imageUrl ? (
+        <img src={imageUrl} alt={`${name}'s profile`} />
+      ) : (
+        initial
+      )}
+    </span>
+  );
+}
+
 function QuoteEventCard({ request }) {
   if (
     request.quoted_price === null ||
@@ -459,10 +473,15 @@ function Message() {
           : message.sender_username ||
             `User #${message.sender_id}`;
 
+        const otherUserImage = viewingOwnMessage
+          ? message.recipient_profile_image_url
+          : message.sender_profile_image_url;
+
         groupedThreads.set(key, {
           key,
           otherUserId,
           otherUserName,
+          otherUserImage,
           listingId: message.listing_id,
           commissionRequestId:
             message.commission_request_id,
@@ -647,9 +666,14 @@ function Message() {
                   key={thread.key}
                   onClick={() => handleSelectThread(thread)}
                 >
-                  <strong>
-                    {thread.otherUserName}
-                  </strong>
+                  <div className="conversation-user">
+                    <UserAvatar
+                      name={thread.otherUserName}
+                      imageUrl={thread.otherUserImage}
+                    />
+
+                    <strong>{thread.otherUserName}</strong>
+                  </div>
 
                   <span>
                     {thread.commissionRequestId
@@ -686,9 +710,14 @@ function Message() {
                     Conversation
                   </p>
 
-                  <h2>
-                    {selectedThread.otherUserName}
-                  </h2>
+                  <div className="conversation-user conversation-user-header">
+                    <UserAvatar
+                      name={selectedThread.otherUserName}
+                      imageUrl={selectedThread.otherUserImage}
+                    />
+
+                    <h2>{selectedThread.otherUserName}</h2>
+                  </div>
 
                   <span>
                     {selectedThread.commissionRequestId
