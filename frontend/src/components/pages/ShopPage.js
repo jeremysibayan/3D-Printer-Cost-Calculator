@@ -90,9 +90,8 @@ function ShopPage() {
     const [imageFile, setImageFile] = useState(null);
 
     const [filters, setFilters] = useState({
-        budget: 200,
+        budget: 1000,
         shippingDistance: 1000,
-        deliveryTime: 14,
         materials: [],
         category: "",
         showOnlyMine: false,

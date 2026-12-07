@@ -50,9 +50,8 @@ function ShopFilters({ filters, setFilters, isVendor, sortBy, setSortBy }) {
 
     function handleReset() {
         setFilters({
-            budget: 200,
+            budget: 1000,
             shippingDistance: 1000,
-            deliveryTime: 14,
             materials: [],
             category: "",
             showOnlyMine: false,
@@ -113,14 +112,18 @@ function ShopFilters({ filters, setFilters, isVendor, sortBy, setSortBy }) {
             <div className="shop-filter-group">
                 <div className="shop-filter-label-row">
                     <Label htmlFor="filter-budget">Max Budget</Label>
-                    <span>${filters.budget}</span>
+                    <span>
+                        {Number(filters.budget) >= 1000
+                            ? "Any price, big spender 😎"
+                            : `$${filters.budget}`}
+                    </span>
                 </div>
                 <Input
                     id="filter-budget"
                     type="range"
                     min="10"
-                    max="500"
-                    step="10"
+                    max="1000"
+                    step="5"
                     value={filters.budget}
                     onChange={(e) => handleSliderChange(e, "budget")}
                 />
@@ -147,8 +150,8 @@ function ShopFilters({ filters, setFilters, isVendor, sortBy, setSortBy }) {
                 />
             </div>
 
-            {/* Delivery Time Filter */}
-            <div className="shop-filter-group">
+            {/* Delivery Time Filter (PHASED OUT)*/}
+            {/* <div className="shop-filter-group">
                 <div className="shop-filter-label-row">
                     <Label htmlFor="filter-delivery">Delivery Time</Label>
                     <span>Within {filters.deliveryTime} days</span>
@@ -162,7 +165,7 @@ function ShopFilters({ filters, setFilters, isVendor, sortBy, setSortBy }) {
                     value={filters.deliveryTime}
                     onChange={(e) => handleSliderChange(e, "deliveryTime")}
                 />
-            </div>
+            </div> */}
 
             <hr className="shop-filter-divider" />
 
