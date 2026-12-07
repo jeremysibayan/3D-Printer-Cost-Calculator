@@ -11,6 +11,9 @@ import {
 import {
   getCertainShoplist,
   getCommissionRequests,
+  submitCommissionQuote,
+  decideCommissionRequest,
+  declineCommissionRequest,
 } from "../../api/shopApi";
 
 import { useAuth } from "../../context/AuthContext";
@@ -33,7 +36,31 @@ function formatMessageTime(dateValue) {
   return new Date(dateValue).toLocaleString();
 }
 
-function CommissionRequestCard({ request, listing}) {
+function QuoteEventCard({ request }) {
+  if (
+    request.quoted_price === null ||
+    request.quoted_price === undefined
+  ) {
+    return null;
+  }
+
+  return (
+    <article className="quote-event-card">
+      <p className="quote-event-label">
+        Vendor Offer
+      </p>
+
+      <h3>${request.quoted_price}</h3>
+
+      <p>
+        Status:{" "}
+        <strong>{request.status}</strong>
+      </p>
+    </article>
+  );
+}
+
+function CommissionRequestCard({ request, listing }) {
   return (
     <article className="commission-request-card">
       {listing?.image_url && (
@@ -68,21 +95,265 @@ function CommissionRequestCard({ request, listing}) {
             Delivery:{" "}
             <strong>{request.delivery_days} days</strong>
           </span>
-
-          <span>
-            Status: <strong>{request.status}</strong>
-          </span>
         </div>
-
-        {request.quoted_price !== null &&
-          request.quoted_price !== undefined && (
-            <p className="commission-request-quote">
-              Vendor Quote:{" "}
-              <strong>${request.quoted_price}</strong>
-            </p>
-          )}
       </div>
     </article>
+  );
+}
+
+function QuoteActions({
+  request,
+  currentUser,
+  onUpdated,
+  onMessageCreated,
+}) {
+  const [quotedPrice, setQuotedPrice] = useState(
+    request.quoted_price || ""
+  );
+
+  const [vendorMessage, setVendorMessage] = useState(
+    ""
+  );
+
+  const [clientMessage, setClientMessage] = useState(
+    ""
+  );
+
+  const [busy, setBusy] = useState(false);
+  const [actionError, setActionError] = useState("");
+
+  const isVendor =
+    currentUser?.id === request.vendor_id;
+
+  const isClient =
+    currentUser?.id === request.client_id;
+
+  const canVendorQuote =
+    isVendor &&
+    ["submitted", "negotiation_requested"].includes(
+      request.status
+    );
+
+  const canVendorDecline =
+    isVendor && request.status === "submitted";
+
+  const canClientDecide =
+    isClient && request.status === "quoted";
+
+  const sendEventMessage = async (text, recipientId) => {
+    const newMessage = await sendMessage({
+      recipient_id: recipientId,
+      message_text: text,
+      listing_id: request.listing_id,
+      commission_request_id: request.id,
+    });
+
+    onMessageCreated(newMessage);
+  };
+
+  const handleSubmitQuote = async (event) => {
+    event.preventDefault();
+    setBusy(true);
+    setActionError("");
+
+    try {
+      const updatedRequest =
+        await submitCommissionQuote(request.id, {
+          quoted_price: Number(quotedPrice),
+          vendor_message: vendorMessage || null,
+        });
+
+      await sendEventMessage(
+        vendorMessage
+          ? `Vendor submitted a quote of $${quotedPrice}: ${vendorMessage}`
+          : `Vendor submitted a quote of $${quotedPrice}.`,
+        request.client_id
+      );
+
+      onUpdated(updatedRequest);
+      setVendorMessage("");
+    } catch (requestError) {
+      setActionError(
+        requestError.response?.data?.detail ||
+          "Unable to submit the quote."
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleVendorDecline = async () => {
+    setBusy(true);
+    setActionError("");
+
+    try {
+      const updatedRequest =
+        await declineCommissionRequest(request.id);
+
+      await sendEventMessage(
+        "Vendor declined the commission request.",
+        request.client_id
+      );
+
+      onUpdated(updatedRequest);
+    } catch (requestError) {
+      setActionError(
+        requestError.response?.data?.detail ||
+          "Unable to decline this request."
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleClientDecision = async (action) => {
+    setBusy(true);
+    setActionError("");
+
+    try {
+      const updatedRequest =
+        await decideCommissionRequest(
+          request.id,
+          action,
+          action === "negotiate"
+            ? clientMessage
+            : null
+        );
+
+      let eventMessage;
+
+      if (action === "accepted") {
+        eventMessage = "Client accepted the vendor quote.";
+      } else if (action === "rejected") {
+        eventMessage = "Client rejected the vendor quote.";
+      } else {
+        eventMessage =
+          `Client requested negotiation: ${clientMessage}`;
+      }
+
+      await sendEventMessage(
+        eventMessage,
+        request.vendor_id
+      );
+
+      onUpdated(updatedRequest);
+      setClientMessage("");
+    } catch (requestError) {
+      setActionError(
+        requestError.response?.data?.detail ||
+          "Unable to update the quote decision."
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (
+    !canVendorQuote &&
+    !canVendorDecline &&
+    !canClientDecide
+  ) {
+    return null;
+  }
+
+  return (
+    <section className="quote-actions-panel">
+      {actionError && (
+        <p className="messages-error" role="alert">
+          {actionError}
+        </p>
+      )}
+
+      {canVendorQuote && (
+        <form
+          className="quote-action-form"
+          onSubmit={handleSubmitQuote}
+        >
+          <label>
+            Quote price
+            <input
+              type="number"
+              min="0.01"
+              step="0.01"
+              value={quotedPrice}
+              onChange={(event) =>
+                setQuotedPrice(event.target.value)
+              }
+              required
+            />
+          </label>
+
+          <textarea
+            value={vendorMessage}
+            onChange={(event) =>
+              setVendorMessage(event.target.value)
+            }
+            placeholder="Optional message to the client..."
+            rows="2"
+          />
+
+          <button type="submit" disabled={busy}>
+            {busy ? "Submitting..." : "Submit Quote"}
+          </button>
+        </form>
+      )}
+
+      {canVendorDecline && (
+        <button
+          type="button"
+          className="request-danger-button"
+          onClick={handleVendorDecline}
+          disabled={busy}
+        >
+          {busy ? "Declining..." : "Decline Request"}
+        </button>
+      )}
+
+      {canClientDecide && (
+        <div className="client-decision-actions">
+          <button
+            type="button"
+            onClick={() =>
+              handleClientDecision("accepted")
+            }
+            disabled={busy}
+          >
+            Accept Quote
+          </button>
+
+          <button
+            type="button"
+            className="request-danger-button"
+            onClick={() =>
+              handleClientDecision("rejected")
+            }
+            disabled={busy}
+          >
+            Reject Quote
+          </button>
+
+          <textarea
+            value={clientMessage}
+            onChange={(event) =>
+              setClientMessage(event.target.value)
+            }
+            placeholder="Optional negotiation message..."
+            rows="2"
+          />
+
+          <button
+            type="button"
+            className="request-secondary-button"
+            onClick={() =>
+              handleClientDecision("negotiate")
+            }
+            disabled={busy || !clientMessage.trim()}
+          >
+            Request Negotiation
+          </button>
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -219,6 +490,32 @@ function Message() {
   const selectedThread = threads.find(
     (thread) => thread.key === selectedThreadKey
   );
+
+  const selectedRequest =
+    selectedThread?.commissionRequestId
+      ? commissionRequests.find(
+          (request) =>
+            request.id ===
+            selectedThread.commissionRequestId
+        )
+      : null;
+
+  const handleRequestUpdated = (updatedRequest) => {
+    setCommissionRequests((currentRequests) =>
+      currentRequests.map((request) =>
+        request.id === updatedRequest.id
+          ? updatedRequest
+          : request
+      )
+    ); 
+  };
+
+  const handleMessageCreated = (newMessage) => {
+    setMessages((currentMessages) => [
+      ...currentMessages,
+      newMessage,
+    ]);
+  };
 
   const handleSelectThread = async (thread) => {
     setSelectedThreadKey(thread.key);
@@ -401,59 +698,53 @@ function Message() {
               </header>
 
               <div className="conversation-messages">
+                {selectedRequest && (
+                  <CommissionRequestCard
+                    request={selectedRequest}
+                    listing={
+                      listingDetails[selectedRequest.listing_id]
+                    }
+                  />
+                )}
+
+                {selectedRequest && (
+                  <QuoteEventCard
+                    request={selectedRequest}
+                  />
+                )}
+
                 {selectedThread.messages.map((message) => {
                   const isOwnMessage =
                     message.sender_id === user?.id;
 
-                  const request = message.commission_request_id
-                    ? commissionRequests.find(
-                      (item) =>
-                        item.id === message.commission_request_id
-                      )
-                    : null;
-
-                  const firstRequestMessage =
-                      selectedThread.messages.find(
-                        (item) =>
-                          item.commission_request_id ===
-                          message.commission_request_id
-                      );
-
-                  const shouldShowRequestCard =
-                      request &&
-                      firstRequestMessage?.id === message.id;
-
                   return (
-                    <React.Fragment key={message.id}>
-                      {shouldShowRequestCard && (
-                        <CommissionRequestCard
-                          request={request}
-                          listing={
-                            listingDetails[request.listing_id]
-                          }
-                        />
-                      )}
+                    <div
+                      className={`message-bubble ${
+                        isOwnMessage
+                          ? "message-bubble-own"
+                          : "message-bubble-other"
+                      }`}
+                      key={message.id}
+                    >
+                      <p>{message.message_text}</p>
 
-                      {!shouldShowRequestCard && (
-                        <div
-                          className={`message-bubble ${
-                            isOwnMessage
-                              ? "message-bubble-own"
-                              : "message-bubble-other"
-                          }`}
-                        >
-                          <p>{message.message_text}</p>
-
-                          <small>
-                            {formatMessageTime(message.created_at)}
-                          </small>
-                        </div>
-                      )}
-                    </React.Fragment>
+                      <small>
+                        {formatMessageTime(message.created_at)}
+                      </small>
+                    </div>
                   );
                 })}
               </div>
-
+              
+              {selectedRequest && (
+                <QuoteActions
+                  request={selectedRequest}
+                  currentUser={user}
+                  onUpdated={handleRequestUpdated}
+                  onMessageCreated={handleMessageCreated}
+                />
+              )}
+              
               <form
                 className="message-composer"
                 onSubmit={handleSendMessage}

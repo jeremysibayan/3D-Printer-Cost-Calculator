@@ -319,6 +319,107 @@
   color: #f5dfbb;
 }
 
+.request-extra-message {
+  margin-top: 16px;
+  padding: 12px;
+  border-left: 3px solid #61c4c5;
+  background-color: #20282e;
+  color: #f5dfbb;
+}
+
+.request-extra-message p {
+  margin: 6px 0 0;
+  color: #ffffff;
+}
+
+.quote-action-form,
+.client-decision-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.quote-action-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #91b8bd;
+  font-weight: 700;
+}
+
+.quote-action-form input,
+.quote-action-form textarea,
+.client-decision-actions textarea {
+  padding: 10px;
+  border: 1px solid #3b474f;
+  border-radius: 6px;
+  background-color: #20282e;
+  color: #ffffff;
+  font: inherit;
+}
+
+.quote-action-form button,
+.client-decision-actions button {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 6px;
+  background-color: #61c4c5;
+  color: #1b2025;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.request-danger-button {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 6px;
+  background-color: #a94442 !important;
+  color: #ffffff !important;
+  cursor: pointer;
+}
+
+.request-secondary-button {
+  background-color: #41505d !important;
+  color: #ffffff !important;
+}
+
+.quote-action-form button:disabled,
+.client-decision-actions button:disabled,
+.request-danger-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.quote-event-card {
+  width: min(90%, 520px);
+  margin: 0 auto 16px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background-color: #ebe7f8;
+  color: #252035;
+}
+
+.quote-event-label {
+  margin: 0 0 6px;
+  color: #67539a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.quote-event-card h3 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.quote-event-card p:last-child {
+  margin: 0;
+  color: #5b5870;
+}
+
 @media (max-width: 650px) {
   .commission-request-card {
     flex-direction: column;

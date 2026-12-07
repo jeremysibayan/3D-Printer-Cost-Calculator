@@ -93,9 +93,7 @@ function CommissionModal({ isOpen, onClose, selectedItem }) {
         }
 
         try {
-            const createdRequest = await customerRequestProduct(
-                selectedItem.id, 
-            {
+            const createdRequest = await customerRequestProduct(selectedItem.id, {
                 item_name: formData.item_name,
                 description: formData.description,
                 material_type: formData.material_type,
@@ -109,28 +107,19 @@ function CommissionModal({ isOpen, onClose, selectedItem }) {
 
         if (!vendorId) {
             throw new Error(
-                "The vendor for this listing could not be identified."
+                "The vendor for this listing is not available."
             );
         }
 
         await sendMessage({
             recipient_id: vendorId,
-
-            message_text: [
-                `Commission request: ${formData.item_name}`,
-                `Description: ${formData.description}`,
-                `Material: ${formData.material_type}`,
-                `Target budget: ${formData.budget}`,
-                `Target delivery: ${formData.delivery_days}`,
-            ].join("\n"),
-
+            message_text: "Commission request submitted.",
             listing_id: selectedItem.id,
             commission_request_id: createdRequest.id,
-        }
-    );
+        });
 
         setSuccessMessage(
-            "Commission request sent sucessfully!"
+            "Request sent sucessfully!"
         )
 
         setTimeout(() => {
