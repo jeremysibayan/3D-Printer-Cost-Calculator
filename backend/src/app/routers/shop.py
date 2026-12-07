@@ -40,6 +40,7 @@ from app.schemas.post import (
     PostUpdate,
 )
 from app.services.distance import haversine_miles
+from app.models.message import Message
 
 
 router = APIRouter()
@@ -254,10 +255,31 @@ def delete_listing(
             detail="User does not own this listing",
         )
 
+    # Find related commission request IDs first
+    request_ids = [
+        request_id
+        for (request_id,) in db.query(CommissionRequest.id)
+        .filter(CommissionRequest.listing_id == listing_id)
+        .all()
+    ]
+
+    # Delete messages linked directly to the listing
+    db.query(Message).filter(
+        Message.listing_id == listing_id
+    ).delete(synchronize_session=False)
+
+    # Delete messages linked to commission requests
+    if request_ids:
+        db.query(Message).filter(
+            Message.commission_request_id.in_(request_ids)
+        ).delete(synchronize_session=False)
+
+    # Delete the commission requests
     db.query(CommissionRequest).filter(
         CommissionRequest.listing_id == listing_id
     ).delete(synchronize_session=False)
 
+    # Delete the listing itself
     delete_post(db, listing_id)
 
     return {
