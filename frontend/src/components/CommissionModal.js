@@ -4,6 +4,7 @@ import { customerRequestProduct } from "../api/shopApi";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
+import { sendMessage } from "../api/messageApi";
 
 function formatApiError(requestError, fallbackMessage) {
     const detail = requestError?.response?.data?.detail;
@@ -92,31 +93,53 @@ function CommissionModal({ isOpen, onClose, selectedItem }) {
         }
 
         try {
-            await customerRequestProduct(selectedItem.id, {
-            item_name: formData.item_name,
-            description: formData.description,
-            material_type: formData.material_type,
-            budget: Number(formData.budget),
-            delivery_days: Number(formData.delivery_days),
-            });
+            const createdRequest = await customerRequestProduct(
+                selectedItem.id, 
+            {
+                item_name: formData.item_name,
+                description: formData.description,
+                material_type: formData.material_type,
+                budget: Number(formData.budget),
+                delivery_days: Number(formData.delivery_days),
+            }
+        );
 
-            setSuccessMessage("Commission request sent successfully!");
+        const vendorId =
+            createdRequest.vendor_id || selectedItem.vendor_id;
 
-            setTimeout(() => {
+        if (!vendorId) {
+            throw new Error(
+                "The vendor for this listing could not be identified."
+            );
+        }
+
+        await sendMessage({
+            recipient_id: vendorId,
+            message_text: formData.description,
+            listing_id: selectedItem.id,
+            commission_request_id: createdRequest.id,
+        }
+    );
+
+        setSuccessMessage(
+            "Commission request sent sucessfully!"
+        )
+
+        setTimeout(() => {
             setSuccessMessage("");
             onClose();
-            }, 1500);
-        } catch (requestError) {
-            setError(
+        }, 1500);
+    } catch (requestError) {
+        setError(
             formatApiError(
                 requestError,
-                "Failed to send request. Please check your inputs and try again."
+                "Failed to send request. Please try again."
             )
-            );
-        } finally {
-            setSubmitting(false);
-        }
+        );
+    } finally {
+        setSubmitting(false);
     }
+}
 
     return (
         <div

@@ -1,5 +1,5 @@
 import "./globals.css";
-import "../components/pages/CommissionRequestPage.css"
+import "../components/pages/MessagesPage.css"
 import "../components/pages/CostBuildPage.css"
 import "../components/pages/LoginPage.css"
 import "../components/pages/PrintQueuePage.css"

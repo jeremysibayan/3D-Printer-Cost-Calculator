@@ -52,7 +52,7 @@ function NavigationDock() {
             <Link href="/commission-requests"
               className={pathname === "/commission-requests" ? "active" : ""}
             >
-              Requests
+              Inbox
             </Link>
 
             <Link

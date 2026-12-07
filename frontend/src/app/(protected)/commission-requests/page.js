@@ -1,12 +1,12 @@
 "use client";
 
 import ProtectedRoute from "../../../components/ProtectedRoute";
-import CommissionRequestsPage from "../../../components/pages/CommissionRequestsPage";
+import Message from "../../../components/pages/MessagesPage";
 
 export default function Page() {
   return (
     <ProtectedRoute>
-      <CommissionRequestsPage />
+      <Message />
     </ProtectedRoute>
   );
 }
