@@ -83,3 +83,8 @@ from app.schemas.commissionrequest import (
     CommissionQuote,
     CommissionDecision,
 )
+
+from app.schemas.message import (
+    MessageCreate,
+    MessageRead,
+)

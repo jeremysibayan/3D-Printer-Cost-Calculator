@@ -6,4 +6,5 @@ from app.models.post import Post
 from app.models.job import Job, JobStatus
 from app.models.commissionrequest import CommissionRequest
 from app.models.printqueueitem import PrintQueueItem, QueueStatus
-from app.models.commissionrequest import ( CommissionRequest, CommissionRequestStatus, )
+from app.models.commissionrequest import ( CommissionRequest, CommissionRequestStatus,)
+from app.models.message import Message

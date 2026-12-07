@@ -6,7 +6,14 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.database import Base, engine
 from app import models  # noqa: F401 - registers all SQLAlchemy models
-from app.routers import cost_calculator, print_queue, saved_builds, shop, user
+from app.routers import (
+    cost_calculator, 
+    print_queue, 
+    saved_builds, 
+    shop, 
+    user,
+    messages,
+)
 
 
 logging.basicConfig(level=logging.INFO)
@@ -50,7 +57,7 @@ app.include_router(cost_calculator.router, prefix="/api", tags=["Cost Calculator
 app.include_router(shop.router, prefix="/api", tags=["Shop"])
 app.include_router(saved_builds.router, prefix="/api", tags=["Saved Builds"])
 app.include_router(print_queue.router, prefix="/api", tags=["Print Queue"])
-
+app.include_router(messages.router, prefix="/api", tags=["Messages"])
 
 @app.get("/")
 def root():
