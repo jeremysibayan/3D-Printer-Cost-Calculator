@@ -51,7 +51,7 @@ function ShopFilters({ filters, setFilters, isVendor, sortBy, setSortBy }) {
     function handleReset() {
         setFilters({
             budget: 200,
-            shippingDistance: 500,
+            shippingDistance: 1000,
             deliveryTime: 14,
             materials: [],
             category: "",
@@ -130,13 +130,17 @@ function ShopFilters({ filters, setFilters, isVendor, sortBy, setSortBy }) {
             <div className="shop-filter-group">
                 <div className="shop-filter-label-row">
                     <Label htmlFor="filter-distance">Shipping Distance</Label>
-                    <span>Within {filters.shippingDistance} mi</span>
+                    <span>
+                        {Number(filters.shippingDistance) >= 1000
+                            ? "Any distance"
+                            : `Within ${filters.shippingDistance} mi`}
+                    </span>
                 </div>
                 <Input
                     id="filter-distance"
                     type="range"
                     min="10"
-                    max="500"
+                    max="1000"
                     step="10"
                     value={filters.shippingDistance}
                     onChange={(e) => handleSliderChange(e, "shippingDistance")}

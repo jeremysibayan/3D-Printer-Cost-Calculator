@@ -91,7 +91,7 @@ function ShopPage() {
 
     const [filters, setFilters] = useState({
         budget: 200,
-        shippingDistance: 500,
+        shippingDistance: 1000,
         deliveryTime: 14,
         materials: [],
         category: "",
@@ -227,6 +227,10 @@ function ShopPage() {
     const filteredListings = listings.filter((item) => {
         const normalizedSearch = searchTerm.trim().toLowerCase();
 
+        const isUnlimitedDistance =
+            filters.shippingDistance == null ||
+            Number(filters.shippingDistance) >= 1000;
+        
         const searchableText = [
             item.title,
             item.description,
@@ -264,7 +268,7 @@ function ShopPage() {
 
         // Keep items without a computed distance visible
         const matchesDistance =
-            filters.shippingDistance == null ||
+            isUnlimitedDistance ||
             numericDistance === null ||
             numericDistance <= Number(filters.shippingDistance);
 
