@@ -9,3 +9,7 @@ frontend/build/
 backend/uv.lock
 frontend/.next
 backend/uploads/
+backend/.env
+.env
+.env.*
+!.env.example

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks
 from sqlalchemy.orm import Session
 
 from  app.core.database import get_db
@@ -22,6 +22,8 @@ from app.schemas.printqueueitem import (
     PrintQueueItemRead,
     PrintQueueItemUpdate,
 )
+
+from app.services.email import send_email
 
 # Creates the router that stores the print-queue endpoints.
 router = APIRouter()
@@ -81,15 +83,32 @@ def add_queue_item(
 )
 def add_request_to_queue(
     request_id: int,
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
     current_user=Depends(require_vendor),
 ):
     try:
-        return add_commission_request_to_queue(
+        queue_item = add_commission_request_to_queue(
             db=db,
             request_id=request_id,
             vendor_id=current_user.id,
         )
+
+        request = queue_item.commission_request
+
+        background_tasks.add_task(
+            send_email,
+            request.client.email,
+            "Your Print Has Entered the Queue - PrintCost",
+            (
+                f"Your commission request for '{request.item_name}' "
+                f"has been added to the vendor's print queue.\n\n"
+                f"Quoted amount: ${request.quoted_price}\n"
+                f"You can view its progress from the Print Queue page."
+            ),
+        )
+
+        return queue_item
 
     except LookupError as error:
         raise HTTPException(
@@ -110,15 +129,44 @@ def add_request_to_queue(
 )
 def complete_payment_and_add_to_queue(
     request_id: int,
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
     try:
-        return add_paid_commission_request_to_queue(
+        queue_item = add_paid_commission_request_to_queue(
             db=db,
             request_id=request_id,
             client_id=current_user.id,
         )
+
+        request = queue_item.commission_request
+
+        background_tasks.add_task(
+            send_email,
+            request.client.email,
+            "Payment Receipt - PrintCost",
+            (
+                f"Your payment for '{request.item_name}' was completed "
+                f"successfully.\n\n"
+                f"Quoted amount: ${request.quoted_price}\n"
+                f"Status: Your request has been added to the print queue."
+            ),
+        )
+
+        background_tasks.add_task(
+            send_email,
+            request.vendor.email,
+            "Payment Received - PrintCost",
+            (
+                f"The client has completed payment for "
+                f"'{request.item_name}'.\n\n"
+                f"Quoted amount: ${request.quoted_price}\n"
+                f"You can now manage the request from your print queue."
+            ),
+        )
+
+        return queue_item
 
     except LookupError as error:
         raise HTTPException(

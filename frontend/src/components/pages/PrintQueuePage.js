@@ -28,9 +28,15 @@ function PrintQueuePage() {
     const [successMessage, setSuccessMessage] = useState("");
 
     useEffect(() => {
+        let isMounted = true;
+
         const loadQueueItems = async () => {
             try {
                 const queueData = await getPrintQueue();
+
+                if (!isMounted) {
+                    return;
+                }
 
                 setQueueItems(queueData);
 
@@ -48,17 +54,31 @@ function PrintQueuePage() {
                 });
 
                 setEditValues(startingValues);
+                setError("");
             } catch (err) {
-                setError(
-                    err.response?.data?.detail ||
-                        "Unable to load the print queue."
-                );
+                if (isMounted) {
+                    setError(
+                        err.response?.data?.detail ||
+                            "Unable to load the print queue."
+                    );
+                }
             } finally {
-                setLoading(false);
+                if (isMounted) {
+                    setLoading(false);
+                }
             }
         };
 
         loadQueueItems();
+
+        const pollingInterval = window.setInterval(() => {
+            loadQueueItems();
+        }, 5000);
+
+        return () => {
+            isMounted = false;
+            window.clearInterval(pollingInterval);
+        };
     }, []);
 
     const handleEditChange = (
