@@ -20,3 +20,54 @@
     
 4 - Enter the URL into your browser: http://localhost:<PORT#>
 
+Frontend Testing
+
+Install testing dependencies:
+npm install -D jest jest-environment-jsdom @testing-library/react @testing-library/jest-dom @playwright/test
+
+Install Playwright browsers:
+npx playwright install
+
+Run unit and integration tests:
+npx jest --runInBand
+
+Run tests with coverage:
+npx jest --runInBand --coverage --coverageReporters=text
+
+Run coverage even if tests fail:
+npx jest --runInBand --coverage --coverageThreshold="{}" --coverageReporters=text
+
+Unit tests are located in:
+src/tests/unitTests/
+
+Integration tests are located in:
+src/tests/integration/
+
+End-to-end tests are located in:
+src/tests/endToEndTests/
+
+Start the backend before running end-to-end tests:
+python -m uvicorn main:app --reload --port 8000
+
+Start the frontend in a separate terminal:
+npm run dev
+
+Run end-to-end tests:
+npx playwright test
+
+Set login credentials in PowerShell before running Playwright:
+$env:TEST_USERNAME="your_username"
+$env:TEST_PASSWORD="your_password"
+
+Run Playwright tests:
+npx playwright test
+
+Run Playwright using specific browsers:
+npx playwright test --project=chromium
+npx playwright test --project=firefox
+npx playwright test --project=webkit
+npx playwright test --project=mobile
+
+Jest runs the unit and integration tests.
+Playwright runs the end-to-end browser tests.
+
