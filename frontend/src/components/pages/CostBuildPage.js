@@ -413,7 +413,7 @@ function CostBuildPage() {
           </div>
 
           {/* Summary */}
-          <div className="analysis-box">
+          <div className="analysis-box summary-box">
             <h3>Summary</h3>
 
             {/* Only display calculation information if results exist */}
@@ -433,7 +433,7 @@ function CostBuildPage() {
 
 
           {/* Cost Breakdown */}
-          <div className="analysis-box">
+          <div className="analysis-box breakdown-box">
             <h3>Cost Breakdown</h3>
 
             {results ? (
@@ -476,7 +476,7 @@ function CostBuildPage() {
 </div>
 
           {/* Recommendation */}
-          <div className="analysis-box">
+          <div className="analysis-box recommendation-box">
             <h3>Recommendation</h3>
 
             {results && (
