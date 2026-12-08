@@ -21,6 +21,7 @@ function Register() {
     role: "client",
   });
 
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -36,6 +37,12 @@ function Register() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
+
+    if (formData.password !== confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -92,6 +99,24 @@ function Register() {
             minLength="8"
             value={formData.password}
             onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div>
+          <Label htmlFor="confirmPassword">
+            Confirm Password
+          </Label>
+
+          <Input
+            id="confirmPassword"
+            name="confirmPassword"
+            type="password"
+            minLength="8"
+            value={confirmPassword}
+            onChange={(event) =>
+              setConfirmPassword(event.target.value)
+            }
             required
           />
         </div>
