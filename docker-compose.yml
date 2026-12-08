@@ -3,16 +3,18 @@ services:
     image: postgres:17
     container_name: printcost-db
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: superepicpassword
-      POSTGRES_DB: printcost_db
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-superepicpassword}
+      POSTGRES_DB: ${POSTGRES_DB:-printcost_db}
     ports:
       - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d printcost_db"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-printcost_db}"]
       interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 10
     restart: unless-stopped
 
   backend:
@@ -20,12 +22,13 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: printcost-backend
-    ports:
-      - "3000:3000"
     env_file:
       - ./backend/.env
     environment:
-      NEXT_PUBLIC_API_URL: http://localhost:8000
+      DATABASE_URL: postgresql+psycopg://postgres:superepicpassword@db:5432/printcost_db
+      DATABASE_HOST: db
+    ports:
+      - "8000:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -35,9 +38,18 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
     container_name: printcost-frontend
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+      HOSTNAME: "0.0.0.0"
+      PORT: "3000"
     ports:
-      - "5173:80"
+      - "3000:3000"
     depends_on:
       - backend
     restart: unless-stopped
+
+volumes:
+  pgdata:
