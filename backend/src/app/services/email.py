@@ -5,7 +5,7 @@ from email.message import EmailMessage
 from dotenv import load_dotenv
 
 backend_directory = Path(__file__).resolve().parents[3]
-load_dotenv(backend_directory / ".env")
+load_dotenv(backend_directory / ".env", override=True)
 
 SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com")
 SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))

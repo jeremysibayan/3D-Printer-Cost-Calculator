@@ -28,7 +28,10 @@ function NavigationDock() {
 
         if (isMounted) {
           const unreadMessages = messages.filter(
-            (message) => !message.read_at
+            (message) =>
+              Number(message.recipient_id) === Number(user.id) &&
+              Number(message.sender_id) !== Number(user.id) &&
+              !message.read_at
           );
 
           setUnreadCount(unreadMessages.length);
