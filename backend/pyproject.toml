@@ -18,5 +18,18 @@ dependencies = [
 ]
 
 [tool.pytest.ini_options]
-pythonpath = ["src", "unit_tests"]
-testpaths = ["unit_tests"]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--cov=src/app --cov-report=term-missing"
+
+[tool.coverage.run]
+omit = [
+    "src/app/crud.py",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
