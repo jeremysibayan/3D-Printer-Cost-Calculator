@@ -13,3 +13,7 @@ backend/.env
 .env
 .env.*
 !.env.example
+.coverage
+htmlcov/
+__pycache__/
+*.pyc
