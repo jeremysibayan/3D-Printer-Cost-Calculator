@@ -57,6 +57,8 @@ from app.models.message import Message
 from pathlib import Path
 from uuid import uuid4
 
+from app.models.printqueueitem import PrintQueueItem
+
 router = APIRouter()
 
 UPLOAD_DIR = Path(__file__).resolve().parents[3] / "uploads"
@@ -323,9 +325,16 @@ def delete_listing(
     request_ids = [
         request_id
         for (request_id,) in db.query(CommissionRequest.id)
-        .filter(CommissionRequest.listing_id == listing_id)
+        .filter(
+            CommissionRequest.listing_id == listing_id
+            )
         .all()
     ]
+
+    if request_ids:
+        db.query(PrintQueueItem).filter(
+            PrintQueueItem.commission_request_id.in_(request_ids)
+        ).delete(synchronize_session=False)
 
     # Delete messages linked directly to the listing
     db.query(Message).filter(
