@@ -1,13 +1,13 @@
 .messages-page {
-  min-height: calc(100vh - 70px);
-  padding: 36px;
+  min-height: calc(100vh - 50px);
+  padding: 20px 24px 24px;
   background-color: #1b2025;
   color: #ffffff;
 }
 
 .messages-header {
-  max-width: 1200px;
-  margin: 0 auto 28px;
+  width: 100%;
+  margin: 0 0 18px;
 }
 
 .messages-eyebrow {
@@ -45,13 +45,13 @@
 
 .messages-layout {
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
-  max-width: 1200px;
-  min-height: 620px;
-  margin: 0 auto;
+  grid-template-columns: 350px minmax(0, 1fr);
+  width: 100%;
+  min-height: calc(100vh - 160px);
+  margin: 0;
   overflow: hidden;
   border: 1px solid #343e46;
-  border-radius: 12px;
+  border-radius: 16px;
   background-color: #20282e;
 }
 
@@ -140,6 +140,7 @@
 .conversation-panel {
   display: flex;
   min-width: 0;
+  min-height: 0;
   flex-direction: column;
 }
 
@@ -160,36 +161,63 @@
 .conversation-messages {
   display: flex;
   flex: 1;
+  min-height: 0;
   flex-direction: column;
-  gap: 14px;
-  padding: 24px;
+  gap: 10px;
+  padding: 28px 34px;
   overflow-y: auto;
 }
 
 .message-bubble {
-  max-width: 70%;
-  padding: 13px 16px;
-  border-radius: 12px;
+  position: relative;
+  max-width: min(72%, 680px);
+  padding: 11px 15px 8px;
+  border-radius: 19px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
 }
 
 .message-bubble p {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   line-height: 1.45;
 }
 
 .message-bubble small {
-  color: #91b8bd;
+  display: block;
+  color: rgba(255, 255, 255, 0.72);
   font-size: 11px;
 }
 
 .message-bubble-own {
   align-self: flex-end;
-  background-color: #3e9697;
+  border-bottom-right-radius: 5px;
+  background-color: #0a84ff;
 }
 
 .message-bubble-other {
   align-self: flex-start;
-  background-color: #303a42;
+  border-bottom-left-radius: 5px;
+  background-color: #3a3a3c;
+}
+
+.message-bubble-own::after,
+.message-bubble-other::after {
+  position: absolute;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  content: "";
+}
+
+.message-bubble-own::after {
+  right: -6px;
+  background: #0a84ff;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.message-bubble-other::after {
+  left: -6px;
+  background: #3a3a3c;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
 
 .message-system-event {
@@ -200,21 +228,22 @@
   font-style: italic;
 }
 
-/* Message input area */
-
 .message-composer {
   display: flex;
+  align-items: flex-end;
   gap: 12px;
-  padding: 18px 24px;
+  padding: 14px 24px 18px;
   border-top: 1px solid #3b474f;
 }
 
 .message-composer textarea {
   flex: 1;
+  min-height: 44px;
+  max-height: 130px;
+  padding: 11px 15px;
   resize: vertical;
-  padding: 12px;
   border: 1px solid #3b474f;
-  border-radius: 8px;
+  border-radius: 22px;
   background-color: #293139;
   color: #ffffff;
   font: inherit;
@@ -226,19 +255,19 @@
 }
 
 .message-composer button {
-  align-self: flex-end;
   width: auto;
-  padding: 12px 22px;
+  min-height: 44px;
+  padding: 10px 20px;
   border: 0;
-  border-radius: 8px;
-  background-color: #61c4c5;
-  color: #1b2025;
+  border-radius: 22px;
+  background-color: #0a84ff;
+  color: #ffffff;
   font-weight: 700;
   cursor: pointer;
 }
 
 .message-composer button:hover {
-  background-color: #80d4d5;
+  background-color: #379bff;
 }
 
 .message-composer button:disabled {
@@ -246,8 +275,6 @@
   color: #aeb7ba;
   cursor: not-allowed;
 }
-
-/* Empty conversation state */
 
 .no-conversation-selected {
   margin: auto;
@@ -258,8 +285,6 @@
 .no-conversation-selected h2 {
   color: #f5dfbb;
 }
-
-/* Commission request product card */
 
 .commission-request-card {
   display: flex;
@@ -323,8 +348,6 @@
 .commission-request-details strong {
   color: #f5dfbb;
 }
-
-/* Compact vendor quote controls */
 
 .quote-action-form,
 .client-decision-actions {
@@ -421,8 +444,6 @@
   color: #ffffff !important;
 }
 
-/* Quote event card */
-
 .quote-event-card {
   width: min(90%, 520px);
   margin: 0 auto 16px;
@@ -451,15 +472,14 @@
   color: #5b5870;
 }
 
-/* Responsive layout */
-
 @media (max-width: 768px) {
   .messages-page {
-    padding: 24px 16px;
+    padding: 16px 12px 12px;
   }
 
   .messages-layout {
     grid-template-columns: 1fr;
+    min-height: calc(100vh - 125px);
   }
 
   .conversation-list {
@@ -470,7 +490,7 @@
   }
 
   .conversation-panel {
-    min-height: 500px;
+    min-height: calc(100vh - 410px);
   }
 
   .message-composer {
@@ -509,7 +529,11 @@
   }
 
   .message-bubble {
-    max-width: 85%;
+    max-width: 86%;
+  }
+
+  .conversation-messages {
+    padding: 20px 16px;
   }
 }
 
@@ -546,7 +570,6 @@
   }
 }
 
-/* Client quote decision panel */
 .client-decision-actions {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -561,14 +584,12 @@
   background-color: #293139;
 }
 
-/* Accept and reject buttons */
 .client-decision-actions button {
   width: 100% !important;
   min-width: 0;
   margin: 0 !important;
 }
 
-/* Negotiation message box spans the full panel */
 .client-decision-actions textarea {
   grid-column: 1 / -1;
   width: 100%;
@@ -577,61 +598,7 @@
   resize: vertical;
 }
 
-/* Negotiation button */
 .client-decision-actions button:last-child {
   grid-column: 1;
   width: auto !important;
-}
-
-/* Keep the reject button from inheriting centering */
-.client-decision-actions .request-danger-button {
-  margin: 0 !important;
-}
-
-@media (max-width: 700px) {
-  .client-decision-actions {
-    grid-template-columns: 1fr;
-    width: 100% !important;
-    max-width: none !important;
-  }
-
-  .client-decision-actions textarea,
-  .client-decision-actions button:last-child {
-    grid-column: 1;
-  }
-}
-
-.conversation-user {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.message-user-avatar {
-  display: inline-flex;
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 50%;
-  background-color: #ff5b32;
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.message-user-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.conversation-user-header {
-  margin-bottom: 6px;
-}
-
-.conversation-user-header h2 {
-  margin: 0;
 }
