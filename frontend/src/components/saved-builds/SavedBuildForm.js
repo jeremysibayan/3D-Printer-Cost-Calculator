@@ -60,6 +60,34 @@ function getInitialFormState(build) {
   };
 }
 
+function FormSection({ title, children, defaultOpen = false }) {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+
+  return (
+    <section
+      className={`saved-form-section ${
+        isOpen ? "saved-form-section-open" : ""
+      }`}
+    >
+      <button
+        type="button"
+        className="saved-form-section-header"
+        onClick={() => setIsOpen((open) => !open)}
+        aria-expanded={isOpen}
+      >
+        <span>{title}</span>
+        <span className="saved-form-section-arrow">
+          {isOpen ? "-" : "+"}
+        </span>
+      </button>
+
+      <div className="saved-form-section-content">
+        <div>{children}</div>
+      </div>
+    </section>
+  );
+}
+
 function SavedBuildForm({
   initialBuild = null,
   onSubmit,
@@ -246,7 +274,7 @@ function SavedBuildForm({
         />
       </Label>
 
-      <h3>Printer</h3>
+      <FormSection title="Printer" defaultOpen>
 
       <Label>
         Model name
@@ -316,7 +344,9 @@ function SavedBuildForm({
         />
       </Label>
 
-      <h3>Material</h3>
+      </FormSection>
+
+      <FormSection title="Material">
 
       <Label>
         Material type
@@ -388,7 +418,9 @@ function SavedBuildForm({
         />
       </Label>
 
-      <h3>Job Details</h3>
+      </FormSection>
+
+      <FormSection title="Job Details">
 
       <Label>
         Desired Strength
@@ -533,7 +565,9 @@ function SavedBuildForm({
         />
       </Label>
 
-      <h3>Business</h3>
+      </FormSection>
+
+      <FormSection title="Business">
 
       <Label>
         <span>
@@ -620,6 +654,8 @@ function SavedBuildForm({
           readOnly
         />
       </Label>
+
+      </FormSection>
 
       <div className="form-actions">
         <Button type="submit" disabled={submitting}>

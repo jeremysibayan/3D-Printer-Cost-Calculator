@@ -6,9 +6,10 @@ function SavedBuildList({builds, onEdit, onDelete, onLoad})
 {
     if (builds.length == 0) {
         return (
-            <p className="empty-message">
-                You do not have any saved builds yet.
-            </p>
+            <div className="empty-message">
+                <h2>No Saved Builds</h2>
+                <p>You do not have any saved builds yet.</p>
+            </div>
         );
     }
 

@@ -17,8 +17,20 @@ import SavedBuildList from "../saved-builds/SavedBuildList";
 import { toast } from "sonner";
 
 import "./SavedBuilds.css";
+// import { SquareTextAlignMiddleRightIcon } from "lucide-react";
+// import { request } from "node_modules/axios/index.cjs";
 
 function SavedBuildsPage() {
+
+    // Reveal the form
+    const [showForm, setShowForm] = useState(false);
+
+    // Closing the form
+    const [isClosing, setIsClosing] = useState(false);
+
+    // Form discard confirmation
+    const [showDiscardConfirm, setShowDiscardConfirm] = useState(false);
+
     const [currentBuild, setCurrentBuild] = useState(null);
 
     // Stores all builds returned by backend
@@ -60,6 +72,7 @@ function SavedBuildsPage() {
                 JSON.parse(currentBuildData);
 
             setCurrentBuild(savedCurrentBuild);
+            setShowForm(true);
 
             toast.info("Current build loaded.  Give it a name and save it below.");
         } catch (error) {
@@ -93,7 +106,40 @@ function SavedBuildsPage() {
 
     function handleEdit(build) {
         setEditingBuild(build);
+        setCurrentBuild(null);
+        setShowForm(true);
         toast.info("You are now editing this saved build.");
+    }
+
+    function requestCloseSavedBuildForm() {
+        setShowDiscardConfirm(true);
+    }
+
+    function cancelCloseSavedBuildForm() {
+        setShowDiscardConfirm(false);
+    }
+
+    function ConfirmCloseSavedBuildForm() {
+        setShowDiscardConfirm(false);
+        setIsClosing(true);
+
+        setTimeout(() => {
+            setShowForm(false);
+            setIsClosing(false);
+            setEditingBuild(null);
+            setCurrentBuild(null);
+        }, 180);
+    }
+
+    function closeAfterSave() {
+        setIsClosing(true);
+
+        setTimeout(() => {
+            setShowForm(false);
+            setIsClosing(false);
+            setEditingBuild(null);
+            setCurrentBuild(null);
+        }, 180);
     }
 
     // Creates new build or updates selected build
@@ -108,7 +154,7 @@ function SavedBuildsPage() {
                     buildData
                 );
 
-                toast.success("Existing build updates successfully");
+                toast.success("Existing build updated successfully");
                 // Replace old build in local state
                 setBuilds((currentBuilds) =>
                     currentBuilds.map((build) =>
@@ -119,14 +165,15 @@ function SavedBuildsPage() {
                 );
 
                 // Exit edit mode
-                setEditingBuild(null);
+                closeAfterSave();
             } else {
                 // Create new build
                 await createSavedBuild(buildData);
                 toast.success("New build saved successfully");
                 await loadBuilds();
 
-                setCurrentBuild(null);
+                // Exit edit mode
+                closeAfterSave();
             }
         } catch (error) {
             console.error(
@@ -217,12 +264,27 @@ function SavedBuildsPage() {
             )}
 
             <div className="saved-builds-heading">
-                <h1>Saved Builds</h1>
+                <div>
+                    <h1>Saved Builds</h1>
 
-                <p>
-                    Create, view, update, and delete your
-                    saved printer configurations.
-                </p>
+                    <p>
+                        Create, view, update, and delete your
+                        saved printer configurations.
+                    </p>
+                </div>
+                
+                <button
+                    type="button"
+                    className="save-new-build-button"
+                    onClick={() => {
+                        setEditingBuild(null);
+                        setCurrentBuild(null);
+                        setIsClosing(false);
+                        setShowForm(true);
+                    }}
+                >
+                    Save New Build
+                </button>
             </div>
             
             {error && (
@@ -232,18 +294,6 @@ function SavedBuildsPage() {
             )}
 
             <div className="saved-builds-layout">
-                <SavedBuildForm
-                    initialBuild={
-                        editingBuild || currentBuild
-                    }
-                    onSubmit={handleSubmit}
-                    onCancel={() => {
-                        setEditingBuild(null);
-                        setCurrentBuild(null);
-                    }}
-                    submitting={submitting}
-                />
-
                 <section className="saved-builds-results">
                     <h2>Your Builds</h2>
 
@@ -255,6 +305,96 @@ function SavedBuildsPage() {
                     />
                 </section>
             </div>
+                
+                {/* <button
+                    type="button"
+                    className="save-new-build-button"
+                    onClick={() => {
+                        setEditingBuild(null);
+                        setCurrentBuild(null);
+                        setShowForm(true);
+                    }}
+                >
+                    Save New Build
+                </button> */}
+                
+            {showForm && (
+                <div
+                    className={`saved-build-modal-backdrop ${
+                        isClosing ? "closing" : ""
+                    }`}
+                    onMouseDown={requestCloseSavedBuildForm}
+                >
+                    <section   
+                        className={`saved-build-modal ${
+                            isClosing ? "closing" : ""
+                        }`}
+                        role="dialog"
+                        aria-modal="true"
+                        // // aria-labelledby="saved-build-modal-title"
+                        aria-label="Saved build form"
+                        onMouseDown={(event) => event.stopPropagation()}
+                    >
+                        <button 
+                            type="button"
+                            className="saved-build-modal-close"
+                            onClick={requestCloseSavedBuildForm}
+                            // aria-label="Close saved build form"
+                        >
+                            ×
+                        </button>
+
+                        <SavedBuildForm
+                        initialBuild={
+                            editingBuild || currentBuild
+                        }
+                        onSubmit={handleSubmit}
+                        onCancel={requestCloseSavedBuildForm}
+                        submitting={submitting}
+                            />
+                    </section>
+                </div>
+            )}
+
+            {showDiscardConfirm && (
+                <div
+                    className="discard-confirm-backdrop"
+                    onMouseDown={cancelCloseSavedBuildForm}
+                >
+                    <section
+                        className="discard-confirm-modal"
+                        role="alertdialog"
+                        aria-modal="true"
+                        aria-labelledby="discard-confirm-title"
+                        onMouseDown={(event) => event.stopPropagation()}
+                    >
+                        <h2 id="discard-confirmation-title">
+                            Discard changes?
+                        </h2>
+
+                        <p>
+                            Are you sure you want to discard this build?
+                            Changes will be lost.
+                        </p>
+
+                        <div className="discard-confirm-actions">
+                            <button
+                                type="button"
+                                onClick={cancelCloseSavedBuildForm}
+                            >
+                                Continue Editing
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={ConfirmCloseSavedBuildForm}
+                            >
+                                Discard Changes
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            )}
         </main>
     );
 }
