@@ -89,6 +89,7 @@ class PrintQueueItem(Base):
 	)
 
 	time_remaining = Column(Float, nullable=True)
+	total_hours = Column(Float, nullable=True)
 
 	priority = Column(
 		Integer,

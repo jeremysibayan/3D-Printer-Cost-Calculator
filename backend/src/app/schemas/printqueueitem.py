@@ -39,6 +39,11 @@ class PrintQueueItemBase(BaseModel):
 		default=None,
 		ge=0,
 	)
+	
+	total_hours: Optional[float] = Field(
+		default=None,
+		gt=0,
+	)
 
 	priority: int = Field(
 		default=0,
@@ -74,6 +79,11 @@ class PrintQueueItemUpdate(BaseModel):
 	time_remaining: Optional[float] = Field(
 		default=None,
 		ge=0,
+	)
+	
+	total_hours: Optional[float] = Field(
+		default=None,
+		gt=0,
 	)
 
 	priority: Optional[int] = Field(
