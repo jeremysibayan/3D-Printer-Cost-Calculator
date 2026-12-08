@@ -5,11 +5,50 @@ import "./TopNavDock.css";
 import { usePathname } from "next/navigation";
 import logo from "../assets/loginLogo.png";
 import { useAuth } from "../context/AuthContext";
+import React, { useEffect, useState } from "react";
+import { getMessages } from "../api/messageApi";
 
 function NavigationDock() {
   const { user, loading } = useAuth();
   const isVendor = user?.role === "vendor";
   const pathname = usePathname();
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  useEffect(() => {
+    if (!user) {
+      setUnreadCount(0);
+      return;
+    }
+
+    let isMounted = true;
+
+    const loadUnreadCount = async () => {
+      try {
+        const messages = await getMessages();
+
+        if (isMounted) {
+          const unreadMessages = messages.filter(
+            (message) => !message.read_at
+          );
+
+          setUnreadCount(unreadMessages.length);
+        }
+      } catch {
+
+      }
+    };
+
+    loadUnreadCount();
+
+    const pollingInterval = window.setInterval(
+      loadUnreadCount, 5000
+    );
+
+    return () => {
+      isMounted = false;
+      window.clearInterval(pollingInterval);
+    };
+}, [user]);
 
   return (
     <nav className="navigation-dock">
@@ -49,11 +88,22 @@ function NavigationDock() {
 
         {user && (
           <>
-            <Link href="/commission-requests"
-              className={pathname === "/commission-requests" ? "active" : ""}
+            <Link
+              href="/commission-requests"
+              className={`messages-nav-link ${
+                pathname === "/commission-requests" ? "active" : ""
+              }`}
             >
-              Inbox
-            </Link>
+              <span className="inbox-label">
+                Inbox
+
+                {unreadCount > 0 && (
+                  <span className="messages-notification-badge">
+                    {unreadCount > 99 ? "99+" : unreadCount}
+                  </span>
+                )}
+               </span>
+              </Link>
 
             <Link
               href="/print-queue"
